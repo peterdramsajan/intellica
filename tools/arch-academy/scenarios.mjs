@@ -14,7 +14,7 @@ export const SCENARIOS = [
       'Choose the cheapest evidence that is strong enough, and trace each requirement to its result.',
       'Check an AI draft against the source facts and write the decision record.'],
     evidence: 'A set of measurable scenarios, a requirements-to-blocks table, a failure-path description, a trace table and a decision record.',
-    now: [['Do-it-now tasks for the 14 lessons', B + 'practice/']], soon: 'The Range lab for this scenario is designed and waits for a platform engine registration.' },
+    now: [['Do-it-now tasks for the 28 lessons', B + 'practice/']], soon: 'The Range lab for this scenario is designed and waits for a platform engine registration.' },
   { n: 2, level: 2, title: 'Write it down so someone else can act', tags: ['Documentation', 'Views', 'Communication'],
     lead: 'The design exists only in two heads. You document it with the arc42 template so a new engineer, an auditor and the owner can each find what they need.',
     tasks: ['Write the context: who and what the system talks to, and what it must not do.',

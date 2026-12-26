@@ -13,6 +13,7 @@ import { allLessons, bankStats } from './arch-academy/data.mjs';
 import { practiceSection } from './build-arch-practice.mjs'; // do-it-now tasks (cp93)
 import './build-arch-range.mjs'; // Range lab page (cp68)
 import { AREAS, SUBTASKS, TASKS, RUBRIC, DEFENCE, SCENARIOS, SCENARIO_RULES } from './arch-academy/exam-practice.mjs';
+import { examSections } from './arch-academy/exams.mjs'; // Level 1 exam sections (cp106)
 import { scenariosSection, levelWorkSection, overviewSections } from './arch-academy/scenarios.mjs'; // learner scenarios (cp96)
 
 const CHECK = process.argv.includes('--check');
@@ -88,6 +89,7 @@ emit('', {
 });
 
 /* ---------- levels ---------- */
+const EXAMS_L1 = await examSections({ sect, esc, table, lessons: byLevel[1] });
 LEVELS.forEach((v, i) => {
   const prev = LEVELS[i - 1], next = LEVELS[i + 1];
   const ls = byLevel[v.n];
@@ -105,6 +107,7 @@ LEVELS.forEach((v, i) => {
       + (v.n === 5 ? sect('range', 'Range lab: the drift', 'Practise turning architecture decisions into checks in a simulator.', `<p>Four architecture decisions are written down and nobody checks them. Turn them into build rules, choose a ratchet for code that already breaks them, and see which changes in a seeded week your rules catch and which good changes they block. Then face next quarter's changes.</p>` + btn(`${BASE}range/the-drift/`, 'Open the lab', true)) : '')
       + (v.n === 6 ? sect('range', 'Range lab: the merger', 'Practise the integration decisions of a merger in a simulator.', `<p>Plan the integration after a merger under a regulator limit, a compliance limit and a cost ceiling, run it against a seeded launch day and then an old-system slowdown, and write the decision record that defends your trade-offs. The limits are fixed by people you do not control; how you plan around them, and what you would ask them to change, is the decision.</p>` + btn(`${BASE}range/the-merger/`, 'Open the lab', true)) : '')
       + sect('live', 'Lessons', `${ls.length} lessons in the course.${S.free[v.n] && S.free[v.n].length ? ' Free lessons open without payment.' : ''}`, `<ul class="ac-lessons">${ls.map(lessonRow).join('')}</ul>`)
+      + (v.n === 1 ? EXAMS_L1 : '')
       + sect('mapping', 'External mapping', 'Related published material, as references and optional pathways only.', table(['Reference or framework', 'How we use it'], v.mapping) + `<div class="ac-note"><p>${esc(v.caveat)}</p></div>`)
       + `<div class="ac-pager">${prev ? `<a href="${BASE}${prev.id}/">← Level ${prev.n}: ${esc(prev.short)}</a>` : '<span></span>'}${next ? `<a href="${BASE}${next.id}/">Level ${next.n}: ${esc(next.short)} →</a>` : '<span></span>'}</div>`,
   });

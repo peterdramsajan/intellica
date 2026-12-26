@@ -10,7 +10,8 @@ const order = (ask, change, steps, why) => ({ kind: 'order', ask, change, steps,
 const opt = (id, label, v) => ({ id, label, v });
 const choose = (ask, change, variants) => ({ kind: 'choose', ask, change, variants });
 
-export const TASKS_L1 = [
+import { TASKS_L1X } from './tasks-l1x.mjs';
+const TASKS_L1_BASE = [
   { id: '1-1', level: 1, lesson: 1, title: 'Is it architecture or detail?',
     account: 'In two sentences: what question did you use to tell an architecture decision from a detail?',
     hints: ['Ask two things: how costly is it to change later, and how many parts of the system does it touch?', 'A colour or a variable name changes in minutes. A rule between blocks, or where data lives, changes many things at once.', 'Look for statements about structure, who talks to whom, and what the system depends on.'],
@@ -307,3 +308,4 @@ export const TASKS_L1 = [
       ]),
     ] },
 ];
+export const TASKS_L1 = [...TASKS_L1_BASE, ...TASKS_L1X];
