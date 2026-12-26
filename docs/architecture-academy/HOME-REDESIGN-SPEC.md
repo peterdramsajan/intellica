@@ -4,6 +4,8 @@ description: Audit of the /training home page and academy pages (2026-12-04) and
 ---
 # Training home redesign: audit and spec (arch lane, cp75, 2026-12-05)
 
+> Built in cp109 (2026-12-26): sections 1 to 3 and 6 (structure, copy, scope sentence, how-it-works page). Not built: lab screenshot, founder note, price ladder (ADR-030 and the owner's current prices stand).
+
 Evidence: the generated pages (`/training/`, the Software Architecture Academy overview, a level page) were opened in a real browser at 1280 px and 390 px wide on 2026-12-04 (read); the pedagogy and certification statements were read from the page text (read). Not read: the live site, analytics (none exist), competitor pages beyond public descriptions (inference where marked).
 
 ## 1. Findings

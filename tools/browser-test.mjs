@@ -304,7 +304,8 @@ await step('training: the content is in the HTML itself (no JavaScript needed)',
   assert.match(await page.locator('h1').innerText(), /architecture docs people and AI can act on/);
   assert.ok(await page.locator('ol.day li').count() >= 15);
   await page.goto(HOME + WS + 'register/');
-  assert.match(await page.locator('a[href^="mailto:"]').first().getAttribute('href'), /^mailto:dpramsajan@meeting-mind\.com\?subject=/);
+  assert.match(await page.locator('a[href^="https://wa.me/"]').first().getAttribute('href'), /^https:\/\/wa\.me\/\d+\?text=/);
+  assert.equal(await page.locator('a[href^="mailto:"]').count(), 0);
   await ctx.close();
 });
 await step('training: early bird counts down, then ends on its own', async () => {
@@ -341,11 +342,10 @@ await step('training: guide ticks are remembered, copy button works', async () =
   assert.match(await page.evaluate(() => navigator.clipboard.readText()), /## 12\. Glossary/);
   await ctx.close();
 });
-await step('training: registration form builds an email to the company address and shows no personal mailbox', async () => {
+await step('training: registration is by WhatsApp and shows no email address', async () => {
   const p = await open(HOME + WS + 'register/');
-  assert.equal(await p.locator('#reserve').isVisible(), true);
-  assert.equal(await p.locator('#reserve').getAttribute('data-to'), 'dpramsajan@meeting-mind.com');
-  assert.ok(!/gmail\.com/.test(await p.content()), 'a personal mailbox is in the page');
+  assert.equal(await p.locator('#reserve').count(), 0);
+  assert.ok(!/@meeting-mind\.com|gmail\.com/.test(await p.content()), 'an email address is in the page');
 });
 await step('training: the slides are private (unlisted, noindex, strict CSP) and run', async () => {
   const dirs = fs.readdirSync('site/training/arc42').filter((d) => d.startsWith('deck-'));

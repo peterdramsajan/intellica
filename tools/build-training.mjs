@@ -14,6 +14,7 @@ import path from 'node:path';
 import { researchHtml, boardHtml } from './lab-html.mjs';
 import { page, esc, kicker, cols, base } from './training-shell.mjs';
 import { courseTiles, certificateBlock, allLevels, levelPath } from './catalog-html.mjs';
+import { homeBody } from './arch-academy/home-v2.mjs'; // rebuilt home page (cp109)
 
 const SITE = path.resolve('site');
 const catalog = JSON.parse(fs.readFileSync(path.join(SITE, 'training', 'catalog.json'), 'utf8'));
@@ -370,24 +371,15 @@ ${subnav(w, 'register/')}
       <div class="t-hero-copy">
         <p class="eyebrow">Register</p>
         <h1 id="reg-t">Reserve a seat for ${esc(w.dateShort)}</h1>
-        <p class="lead">${esc(w.dateLong)}, ${esc(w.time)}, ${esc(w.venue)}. Send your details and we reply by email to confirm your seat.</p>
+        <p class="lead">${esc(w.dateLong)}, ${esc(w.time)}, ${esc(w.venue)}. Message us on WhatsApp with your name and we confirm your seat there.</p>
 
-        <form id="reserve" class="reserve" data-to="${esc(w.contact)}" data-subject="${esc(`${w.title}: reserve a seat (${w.dateShort})`)}" hidden>
-          <label>Your name<input name="name" required autocomplete="name"></label>
-          <label>Email<input name="email" type="email" required autocomplete="email"></label>
-          <label>Team or organisation (optional)<input name="team" autocomplete="organization"></label>
-          <label>Anything we should know?<textarea name="message" rows="3"></textarea></label>
-          <div class="actions"><button class="btn btn-primary" type="submit">Reserve a seat</button></div>
-          <p id="reserve-msg" role="status" class="muted small"></p>
-        </form>
 
         <div class="reg-plain" id="reg-plain">
           <div class="actions">
-            <a class="btn btn-primary" data-mail href="${esc(mailtoHref(w))}">Email to reserve</a>
-            <a class="btn btn-ghost" href="${esc(wa)}" rel="noopener">WhatsApp</a>
+            <a class="btn btn-primary" href="${esc(wa)}" rel="noopener">Reserve on WhatsApp</a>
           </div>
         </div>
-        <p class="muted small">Reserving opens your email app with your details ready to send. Nothing is stored on this site. We reply by email to confirm your seat; registered participants get the exact room before the day.</p>
+        <p class="muted small">Reserving opens WhatsApp with a message ready to send. Nothing is stored on this site. We reply there to confirm your seat; registered participants get the exact room before the day.</p>
       </div>
       ${factsheet(w)}
     </section>
@@ -396,8 +388,8 @@ ${subnav(w, 'register/')}
       ${kicker(1, 'What happens next')}
       <h2 id="next-t">Three steps</h2>
       <ol class="steps">
-        <li><div><strong>You send your details.</strong> Name, email and, if you like, the team you will work with.</div></li>
-        <li><div><strong>We reply to confirm.</strong> You get your confirmation and the next steps by email.</div></li>
+        <li><div><strong>You send your details.</strong> Your name and, if you like, the team you will work with.</div></li>
+        <li><div><strong>We reply to confirm.</strong> You get your confirmation and the next steps on WhatsApp.</div></li>
         <li><div><strong>You prepare in an hour or less.</strong> The <a href="${w.path}guide/">student guide</a> has a setup checklist and optional reading, and nothing in it is required.</div></li>
       </ol>
       <p class="muted">${esc(w.affiliation)}</p>
@@ -475,7 +467,7 @@ const TECH = [
   ['Lab editor and health checks', 'Write in the browser, keep your progress on your device and run completeness checks locally. Your work is not sent to us.'],
   ['Practice tools', 'Depending on the course: a scenario checker, a budget calculator, a policy tester and a trace spotter, all running in your browser.'],
   ['Reference lab kit', 'The cyber security course includes a local lab (one Node file, no network, synthetic data) with seeded flaws to find and fix.'],
-  ['Mock exams', 'Level 1 includes three timed 40-question practice papers with a report by chapter and learning goal. They are original practice questions, not real exam questions.'],
+  ['Mock exams', 'Level 1 includes five timed 40-question practice papers with a report by chapter and learning goal. They are original practice questions, not real exam questions.'],
   ['Accessible lessons', 'Short slide lessons with a transcript for every slide, a read-aloud voice and recall questions that return for review.'],
   ['Verifiable certificates', 'A credential ID and a public page that confirms completion under the published rule, shareable to LinkedIn or as a PDF.'],
 ];
@@ -538,6 +530,8 @@ function openNow() {
 
 /* ---------- training index ---------- */
 
+const HOW = { old: '' };
+
 function indexPage() {
   const ix = data.index;
   const cards = data.workshops.map((w) => `
@@ -548,7 +542,7 @@ function indexPage() {
           <dl class="mini"><div><dt>When</dt><dd>${esc(w.dateLong)}, ${esc(w.time)}</dd></div><div><dt>Where</dt><dd>${esc(w.venue)}</dd></div><div><dt>Price</dt><dd>${esc(w.price.label)} <span class="eb" data-eb data-until="${w.price.earlyUntil}" data-label="${esc(w.price.label)}" data-until-label="${esc(w.price.earlyUntilLabel)}" data-after="${esc(w.price.standardNote)}">early bird until ${esc(w.price.earlyUntilLabel)}</span></dd></div></dl>
           <div class="actions"><a class="btn btn-primary" href="${w.path}">See the day</a><a class="btn btn-ghost" href="${w.path}register/">Reserve a seat</a></div>
         </article>`).join('');
-  const body = `
+  const oldBody = `
     <section class="t-hero t-hero-index" aria-labelledby="ti-t">
       <div class="t-hero-copy">
         <p class="eyebrow">Intellica Training</p>
@@ -621,10 +615,35 @@ ${certificateBlock(catalog, 7)}
       <h2 id="team-t">Training a whole team?</h2>
       <p class="sub">We can run a workshop on your own system, or build a learning path across several courses for your staff. <a href="/consulting/">See how we work with teams</a>, or contact our team using the WhatsApp link.</p>
     </section>`;
+  HOW.old = oldBody;
   return page({
     title: 'Training | Intellica',
     description: `Hands-on training from Intellica: four academies: software engineering, cyber security for the AI age, AI governance, and AI for business. Next workshop: ${data.workshops[0].title}, ${data.workshops[0].dateLong}.`,
     canonicalPath: '/training/',
+    ld: null,
+    css: ['/training/catalog.css', '/training/architecture-academy/home-v2.css'],
+    body: homeBody({ catalog, cards, FAQ, arc: data.workshops[0] }),
+  });
+}
+
+/* ---------- how the courses work (the process, pedagogy and research sections moved off the home page, cp109) ---------- */
+
+function howPage() {
+  const a = HOW.old.indexOf('<section class="t-block" id="different"'), z = HOW.old.indexOf('<section class="t-block" id="live"');
+  const body = `
+    <section class="t-hero t-hero-single" aria-labelledby="how-h">
+      <div class="t-hero-copy">
+        <p class="eyebrow">Intellica Training</p>
+        <h1 id="how-h">How the courses work</h1>
+        <p class="lead">What you do in a lab, the tools you run, how a course is made and kept current, and the research behind the method.</p>
+        <div class="actions"><a class="btn btn-primary" href="/training/">Back to training</a><a class="btn btn-ghost" href="/training/start/">Find my route</a></div>
+      </div>
+    </section>
+${HOW.old.slice(a, z)}`;
+  return page({
+    title: 'How the courses work | Intellica Training',
+    description: 'The lab method, the tools you run, how each course is researched and kept current, and the evidence behind the teaching approach.',
+    canonicalPath: '/training/how-it-works/',
     ld: null,
     css: ['/training/catalog.css'],
     body,
@@ -664,6 +683,7 @@ function homeBlock() {
 /* ---------- write ---------- */
 
 write('training/index.html', indexPage());
+write('training/how-it-works/index.html', howPage());
 for (const w of data.workshops) {
   const dir = w.path.replace(/^\//, '');
   write(`${dir}index.html`, workshopPage(w));

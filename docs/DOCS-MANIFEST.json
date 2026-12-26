@@ -921,6 +921,14 @@
    "status": "canonical",
    "topic": "evidence-and-claims",
    "note": "Evidence levels E0 to E5 and the claims register"
+  },
+  {
+   "path": "docs/architecture-academy/NEW-CODESPACE.md",
+   "kind": "guide",
+   "owner": "arch",
+   "status": "canonical",
+   "topic": "new-codespace",
+   "note": "Short steps to set up a new Codespace or move the repo from a zip"
   }
  ]
 }

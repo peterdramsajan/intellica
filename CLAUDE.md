@@ -91,6 +91,8 @@ Why: documents had spread to 130 files with several homes per topic and chats ov
 
        New chat for lane <arch|cyber|aigov|aibiz|platform>. start_pack.zip is attached. Read CLAUDE.md first, then run node tools/docs-brief.mjs <lane> and read only what it prints. The latest checkpoint I have uploaded is cp<NN>, so your first zip is cp<NN+1>. Tell me in one sentence what you will do, then start.
 
+New Codespace or moved repo (from a zip, no scanning): `docs/architecture-academy/NEW-CODESPACE.md`.
+
 ## 2. Academy state (summary; the register is authoritative)
 
 Five academies: Software Engineering (renamed from Architecture in December 2026; six levels built as courses; Level 1 has 21 lessons, 14 on the exam syllabus and 7 beyond it; address and ids unchanged for now), Cyber Security (Level 1 `cyber-foundations` built; Level 2 is the existing 28-lesson `cybersecurity` course to be trimmed to 14 lessons; Levels 3 to 6 and the Range are next), AI Governance (Level 1 built, Levels 2 to 6 designed), AI for Business (pages generated, courses not enabled), and the shared platform. Per-course status, prices, lesson counts and wiring: `docs/arc42/A3-design-state-register.md` (section 5.5 of arc42 has the building blocks). Catalogue and prices: `site/training/catalog.json`.
