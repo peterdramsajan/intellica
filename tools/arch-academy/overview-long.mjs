@@ -43,10 +43,10 @@ const AREAS = [
   ['Leadership and practice', 'Level 6 covers strategy, money, people and regulation, ending in a strategy you defend.'],
 ];
 const WHO = [
-  ['You write software and use AI tools every day', 'Start at Level 1 and go straight to lessons 15 to 28. They give names and checks to habits you may already have.'],
+  ['You write software and use AI tools every day', 'Start at Level 1 and go straight to lessons 15 to 30. They give names and checks to habits you may already have.'],
   ['You are moving from coding into design', 'Start at Level 1, then Level 2 to learn to write your design down so others can act on it.'],
   ['You lead a team that uses agents', 'Take Level 1 lessons 15, 16, 17, 21 and 28, then Levels 4 and 5 for oversight, delivery and governance.'],
-  ['You are preparing for the iSAQB Foundation exam', 'Use Level 1 lessons 1 to 14, the question bank and the mock papers. Lessons 15 to 28 add engineering practice beyond the exam topics.'],
+  ['You are preparing for the iSAQB Foundation exam', 'Use Level 1 lessons 1 to 14, the question bank and the mock papers. Lessons 15 to 30 add engineering practice beyond the exam topics.'],
   ['You own or buy software and need to judge it', 'Read the Level 1 field guides for requirements, testing and security, then use the lab steps on your own system.'],
 ];
 const FAQ = [
@@ -54,7 +54,7 @@ const FAQ = [
   ['Do I have to use AI agents?', 'No. The method of specifying, delegating and verifying applies to a human colleague or a contractor as much as to an agent. The agent lessons show how the same habits apply when the worker is a tool.'],
   ['How long does a lesson take?', 'Plan on roughly an hour for the lesson, the lab step and the quiz, longer if you work on your own system. Short lessons can be read in the field guide alone.'],
   ['What do I end up with?', 'One growing artefact per course, such as an architecture file, a set of records or a verification plan, built step by step on a system you know. You can show it to a colleague, an employer or a client.'],
-  ['How are the exam lessons different from the others?', 'Level 1 lessons 1 to 14 follow the public topics of the iSAQB Foundation curriculum. Lessons 15 to 28 are Intellica content on software engineering practice and are not examined by it.'],
+  ['How are the exam lessons different from the others?', 'Level 1 lessons 1 to 14 follow the public topics of the iSAQB Foundation curriculum. Lessons 15 to 30 are Intellica content on software engineering practice, construction and computing foundations and are not examined by it.'],
   ['What is a lab receipt?', 'A Range lab runs a seeded simulator. When your design passes, you get a receipt with the seed and result codes that anyone can re-run and get the same numbers.'],
   ['Where do the facts come from?', 'Each lesson lists its sources. Where a study is a preprint or was read only at abstract level, the lesson says so. Cases and figures in examples are invented and marked as illustrative.'],
   ['Can I try before I pay?', 'Each course has free preview lessons. Use Find your path to see which courses suit your goal, including the ones to skip.'],

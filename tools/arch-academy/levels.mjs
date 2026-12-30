@@ -14,7 +14,7 @@ export const LEVELS = [
     capstone: 'One architecture file for a system you know, built across the lessons, with a section for each, and a mock-exam readiness report.',
     assessment: 'Five quiz questions per lesson, a lab health check of six items, and five timed mock exams. The certificate shows you finished the course; it is not proctored.',
     mapping: [
-      ['iSAQB CPSA-F curriculum 2025.1-rev2', 'Lessons 1 to 12 and 14 follow its six chapters and learning goals. Lesson 13 (AI) is Intellica extension content. Lessons 15 to 28 (software engineering in practice) go beyond the exam syllabus. See the mapping page.'],
+      ['iSAQB CPSA-F curriculum 2025.1-rev2', 'Lessons 1 to 12 and 14 follow its six chapters and learning goals. Lesson 13 (AI) is Intellica extension content. Lessons 15 to 30 (software engineering in practice, construction basics and a computing foundations self-check) go beyond the exam syllabus. See the mapping page.'],
       ['arc42 (Level 2)', 'The file you build here is the starting point for the Level 2 documentation baseline.'],
     ],
     caveat: 'Level 1 is independent self-study that follows the topics of the iSAQB Foundation curriculum. The external exam is booked separately; check its current rules with a certification body.',

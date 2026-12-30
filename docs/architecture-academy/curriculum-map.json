@@ -482,6 +482,36 @@
    "agent": true
   },
   {
+   "id": "1.29",
+   "level": 1,
+   "module": "Software engineering at work",
+   "title": "Construction Basics: Writing and Reading Code Well",
+   "url": "/training/software-architecture-foundations/course/construction-basics-writing-and-reading-code-well/",
+   "tagged": true,
+   "areas": [
+    "CON"
+   ],
+   "comps": [
+    "V"
+   ],
+   "agent": true
+  },
+  {
+   "id": "1.30",
+   "level": 1,
+   "module": "Software engineering at work",
+   "title": "Computing Foundations: A Self-Check",
+   "url": "/training/software-architecture-foundations/course/computing-foundations-a-self-check/",
+   "tagged": true,
+   "areas": [
+    "FND"
+   ],
+   "comps": [
+    "L"
+   ],
+   "agent": true
+  },
+  {
    "id": "2.1",
    "level": 2,
    "module": "Start here",
@@ -1991,32 +2021,6 @@
  ],
  "planned": [
   {
-   "id": "P1.1",
-   "level": 1,
-   "module": "Engineering foundations and lifecycle",
-   "title": "Computing, mathematical and engineering foundations: a self-check",
-   "areas": [
-    "FND"
-   ],
-   "comps": [
-    "L"
-   ],
-   "agent": false
-  },
-  {
-   "id": "P1.2",
-   "level": 1,
-   "module": "Engineering foundations and lifecycle",
-   "title": "Construction basics: writing and reading code well",
-   "areas": [
-    "CON"
-   ],
-   "comps": [
-    "V"
-   ],
-   "agent": false
-  },
-  {
    "id": "P2.1",
    "level": 2,
    "module": "Documentation that agents and teams act on",
@@ -2542,8 +2546,8 @@
    "planned": 1
   },
   "CON": {
-   "live": 0,
-   "planned": 8
+   "live": 1,
+   "planned": 7
   },
   "TST": {
    "live": 7,
@@ -2590,16 +2594,16 @@
    "planned": 2
   },
   "FND": {
-   "live": 0,
-   "planned": 1
+   "live": 1,
+   "planned": 0
   }
  },
  "byLevel": {
   "1": {
-   "live": 28,
-   "planned": 2,
+   "live": 30,
+   "planned": 0,
    "total": 30,
-   "agentAwareLive": 14
+   "agentAwareLive": 16
   },
   "2": {
    "live": 19,

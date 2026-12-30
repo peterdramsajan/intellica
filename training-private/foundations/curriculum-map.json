@@ -44,7 +44,9 @@
     "25": "Observability, Incidents and Learning from Failure",
     "26": "Interfaces, Data and Contracts That Last",
     "27": "Professional Practice: Ethics, Privacy and Communication",
-    "28": "Capstone: Plan a Staged Build from a Signed-off Design"
+    "28": "Capstone: Plan a Staged Build from a Signed-off Design",
+    "29": "Construction Basics: Writing and Reading Code Well",
+    "30": "Computing Foundations: A Self-Check"
   },
   "goals": [
     {
@@ -410,7 +412,7 @@
     },
     {
       "id": "X-SE",
-      "title": "Software engineering in practice: process, requirements, testing, security, change, maintenance, agents, review, delivery, planning, operations, interfaces, professional practice and a capstone (Intellica content beyond the exam syllabus)",
+      "title": "Software engineering in practice: process, requirements, testing, security, change, maintenance, agents, review, delivery, planning, operations, interfaces, professional practice and a capstone, construction basics and a computing foundations self-check (Intellica content beyond the exam syllabus)",
       "lessons": [
         15,
         16,
@@ -425,7 +427,9 @@
         25,
         26,
         27,
-        28
+        28,
+        29,
+        30
       ]
     }
   ]

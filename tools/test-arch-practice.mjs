@@ -11,8 +11,8 @@ import { buildCase, check, solve, wrong, bestOption, makeReceipt, verifyReceipt,
 const sha = async (s) => createHash('sha256').update(s).digest('hex');
 const SEEDS = Array.from({ length: 200 }, (_, i) => i + 1);
 
-test('there is one task for each of the 28 Level 1 lessons, with two rounds, hints and an account prompt', () => {
-  assert.equal(TASKS_L1.length, 28);
+test('there is one task for each of the 30 Level 1 lessons, with two rounds, hints and an account prompt', () => {
+  assert.equal(TASKS_L1.length, 30);
   TASKS_L1.forEach((t, i) => { assert.equal(t.lesson, i + 1); assert.equal(t.id, `1-${i + 1}`); assert.equal(t.rounds.length, 2); assert.ok(t.hints.length >= 2 && t.account && t.title); });
 });
 test('Level 2 has one task for each arc42 section lesson, with the lesson number in the id', () => {
