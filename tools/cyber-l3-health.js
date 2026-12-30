@@ -1,6 +1,6 @@
 // The Level 3 architecture dossier's health check, as a pure function (copied into the course by tools/cyber-level-course.mjs).
 // It checks structure and effort, never "correctness": a dossier needs a human reviewer, and the rubric is there for that.
-export const MAIN = Array.from({ length: 16 }, (_, i) => 's' + (i + 1));
+export const MAIN = Array.from({ length: 19 }, (_, i) => 's' + (i + 1));
 const words = (t) => (t.match(/\S+/g) || []).length;
 const own = (t) => t.split('\n').filter((l) => !/^\*\*(Lab|Task \d+|Evidence to include:)(\.|\*\*)/.test(l) && !/^## /.test(l)).join('\n');
 const HEX64 = /\b[0-9a-f]{64}\b/gi;
@@ -9,7 +9,7 @@ export function healthChecks({ text, started, arc42 }) {
   const out = [];
   const t = arc42();
   const miss = MAIN.filter((k) => !new RegExp(`^## ${k.slice(1)}\\. `, 'm').test(text(k)));
-  out.push({ ok: !miss.length, label: 'All 16 section headings are present', detail: miss.length ? `Missing: ${miss.map((k) => '§' + k.slice(1)).join(', ')}` : '' });
+  out.push({ ok: !miss.length, label: 'All 19 section headings are present', detail: miss.length ? `Missing: ${miss.map((k) => '§' + k.slice(1)).join(', ')}` : '' });
   const todo = MAIN.filter((k) => !started(k));
   out.push({ ok: !todo.length, label: 'Every section has been started', detail: todo.length ? `Still the template: ${todo.map((k) => '§' + k.slice(1)).join(', ')}` : '' });
   const open = [];
@@ -23,7 +23,7 @@ export function healthChecks({ text, started, arc42 }) {
   const left = MAIN.filter((k) => started(k) && /_Your answer\._/.test(text(k)));
   out.push({ ok: !open.length && !left.length, label: 'Every task in a started section has a real answer (12 words or more) and no placeholder is left', detail: open.length ? `Needs an answer: ${open.slice(0, 8).join(', ')}${open.length > 8 ? '…' : ''}` : left.length ? `Placeholders in: ${left.map((k) => '§' + k.slice(1)).join(', ')}` : '' });
   // Cascade thresholds, the resilience decision table, hardening limits and acceptance criteria only work with numbers.
-  const numeric = ['s7', 's9', 's11', 's14'].filter((k) => started(k) && !/\d/.test(own(text(k))));
+  const numeric = ['s7', 's9', 's11', 's17'].filter((k) => started(k) && !/\d/.test(own(text(k))));
   out.push({ ok: !numeric.length, label: 'The cascade, resilience, inference-hardening and safety-case sections contain numbers', detail: numeric.length ? `No numbers in: ${numeric.map((k) => '§' + k.slice(1)).join(', ')}` : '' });
   // The permission graph: at least five rows A1, A2 ... in section 3.
   const rows = own(text('s3')).split('\n').filter((l) => /^\s*\|\s*A\d+\s*\|/i.test(l));

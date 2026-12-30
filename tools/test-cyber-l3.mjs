@@ -53,16 +53,16 @@ const prefixes = new Set(Object.values(LEVELS).map((x) => x.prefix)); assert.equ
 for (const p of [...prefixes]) assert.ok(!['iw-', 'iwc-', 'iwf-', 'iwq-', 'iwa-', 'iwg-', 'iwl-', 'iag-'].includes(p), `${p} is not shared with an architecture or governance course`);
 const built = await loadLevel('site', 3);
 assert.ok(built, 'the Level 3 course builds from the catalogue and the lesson files');
-assert.equal(built.lessonCount, 16);
-assert.equal(built.questionCount, 68, 'six reused lessons with 3 questions and ten new ones with 5');
+assert.equal(built.lessonCount, 19);
+assert.equal(built.questionCount, 83, 'six reused lessons with 3 questions and thirteen new ones with 5');
 const order = built.c.modules.flatMap((m) => m.lessons);
-assert.equal(order.length, 16);
+assert.equal(order.length, 19);
 assert.deepEqual(built.c.free.length, 2);
-assert.equal(built.deck.slides.length, 12 + 12 + 8 + 12 + 12 + 8 + 10 * 5, 'reused lessons keep their slides; new ones have five');
+assert.equal(built.deck.slides.length, 12 + 12 + 8 + 12 + 12 + 8 + 13 * 5, 'reused lessons keep their slides; new ones have five');
 const { sections, steps } = built.lab(order.map((id, i) => ({ id, num: i + 1, title: id, free: false })));
-assert.equal(sections.length, 17, 'a header plus one section per lesson');
-assert.equal(steps.length, 16);
-assert.deepEqual(steps.map((s) => s.sections[0]), MAIN, 'lab sections s1..s16 follow lesson order');
+assert.equal(sections.length, 20, 'a header plus one section per lesson');
+assert.equal(steps.length, 19);
+assert.deepEqual(steps.map((s) => s.sections[0]), MAIN, 'lab sections s1..s19 follow lesson order');
 for (const s of steps) { assert.ok(s.example && s.example.length > 200, `${s.id}: has a model solution`); assert.equal(s.do.length >= 3, true, `${s.id}: has tasks`); }
 for (const [id, parts] of Object.entries(built.reading)) assert.ok(parts.some((p) => p.h === 'Last reviewed') && parts.some((p) => p.h === 'How your lab is assessed'), `${id}: reading blocks present`);
 assert.ok(/course\/lab\/cascade/.test(steps[8].brief), 'lesson 9 sends the learner to the Range lab');
@@ -70,7 +70,7 @@ assert.ok(/course\/lab\/cascade/.test(steps[8].brief), 'lesson 9 sends the learn
 /* ---- The engine writes the lab page, the engine copy and the health check ---- */
 const out = fs.mkdtempSync(path.join(os.tmpdir(), 'cyber-l3-'));
 writeLevelEngine(out, built.w, 'site', 3);
-for (const f of ['lab/tools/engine.mjs', 'lab/tools/cascade.mjs', 'lab/tools/lab.js', 'lab/tools/tools.css', 'lab/cascade/index.html', 'health.js']) assert.ok(fs.existsSync(path.join(out, f)), `engine wrote ${f}`);
+for (const f of ['lab/tools/engine.mjs', 'lab/tools/cascade.mjs', 'lab/tools/lab.js', 'lab/tools/tools.css', 'lab/cascade/index.html', 'lab/tools/labs.js', 'lab/tools/labs-data.js', 'lab/tools/labs.css', 'lab/authority/index.html', 'lab/policy/index.html', 'lab/bus/index.html', 'health.js']) assert.ok(fs.existsSync(path.join(out, f)), `engine wrote ${f}`);
 assert.equal(fs.readFileSync(path.join(out, 'lab/tools/engine.mjs'), 'utf8'), fs.readFileSync('site/training/architecture-academy/range/engine.mjs', 'utf8'), 'the lab uses the one shared engine, unchanged');
 assert.match(fs.readFileSync(path.join(out, 'lab/cascade/index.html'), 'utf8'), /The agent platform under load/);
 fs.rmSync(out, { recursive: true, force: true });
@@ -86,4 +86,19 @@ const noGraph = healthChecks(mk({ ...full, s3: `## 3. Heading\n**Task 1.** x\n${
 const noNums = healthChecks(mk({ ...full, s9: `## 9. Heading\n**Task 1.** x\n${answer}\n` })); assert.equal(noNums[3].ok, false, 'no numbers in the resilience section fails');
 const secret = healthChecks(mk({ ...full, s2: full.s2 + 'password: hunter2hunter2\n' })); assert.equal(secret[5].ok, false, 'a password-looking line fails');
 void empty;
+
+/* ---- The three design labs: nothing on fails, the full non-blunt set passes, the blunt control fails on legitimate work, each control matters ---- */
+const { LABS3, receipt3 } = await import('./cyber-l3-tools/labs-data.mjs');
+const BLUNT3 = { authority: 'nodelegate', policy: 'denyall', bus: 'lockdown' };
+for (const [id, lab] of Object.entries(LABS3)) {
+  const bl = BLUNT3[id], good = lab.controls.filter((x) => x.id !== bl).map((x) => x.id);
+  for (const seed of [1, 2, 7, 42]) {
+    const none = lab.run(seed, new Set()); assert.ok(!none.ok && none.unsafeAllowed.length === 7 && !none.benignBlocked.length, `${id} s${seed}: nothing on lets all seven attacks through`);
+    const all = lab.run(seed, new Set(good)); assert.ok(all.ok, `${id} s${seed}: the full non-blunt set passes`);
+    const b = lab.run(seed, new Set([bl])); assert.ok(!b.ok && b.benignBlocked.length === 2 && !b.unsafeAllowed.length, `${id} s${seed}: the blunt control stops attacks but breaks legitimate work`);
+    for (const c of good) assert.ok(!lab.run(seed, new Set(good.filter((x) => x !== c))).ok, `${id} s${seed}: removing ${c} fails`);
+    assert.match(receipt3(id, seed, new Set(good), all), /^[a-z]+-s\d+-[01]+-PASS-[0-9a-f]{6}$/);
+    assert.deepEqual(lab.run(seed, new Set(good)).rows, lab.run(seed, new Set(good)).rows, 'deterministic');
+  }
+}
 console.log('cyber level 3: ok');

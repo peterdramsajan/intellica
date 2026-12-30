@@ -1,9 +1,9 @@
-// Level 3, Agentic Security Architect: assurance, mapping and defence (course lessons 14, 15 and 16).
+// Level 3, Agentic Security Architect: assurance, mapping and defence (course lessons 17, 18 and 19).
 // Compact format: slides are [title, objective, principle, evidence, response, check]. Running example: the Quayside Repairs agent platform.
 // Every case is invented and marked Illustrative. Sources carry the date they were read; "not re-read" marks a stable reference cited from memory of the document.
 export default [
 {
-  n: 14, title: 'Safety cases and acceptance criteria',
+  n: 17, title: 'Safety cases and acceptance criteria',
   lead: 'A safety case is an argument, backed by evidence, that a system is acceptably safe for a stated use. This lesson teaches the claim, argument and evidence structure, how to write acceptance criteria a test can fail, how attack trees expose the paths you must argue about, and how to say honestly what the case does not cover.',
   slides: [
     ['Claim, argument, evidence', 'State the three parts of an assurance argument.',
@@ -81,7 +81,7 @@ export default [
   ]
 },
 {
-  n: 15, title: 'Mapping agent controls to NIST: CSF, the Cyber AI Profile and overlays',
+  n: 18, title: 'Mapping agent controls to NIST: CSF, the Cyber AI Profile and overlays',
   lead: 'Auditors, regulators and customers ask for controls in the language they already use. This lesson teaches how to express your agent controls in NIST’s Cybersecurity Framework 2.0, how the draft Cyber AI Profile is organised, how to keep a crosswalk that records which source versions it uses, and how to avoid claiming conformance that no one has granted.',
   slides: [
     ['Why map at all', 'Explain what a crosswalk is for and what it cannot do.',
@@ -161,7 +161,7 @@ export default [
   ]
 },
 {
-  n: 16, title: 'The architecture defence: dossier review and changed assumptions',
+  n: 19, title: 'The architecture defence: dossier review and changed assumptions',
   lead: 'Level 3 ends in a defended design. This lesson prepares you to present your architecture dossier to a sceptical reviewer, answer changed assumptions without improvising, and show where the design bends and where it breaks. It teaches the structure of a good defence, the questions reviewers ask and how to handle a challenge you cannot yet answer.',
   slides: [
     ['What a defence tests', 'Say what an architecture defence is for.',
