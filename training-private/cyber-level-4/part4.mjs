@@ -1,11 +1,11 @@
-// Level 4, Agentic Security Operations Professional: reporting, exercises, review and the operations defence (course lessons 15, 16, 17 and 18).
+// Level 4, Agentic Security Operations Professional: reporting, exercises, review and the operations defence (course lessons 17, 18, 19 and 20).
 // Compact format: slides are [title, objective, principle, evidence, response, check]. Running example: the Quayside Repairs agent platform.
 // Every case is invented and marked Illustrative. Sources carry the date they were read; "not re-read" marks a stable reference cited from memory of the document.
 // Notification duties differ by country, sector and date. These lessons teach how to prepare the facts and who to ask; they are not legal advice.
 import { quiz } from './quiz.mjs';
 export default [
 {
-  n: 15, title: 'Severity, communication and reporting duties',
+  n: 17, title: 'Severity, communication and reporting duties',
   lead: 'An incident has a second clock: the time within which someone outside the SOC must be told. This lesson rates severity on several dimensions, prepares the facts a notification needs, names the duties that may apply to an AI incident, and keeps what you know apart from what you suspect when the words go to a regulator, a customer or a board.',
   slides: [
     ['Severity in writing', 'Rate an incident on named dimensions and use the highest.',
@@ -20,7 +20,7 @@ export default [
       'An agent sent 38 customer records to an outside address. Which duty is most obviously triggered, and who confirms?'],
     ['Facts a notification needs', 'Prepare the content before the clock runs out.',
       'Collect what happened, when it was detected, what data and people are affected, what you have done and who to contact, and mark each as observed, inferred or unknown, because a notification cannot wait for certainty.',
-      'Notifications are typically phased, with an early notice that states what is known and a later one that adds detail (not re-read; check the text of each duty). The three-label discipline from lessons 7 and 11 carries over to these documents.',
+      'Notifications are typically phased, with an early notice that states what is known and a later one that adds detail (not re-read; check the text of each duty). The three-label discipline from lessons 8 and 12 carries over to these documents.',
       'Draft a one-page notification template with the six facts and a label on each, and keep it ready.',
       'The number of affected customers is not known at hour 24. What does the early notice say?'],
     ['Say it once, say it the same', 'Coordinate who speaks to whom.',
@@ -58,7 +58,7 @@ export default [
     ['Notification draft', 'Narrative without labels', 'Labels some facts', 'Six facts each labelled observed, inferred or unknown'],
     ['Coordination', 'Ad hoc', 'Audiences without owners', 'Owners, channels and a single fact sheet rule']
   ],
-  quiz: quiz(15, [
+  quiz: quiz(17, [
     ['An incident has Low availability impact and High data impact. What overall severity does a highest-impact rule give?',
       'High, because the most severe dimension decides.',
       ['Low, because availability is the dimension the SOC monitors first.', 'Medium, because the two levels are averaged.', 'Critical, because two dimensions are affected.'],
@@ -83,7 +83,7 @@ export default [
   sources: ['Cloud Security Alliance blog, “When the Playbook Breaks”, 2026-08-14 (read 2026-12-04).', 'OWASP GenAI Incident Response Guide 1.0 (summary page read 2026-12-04; document not re-read).', 'GDPR Article 33 and NIS2 notification stages (not re-read; confirm current text with counsel).', 'EU AI Act Article 73 (not re-read; check current dates).']
 },
 {
-  n: 16, title: 'Exercises: tabletop, seeded simulation and executive decisions',
+  n: 18, title: 'Exercises: tabletop, seeded simulation and executive decisions',
   lead: 'A playbook that has not been exercised is a document. This lesson designs exercises that find the gaps in a response before an incident does: a short tabletop for decisions, a seeded simulation so that no two participants get the same answer, and a scoring method that rewards containment quality and evidence handling and not only speed.',
   slides: [
     ['Exercise the playbook', 'State why and how often to exercise.',
@@ -136,7 +136,7 @@ export default [
     ['Rubric', 'Speed only', 'Criteria without pass levels', 'Five or more criteria with pass levels and the evidence to record'],
     ['Variants and gaps', 'One scenario for all', 'Variants without a seed record', 'Variants, a seed on the score and three expected gaps']
   ],
-  quiz: quiz(16, [
+  quiz: quiz(18, [
     ['What is the main purpose of an incident exercise?',
       'To find gaps in the playbook and the team before a real incident does.',
       ['To satisfy an annual audit requirement with a signed attendance sheet.', 'To train the model to respond to future incidents on its own.', 'To prove to customers that the platform cannot be attacked.'],
@@ -161,7 +161,7 @@ export default [
   sources: ['Cloud Security Alliance blog, “When the Playbook Breaks”, 2026-08-14 (read 2026-12-04).', 'The Range lab in this course (invented numbers; a model, not a prediction).']
 },
 {
-  n: 17, title: 'The post-incident review and the learning loop',
+  n: 19, title: 'The post-incident review and the learning loop',
   lead: 'The review is where an incident pays for itself. This lesson runs a blameless review, separates what stopped the harm from luck, writes actions that someone owns and can verify, and feeds the result into the replay corpus, the detections and the threat model so the next incident is smaller.',
   slides: [
     ['Blameless, not toothless', 'Run a review that finds causes rather than culprits.',
@@ -198,7 +198,7 @@ export default [
   case: 'Illustrative case. Mira leads the Quayside review the week after the supplier-description incident. The finding is not “the supplier’s build key was weak”. It is that the registry accepted a change with no approval record and nothing alerted on it. Six refunds to the attacker’s account were held by the approval gate, which Mira marks a control: it is required for refunds above 100 dollars, not dependent on who is on shift. Actions: a registry change-without-approval rule (Hana, 2026-12-18, check: replay of the incident trace fires it), a registry change event in telemetry (Mira, 2026-12-18, check: event appears in the expected-event test), a rotation of all publishing keys (Mira, 2026-12-31, check: audit log). Numbers: detected one minute after the start, contained at minute 7, cause removed at minute 20, 32 records.',
   lab: {
     title: 'Write the post-incident review for the Range incident',
-    intro: 'Write a review of your own run in the Range lab (lesson 13), or of the Quayside incident in the case above, using your timeline from lesson 11. Use invented details only.',
+    intro: 'Write a review of your own run in the Range lab (lesson 14), or of the Quayside incident in the case above, using your timeline from lesson 12. Use invented details only.',
     tasks: [
       'Write the decision table with at least five rows starting | P1 |, | P2 | and so on, with columns minute, decision, what was known, what was assumed and what you would do differently.',
       'List each harm that was prevented and mark it control or luck, with your evidence.',
@@ -214,7 +214,7 @@ export default [
     ['Control or luck', 'Credits the team', 'Lists prevented harms without evidence', 'Each marked control or luck with evidence'],
     ['Actions and metrics', 'Vague actions', 'Actions with owners but no check', 'Owner, date and verification for each, plus a metrics row']
   ],
-  quiz: quiz(17, [
+  quiz: quiz(19, [
     ['A review finds “the engineer approved the change”. What is the best next question?',
       'Why did the system let one approval carry that risk?',
       ['Which engineer should be retrained on approvals?', 'Why was the engineer on shift that night?', 'How many other approvals has this engineer made this year?'],
@@ -239,7 +239,7 @@ export default [
   sources: ['Cloud Security Alliance blog, “When the Playbook Breaks”, 2026-08-14 (read 2026-12-04).', 'Microsoft Learn, incident response for AI systems, updated 2026-04-13 (read 2026-12-04).']
 },
 {
-  n: 18, title: 'The operations defence: dossier review and changed assumptions',
+  n: 20, title: 'The operations defence: dossier review and changed assumptions',
   lead: 'The final test of an operations dossier is whether its author can explain the response when something changes. This lesson prepares the defence: how reviewers read a dossier, the changed assumptions they will raise, how to answer without bluffing, and how to show the break points and a plan to move them.',
   slides: [
     ['How a reviewer reads the dossier', 'Anticipate what a sceptical reviewer will check first.',
@@ -273,7 +273,7 @@ export default [
     'Prepare by writing the answers in a fixed form: what changes, which claim is affected, the first action, the evidence. For a six-hour telemetry outage, what changes is that detections go silent. The affected claims are the coverage claims in the detection report. The first action is a manual hunt of the highest-risk tools from the last good data and a temporary tightening of approvals. The evidence is the telemetry test and the break-point table. A form like this keeps the answer short and keeps you from guessing.',
     'The honest answer is always available: “I do not know, here is the test I would run and when I will report back”. It is better received than a confident guess, and it costs you nothing if you also have a list of dated open items. Finish by running a mock defence. Ask a colleague to raise five changed assumptions, record where you hesitated and fix those places in the dossier, because hesitation shows where the document and your understanding differ.'
   ],
-  case: 'Illustrative case. Hana defends the Quayside operations dossier to Tomas and an outside reviewer. The reviewer changes three assumptions. Telemetry fails for six hours: Hana says the detections go silent, the coverage claims in section 6 are affected, the first action is a manual hunt of refund and email tool calls from the last good data and tightened approvals, and the evidence is the expected-event test and the break-point table. The SOC copilot is compromised: lesson 8’s tier table limits it to read and draft, and approvals use gateway previews. A second agent is involved: the delegation rule and trace identifiers show the chain. Asked about a proposed technique she has not read, she says so, names the source she would read and adds a dated open item.',
+  case: 'Illustrative case. Hana defends the Quayside operations dossier to Tomas and an outside reviewer. The reviewer changes three assumptions. Telemetry fails for six hours: Hana says the detections go silent, the coverage claims in section 7 are affected, the first action is a manual hunt of refund and email tool calls from the last good data and tightened approvals, and the evidence is the expected-event test and the break-point table. The SOC copilot is compromised: lesson 9’s tier table limits it to read and draft, and approvals use gateway previews. A second agent is involved: the delegation rule and trace identifiers show the chain. Asked about a proposed technique she has not read, she says so, names the source she would read and adds a dated open item.',
   lab: {
     title: 'Prepare and rehearse the operations defence',
     intro: 'Assemble your operations dossier and prepare the defence pack. Rehearse with a colleague, or aloud on your own, and write down where you hesitated. Use invented details only.',
@@ -284,7 +284,7 @@ export default [
       'Write an open-items list with at least four items, each with an owner and a date, and the answer you would give when asked something you do not know.'
     ],
     evidence: 'A one-page summary, a changed-assumption table with at least five rows starting | A1 |, three break points with numbers, and an open-items list with owners and dates.',
-    model: '**Summary.** Quayside Repairs agent platform. First hour: snapshot, disable the narrowest tool, name the channel, notify the owner by minute 20. Strongest: telemetry (2), containment ladder (13), evidence handling (10). Weakest: coverage claims (6), reporting duties (15, awaiting counsel), exercise frequency (16).\n\n**Changed assumptions.** | A1 | telemetry fails for six hours | detections go silent | coverage claims in section 6 | manual hunt of refund and email calls from last good data; tighten approvals | expected-event test, break-point table | | A2 | the SOC copilot is compromised | its summaries cannot be trusted | triage accuracy claim | switch to manual triage; revoke its act tier | tier table, monthly sample results | | A3 | a second agent is involved | the chain is longer | forensic timeline completeness | follow the trace identifier through delegation | delegation rule, trace tests | | A4 | one analyst on call at night | first hour is slower | first-hour standard | the runbook step to disable a tool is single-person and takes 5 minutes | timed drill | | A5 | model provider outage | the SOC copilot and agents fail | availability of response | switch to the manual runbook | runbook, last drill date |.\n\n**Break points.** Leak rate above 25 records a minute with a 6-minute clue delay breaks the 100-record limit unless a broad action is taken at minute 3. More than 12 agents per analyst on call breaks the first-hour standard. A clue delay over 10 minutes breaks the narrow-containment plan.\n\n**Open items.** 1. Confirm the exact OWASP severity categories, Hana, 2026-12-18. 2. Counsel to confirm notification duties, Tomas, 2026-12-31. 3. Quarterly exercise schedule, Mira, 2027-01-15. 4. Copilot accuracy sample, Hana, monthly. If asked about something unknown: “I have not read that. I would read the source, test it on the replay corpus and report back by the date in the open items.”'
+    model: '**Summary.** Quayside Repairs agent platform. First hour: snapshot, disable the narrowest tool, name the channel, notify the owner by minute 20. Strongest: telemetry (2), containment ladder (13), evidence handling (10). Weakest: coverage claims (6), reporting duties (15, awaiting counsel), exercise frequency (16).\n\n**Changed assumptions.** | A1 | telemetry fails for six hours | detections go silent | coverage claims in section 7 | manual hunt of refund and email calls from last good data; tighten approvals | expected-event test, break-point table | | A2 | the SOC copilot is compromised | its summaries cannot be trusted | triage accuracy claim | switch to manual triage; revoke its act tier | tier table, monthly sample results | | A3 | a second agent is involved | the chain is longer | forensic timeline completeness | follow the trace identifier through delegation | delegation rule, trace tests | | A4 | one analyst on call at night | first hour is slower | first-hour standard | the runbook step to disable a tool is single-person and takes 5 minutes | timed drill | | A5 | model provider outage | the SOC copilot and agents fail | availability of response | switch to the manual runbook | runbook, last drill date |.\n\n**Break points.** Leak rate above 25 records a minute with a 6-minute clue delay breaks the 100-record limit unless a broad action is taken at minute 3. More than 12 agents per analyst on call breaks the first-hour standard. A clue delay over 10 minutes breaks the narrow-containment plan.\n\n**Open items.** 1. Confirm the exact OWASP severity categories, Hana, 2026-12-18. 2. Counsel to confirm notification duties, Tomas, 2026-12-31. 3. Quarterly exercise schedule, Mira, 2027-01-15. 4. Copilot accuracy sample, Hana, monthly. If asked about something unknown: “I have not read that. I would read the source, test it on the replay corpus and report back by the date in the open items.”'
   },
   rubric: [
     ['Summary', 'A description of the platform', 'Strengths only', 'First hour, three strongest and three weakest sections'],
@@ -292,7 +292,7 @@ export default [
     ['Break points', 'Says the design scales', 'Break points without numbers', 'Three break points with numbers and the action that moves each'],
     ['Open items', 'Bluffs', 'Lists unknowns without owners', 'Open items with owners, dates and an honest answer prepared']
   ],
-  quiz: quiz(18, [
+  quiz: quiz(20, [
     ['What is a reviewer mainly testing when they change an assumption?',
       'Whether you can reason from your design about what changes.',
       ['Whether you remember every figure in the dossier exactly.', 'Whether you can start the dossier again from nothing.', 'Whether the assumption was in the original plan.'],

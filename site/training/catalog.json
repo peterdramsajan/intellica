@@ -1772,7 +1772,7 @@
         "short": "Security Operations",
         "academy": "cybersecurity",
         "level": 4,
-        "lead": "Detect, investigate, contain and recover from incidents where the actor is an agent. Eighteen lessons, a Range lab that runs a seeded incident against the clock, and one operations dossier you defend at the end.",
+        "lead": "Detect, investigate, contain and recover from incidents where the actor is an agent. Twenty lessons, a Range lab that runs a seeded incident against the clock, three design labs for detection rules, automated response and threat intelligence, and one operations dossier you defend at the end.",
         "why": "An agent incident leaves different evidence, moves faster than a person and may not happen the same way twice. A security operations professional needs telemetry that answers the three questions of any agent alert, detections that survive rewording, evidence that stands up, containment that fits the cause and reviews that change the system. This level teaches that work and makes you do it.",
         "needs": "Level 1 plus security operations or engineering experience, or Level 2.",
         "outcomes": [
@@ -1813,6 +1813,7 @@
             "lessons": [
               "Detection engineering for agent behaviour",
               "Runtime Monitors and Honest Detection",
+              "Threat intelligence for agent systems: ATLAS, indicators and sharing",
               "Detection quality: replay, tuning and honest coverage"
             ]
           },
@@ -1833,6 +1834,7 @@
               "Reconstructing an agent incident: timeline, output, action and effect",
               "Incident Response, Containment and Recovery",
               "Graduated containment: the action ladder and the Range lab",
+              "Automated response and playbooks with guardrails",
               "Eradication and recovery: poisoned memory, tools and credentials"
             ]
           },
@@ -1849,29 +1851,31 @@
         ],
         "lab": {
           "title": "Write the operations dossier for one platform, and defend it",
-          "text": "Across the course you build one operations dossier for an agent platform you know: one lab section per lesson, eighteen in all. One lab is a Range lab that runs a seeded incident against the clock. Each lab is practice on a synthetic case with a model solution and a rubric. You do not attack real systems in the course.",
+          "text": "Across the course you build one operations dossier for an agent platform you know: one lab section per lesson, twenty in all. One lab is a Range lab that runs a seeded incident against the clock, and three design labs replay made-up cases against the controls you choose. Each lab is practice on a synthetic case with a model solution and a rubric. You do not attack real systems in the course.",
           "steps": [
             "Lesson 1: Start the operations dossier and write the three-question case skeleton",
             "Lesson 2: Write the telemetry schema for one agent platform",
             "Lesson 3: Build an agentic audit event and detection plan",
             "Lesson 4: Write a six-rule detection set with technique mapping",
             "Lesson 5: Write three runtime rules and a fair detection test",
-            "Lesson 6: Measure a detection set against a replay corpus",
-            "Lesson 7: Triage three agent alerts and write one case note",
-            "Lesson 8: Threat model and harden a SOC copilot",
-            "Lesson 9: Plan and report one threat hunt",
-            "Lesson 10: Write the evidence handling plan and custody table",
-            "Lesson 11: Build a four-layer timeline and a findings list",
-            "Lesson 12: Run an agentic incident-response tabletop",
-            "Lesson 13: Run the incident simulation and write the containment plan",
-            "Lesson 14: Write the eradication, restoration and validation plan",
-            "Lesson 15: Write the severity table, the duty register and a notification draft",
-            "Lesson 16: Design a 90-minute exercise and a scoring rubric",
-            "Lesson 17: Write the post-incident review for the Range incident",
-            "Lesson 18: Prepare and rehearse the operations defence"
+            "Lesson 6: Turn one shared report into a mapped, graded and tested detection",
+            "Lesson 7: Measure a detection set against a replay corpus",
+            "Lesson 8: Triage three agent alerts and write one case note",
+            "Lesson 9: Threat model and harden a SOC copilot",
+            "Lesson 10: Plan and report one threat hunt",
+            "Lesson 11: Write the evidence handling plan and custody table",
+            "Lesson 12: Build a four-layer timeline and a findings list",
+            "Lesson 13: Run an agentic incident-response tabletop",
+            "Lesson 14: Run the incident simulation and write the containment plan",
+            "Lesson 15: Design a safe automated response for two detections",
+            "Lesson 16: Write the eradication, restoration and validation plan",
+            "Lesson 17: Write the severity table, the duty register and a notification draft",
+            "Lesson 18: Design a 90-minute exercise and a scoring rubric",
+            "Lesson 19: Write the post-incident review for the Range incident",
+            "Lesson 20: Prepare and rehearse the operations defence"
           ],
           "checks": [
-            "All 18 section headings are present",
+            "All 20 section headings are present",
             "Every section has been started",
             "Every task in a started section has a real answer (12 words or more) and no placeholder is left",
             "The detection-quality, containment, reporting and exercise sections contain numbers",
@@ -1886,7 +1890,7 @@
         "course": {
           "enabled": true,
           "headline": "Detect it, contain it, prove it, and learn from it.",
-          "lead": "Eighteen concise lessons across five modules, each with a worked case, a field guide, check questions and a guided lab. The eighteen lab steps build one operations dossier. A Range lab puts you in a seeded incident, with telemetry arriving over an hour, in your browser.",
+          "lead": "Twenty concise lessons across five modules, each with a worked case, a field guide, check questions and a guided lab. The twenty lab steps build one operations dossier. A Range lab puts you in a seeded incident, with telemetry arriving over an hour, in your browser.",
           "honesty": "This is self-study: every lesson has a field guide, worked case, knowledge check and guided lab, with a model solution and rubric for self-review. The completion certificate records progress reported by your browser; it is not proctored and your lab work is not independently marked. Credit towards an external certification is awarded only by its owner. Cases marked Illustrative are invented. The Range lab uses invented numbers, models an incident in simplified form and tests nothing real. Notification duties vary by country, sector and date; the course teaches how to prepare the facts and is not legal advice.",
           "free": [
             1,
@@ -1899,7 +1903,7 @@
             },
             {
               "title": "One growing dossier",
-              "text": "After every lesson a lab asks you to do real operations work on a synthetic case, then apply it to a platform you know. The eighteen sections join into one dossier you download at the end."
+              "text": "After every lesson a lab asks you to do real operations work on a synthetic case, then apply it to a platform you know. The twenty sections join into one dossier you download at the end."
             },
             {
               "title": "A Range lab",

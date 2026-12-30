@@ -1,10 +1,10 @@
-// Level 4, Agentic Security Operations Professional: detection quality, triage, securing SOC agents and hunting (course lessons 6, 7, 8 and 9).
+// Level 4, Agentic Security Operations Professional: detection quality, triage, securing SOC agents and hunting (course lessons 7, 8, 9 and 10).
 // Compact format: slides are [title, objective, principle, evidence, response, check]. Running example: the Quayside Repairs agent platform.
 // Every case is invented and marked Illustrative. Sources carry the date they were read; "not re-read" marks a stable reference cited from memory of the document.
 import { quiz } from './quiz.mjs';
 export default [
 {
-  n: 6, title: 'Detection quality: replay, tuning and honest coverage',
+  n: 7, title: 'Detection quality: replay, tuning and honest coverage',
   lead: 'A detection nobody has measured is a hope. This lesson measures detections with a replay corpus, reads precision and recall without fooling yourself, tunes thresholds with a record of why, and reports coverage in a way that tells the truth about what the team would and would not see.',
   slides: [
     ['Measure before you trust', 'Explain why every detection needs measured results.',
@@ -57,7 +57,7 @@ export default [
     ['Tuning', 'Changes thresholds without record', 'Records the change but not the effect', 'Date, change, before and after numbers and an approver'],
     ['Coverage report', 'A single percentage', 'A list of detected scenarios only', 'Misses first, each with what would be needed to see it']
   ],
-  quiz: quiz(6, [
+  quiz: quiz(7, [
     ['A rule alerted 10 times and 4 were real incidents. What is its precision?',
       '40 percent, because 4 of the 10 alerts were real.',
       ['60 percent, because 6 of the 10 alerts were handled correctly by the analyst.', '4 percent, because only 4 incidents were found in total.', '100 percent, because every alert was investigated by a person.'],
@@ -82,7 +82,7 @@ export default [
   sources: ['CSA research note, “MITRE ATT&CK and ATLAS Agentic Gap Analysis”, draft 2026-03-27 (read 2026-12-04).', 'Microsoft Learn, incident response for AI systems, updated 2026-04-13 (read 2026-12-04).']
 },
 {
-  n: 7, title: 'Triage and alert investigation for agent incidents',
+  n: 8, title: 'Triage and alert investigation for agent incidents',
   lead: 'Triage turns an alert into a decision: ignore, watch, contain or escalate. This lesson triages agent alerts with a short fixed sequence, reads a trace as a story with evidence at each step, separates what was seen from what was inferred, and writes a case note someone else can pick up at 3 a.m.',
   slides: [
     ['Triage is a decision, not a diagnosis', 'State what a triage must produce in the first minutes.',
@@ -135,7 +135,7 @@ export default [
     ['Blast radius', 'Names the agent only', 'Lists tools but not documents or downstream systems', 'Reachable documents, tools and downstream systems, with a first check'],
     ['Case note', 'Narrative without labels', 'Labels some lines', 'Every line labelled, unknowns listed, next action with owner and time']
   ],
-  quiz: quiz(7, [
+  quiz: quiz(8, [
     ['What must triage produce in the first minutes?',
       'A decision to ignore, watch, contain or escalate, with a reason and a confidence level.',
       ['A complete root-cause analysis with a timeline, ready to send to management.', 'A list of every user who might be affected by the alert.', 'A recommendation to rebuild the affected agent from a clean image.'],
@@ -160,7 +160,7 @@ export default [
   sources: ['Microsoft Learn, incident response for AI systems, updated 2026-04-13 (read 2026-12-04).', 'Cloud Security Alliance blog, “When the Playbook Breaks”, 2026-08-14 (read 2026-12-04).']
 },
 {
-  n: 8, title: 'Securing the SOC’s own agents',
+  n: 9, title: 'Securing the SOC’s own agents',
   lead: 'A triage copilot reads alerts, emails and logs written by strangers, and calls tools that can change real systems. That makes it an agent with exactly the weaknesses this academy teaches. This lesson secures the agents a SOC uses, from injection through logs to approval gates and audit trails, and shows how to use AI help without trusting it.',
   slides: [
     ['The SOC copilot is an agent', 'Recognise that defender tooling carries the same risks.',
@@ -213,7 +213,7 @@ export default [
     ['Tiers and approval', 'Everything allowed', 'Tiers without approvals', 'Read, draft and act tiers with named approval and gateway preview for acts'],
     ['Verification', 'Trusts summaries', 'Says “check” without a rule', 'A record-link rule, a sample size and a restriction threshold']
   ],
-  quiz: quiz(8, [
+  quiz: quiz(9, [
     ['Why is a log line a risk to an AI triage helper?',
       'Outsiders write many log fields, and a model may follow a hidden instruction.',
       ['Log lines are too long for a model to read in a single request.', 'Logs are encrypted, so the helper cannot tell what they contain.', 'Log lines are updated after the helper reads them, which confuses its summary.'],
@@ -238,7 +238,7 @@ export default [
   sources: ['OWASP Top 10 for Agentic Applications 2026 (read 2026-12-04).', 'Level 3 lessons on least agency and approvals in this academy.']
 },
 {
-  n: 9, title: 'Threat hunting with agent traces',
+  n: 10, title: 'Threat hunting with agent traces',
   lead: 'Hunting starts without an alert. This lesson forms hypotheses about how an agent platform could be abused, finds the data that would show it, joins agent traces with identity, cloud and data-access records, and writes a hunt report that says what was looked for, what was found and what the hunt could not see.',
   slides: [
     ['A hunt starts with a hypothesis', 'Write a testable hypothesis for an agent platform.',
@@ -291,7 +291,7 @@ export default [
     ['Findings', 'Lists facts without a rating', 'Rates severity without a reason', 'Facts, a severity with a reason and an action'],
     ['Blind spots', 'Says nothing found', 'Lists gaps without requests', 'At least three gaps each filed as a telemetry request with an owner']
   ],
-  quiz: quiz(9, [
+  quiz: quiz(10, [
     ['What makes a threat hunt different from browsing the logs?',
       'It starts from a hypothesis that names what an attacker would leave and where to look.',
       ['It uses only data from the last hour, because older records are unreliable.', 'It is run by the vendor and not by the organisation’s own staff.', 'It only looks at systems that have already raised an alert.'],

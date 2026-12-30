@@ -1,4 +1,4 @@
-// Range lab definition and engine: "The agent incident" (Cyber Level 4, lessons 13 and 16). Pure functions, no browser or network, so the page, the tests and an offline checker all run the same code.
+// Range lab definition and engine: "The agent incident" (Cyber Level 4, lessons 14 and 18). Pure functions, no browser or network, so the page, the tests and an offline checker all run the same code.
 // One invented incident at an invented company (Illustrative) over 60 minutes. The cause, the start minute and the leak rate come from the learner's seed; the learner's actions are the only other input.
 // This is a model of decisions under a clock. It does not model real attackers, real systems or real data, and a pass proves nothing about a real platform.
 // Shared primitives (REQ-0300 answer, cp80): the seeded generator and the canonical form come from the Range kernel, so a seed means the same in every engine.

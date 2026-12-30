@@ -61,7 +61,7 @@ console.log('certificate api: all checks passed');
   const key = (id) => crypto.createHmac('sha256', master).update('course:' + id).digest('base64url');
   const proof = (k) => crypto.createHash('sha256').update('board-v1:' + k).digest('base64url');
   const e3 = { DB, BOARD_PROOF: proof(master.toString('base64url')), SECRETS: { courseKey: master.toString('base64url') } };
-  const ca = { course: 'cyber-operations', name: 'Ops Buyer', proof: proof(key('cyber-operations')), record: { lessons: 18, sections: 18, checks: 6, mastered: 60 } };
+  const ca = { course: 'cyber-operations', name: 'Ops Buyer', proof: proof(key('cyber-operations')), record: { lessons: 20, sections: 20, checks: 6, mastered: 70 } };
   const ok = await call('POST', '/api/cert/issue', ca, e3);
   assert.equal(ok.status, 200, JSON.stringify(ok.body));
   for (const other of ['cybersecurity', 'cyber-foundations', 'cyber-application', 'cyber-architect']) assert.equal((await call('POST', '/api/cert/issue', { ...ca, proof: proof(key(other)) }, e3)).status, 403, other + ' key does not claim a Level 4 certificate');

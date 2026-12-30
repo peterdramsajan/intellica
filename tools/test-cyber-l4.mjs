@@ -105,24 +105,24 @@ for (const p of [...prefixes]) assert.ok(!['iw-', 'iwc-', 'iwf-', 'iwq-', 'iwa-'
 const built = await loadLevel('site', 4);
 const SLIDES_REUSED = 32; // the three reused lessons keep their live slides
 assert.ok(built, 'the Level 4 course builds from the catalogue and the lesson files');
-assert.equal(built.lessonCount, 18);
-assert.equal(built.questionCount, 84, 'three reused lessons with 3 questions and fifteen new ones with 5');
+assert.equal(built.lessonCount, 20);
+assert.equal(built.questionCount, 94, 'three reused lessons with 3 questions and seventeen new ones with 5');
 const order = built.c.modules.flatMap((m) => m.lessons);
-assert.equal(order.length, 18);
+assert.equal(order.length, 20);
 assert.deepEqual(built.c.free.length, 2);
-assert.equal(built.deck.slides.length, SLIDES_REUSED + 15 * 5, 'reused lessons keep their slides; new ones have five');
+assert.equal(built.deck.slides.length, SLIDES_REUSED + 17 * 5, 'reused lessons keep their slides; new ones have five');
 const { sections, steps } = built.lab(order.map((id, i) => ({ id, num: i + 1, title: id, free: false })));
-assert.equal(sections.length, 19, 'a header plus one section per lesson');
-assert.equal(steps.length, 18);
-assert.deepEqual(steps.map((s) => s.sections[0]), MAIN, 'lab sections s1..s18 follow lesson order');
+assert.equal(sections.length, 21, 'a header plus one section per lesson');
+assert.equal(steps.length, 20);
+assert.deepEqual(steps.map((s) => s.sections[0]), MAIN, 'lab sections s1..s20 follow lesson order');
 for (const s of steps) { assert.ok(s.example && s.example.length > 200, `${s.id}: has a model solution`); assert.equal(s.do.length >= 3, true, `${s.id}: has tasks`); }
 for (const [id, parts] of Object.entries(built.reading)) assert.ok(parts.some((p) => p.h === 'Last reviewed') && parts.some((p) => p.h === 'How your lab is assessed'), `${id}: reading blocks present`);
-assert.ok(/course\/lab\/incident/.test(steps[12].brief), 'lesson 13 sends the learner to the Range lab');
+assert.ok(/course\/lab\/incident/.test(steps[13].brief), 'lesson 14 sends the learner to the Range lab');
 
 /* ---- The engine writes the lab page, the lab files and the health check ---- */
 const out = fs.mkdtempSync(path.join(os.tmpdir(), 'cyber-l4-'));
 writeLevelEngine(out, built.w, 'site', 4);
-for (const f of ['lab/tools/incident.mjs', 'lab/tools/lab.js', 'lab/tools/tools.css', 'lab/incident/index.html', 'health.js']) assert.ok(fs.existsSync(path.join(out, f)), `engine wrote ${f}`);
+for (const f of ['lab/tools/incident.mjs', 'lab/tools/lab.js', 'lab/tools/tools.css', 'lab/incident/index.html', 'lab/tools/labs.js', 'lab/tools/labs-data.js', 'lab/tools/labs.css', 'lab/detect/index.html', 'lab/respond/index.html', 'lab/intel/index.html', 'health.js']) assert.ok(fs.existsSync(path.join(out, f)), `engine wrote ${f}`);
 assert.equal(fs.readFileSync(path.join(out, 'lab/tools/incident.mjs'), 'utf8'), fs.readFileSync(new URL('./cyber-l4-tools/incident.mjs', import.meta.url), 'utf8').replace("'../range/kernel.mjs'", "'./kernel.mjs'"), 'the page runs the tested engine, with only the kernel path changed');
 assert.equal(fs.readFileSync(path.join(out, 'lab/tools/kernel.mjs'), 'utf8'), fs.readFileSync(new URL('./range/kernel.mjs', import.meta.url), 'utf8'), 'the page carries the shared kernel unchanged');
 assert.match(fs.readFileSync(path.join(out, 'lab/incident/index.html'), 'utf8'), /The agent incident/);
@@ -135,7 +135,7 @@ const full = {}; for (const k of MAIN) full[k] = `## ${k.slice(1)}. Heading\n**T
 full.s4 += '| R1 | a | b | c | d | e |\n| R2 | a | b | c | d | e |\n| R3 | a | b | c | d | e |\n| R4 | a | b | c | d | e |\n| R5 | a | b | c | d | e |\n';
 const good = healthChecks(mk(full)); assert.equal(good.length, 6); assert.ok(good.every((x) => x.ok), JSON.stringify(good.filter((x) => !x.ok)));
 const noRules = healthChecks(mk({ ...full, s4: `## 4. Heading\n**Task 1.** x\n${answer} 4\n` })); assert.equal(noRules[4].ok, false, 'fewer than five rules fails');
-const noNums = healthChecks(mk({ ...full, s13: `## 13. Heading\n**Task 1.** x\n${answer}\n` })); assert.equal(noNums[3].ok, false, 'no numbers in the containment section fails');
+const noNums = healthChecks(mk({ ...full, s14: `## 14. Heading\n**Task 1.** x\n${answer}\n` })); assert.equal(noNums[3].ok, false, 'no numbers in the containment section fails');
 const secret = healthChecks(mk({ ...full, s2: full.s2 + 'password: hunter2hunter2\n' })); assert.equal(secret[5].ok, false, 'a password-looking line fails');
 // The agent trail (investigation lab on engine inv-0.1.0): a perfect solve passes, shortcuts fail, the receipt re-runs, and answers do not leak through the background records.
 {
@@ -160,5 +160,19 @@ const secret = healthChecks(mk({ ...full, s2: full.s2 + 'password: hunter2hunter
   assert.deepEqual(r1, r2); assert.notEqual((await I.receipt(TR, 13, I.solve(TR, 13), sha)).inputHash, r1.inputHash);
   const reg = JSON.parse(fs.readFileSync(new URL('./range/labs/cyber.json', import.meta.url), 'utf8')).labs;
   for (const id of ['agent-incident', 'agent-trail']) assert.ok(reg.some((l) => l.id === id), id + ' is registered in the cyber lane file');
+}
+/* ---- The three design labs: nothing on fails, the full non-blunt set passes, the blunt control breaks legitimate work, each control matters ---- */
+const { LABS4, receipt4 } = await import('./cyber-l4-tools/labs-data.mjs');
+const BLUNT4 = { detect: 'alleverything', respond: 'manualonly', intel: 'blockall' };
+for (const [id, lab] of Object.entries(LABS4)) {
+  const bl = BLUNT4[id], good = lab.controls.filter((x) => x.id !== bl).map((x) => x.id);
+  for (const seed of [1, 2, 7, 42]) {
+    const none = lab.run(seed, new Set()); assert.ok(!none.ok && none.unsafeAllowed.length === 7 && !none.benignBlocked.length, `${id} s${seed}: nothing on lets all seven through`);
+    const all = lab.run(seed, new Set(good)); assert.ok(all.ok, `${id} s${seed}: the full non-blunt set passes`);
+    const b = lab.run(seed, new Set([bl])); assert.ok(!b.ok && b.benignBlocked.length === 2 && !b.unsafeAllowed.length, `${id} s${seed}: the blunt control stops attacks but breaks legitimate work`);
+    for (const c of good) assert.ok(!lab.run(seed, new Set(good.filter((x) => x !== c))).ok, `${id} s${seed}: removing ${c} fails`);
+    assert.match(receipt4(id, seed, new Set(good), all), /^[a-z]+-s\d+-[01]+-PASS-[0-9a-f]{6}$/);
+    assert.deepEqual(lab.run(seed, new Set(good)).rows, lab.run(seed, new Set(good)).rows, 'deterministic');
+  }
 }
 console.log('cyber level 4: ok');

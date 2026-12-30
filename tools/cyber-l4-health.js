@@ -1,6 +1,6 @@
 // The Level 4 operations dossier's health check, as a pure function (copied into the course by tools/cyber-level-course.mjs).
 // It checks structure and effort, never "correctness": a dossier needs a human reviewer, and the rubric is there for that.
-export const MAIN = Array.from({ length: 18 }, (_, i) => 's' + (i + 1));
+export const MAIN = Array.from({ length: 20 }, (_, i) => 's' + (i + 1));
 const words = (t) => (t.match(/\S+/g) || []).length;
 const own = (t) => t.split('\n').filter((l) => !/^\*\*(Lab|Task \d+|Evidence to include:)(\.|\*\*)/.test(l) && !/^## /.test(l)).join('\n');
 const HEX64 = /\b[0-9a-f]{64}\b/gi;
@@ -9,7 +9,7 @@ export function healthChecks({ text, started, arc42 }) {
   const out = [];
   const t = arc42();
   const miss = MAIN.filter((k) => !new RegExp(`^## ${k.slice(1)}\\. `, 'm').test(text(k)));
-  out.push({ ok: !miss.length, label: 'All 18 section headings are present', detail: miss.length ? `Missing: ${miss.map((k) => '§' + k.slice(1)).join(', ')}` : '' });
+  out.push({ ok: !miss.length, label: 'All 20 section headings are present', detail: miss.length ? `Missing: ${miss.map((k) => '§' + k.slice(1)).join(', ')}` : '' });
   const todo = MAIN.filter((k) => !started(k));
   out.push({ ok: !todo.length, label: 'Every section has been started', detail: todo.length ? `Still the template: ${todo.map((k) => '§' + k.slice(1)).join(', ')}` : '' });
   const open = [];
@@ -23,7 +23,7 @@ export function healthChecks({ text, started, arc42 }) {
   const left = MAIN.filter((k) => started(k) && /_Your answer\._/.test(text(k)));
   out.push({ ok: !open.length && !left.length, label: 'Every task in a started section has a real answer (12 words or more) and no placeholder is left', detail: open.length ? `Needs an answer: ${open.slice(0, 8).join(', ')}${open.length > 8 ? '…' : ''}` : left.length ? `Placeholders in: ${left.map((k) => '§' + k.slice(1)).join(', ')}` : '' });
   // Detection quality, containment, exercises and reporting only work with numbers.
-  const numeric = ['s6', 's13', 's15', 's16'].filter((k) => started(k) && !/\d/.test(own(text(k))));
+  const numeric = ['s7', 's14', 's17', 's18'].filter((k) => started(k) && !/\d/.test(own(text(k))));
   out.push({ ok: !numeric.length, label: 'The detection-quality, containment, reporting and exercise sections contain numbers', detail: numeric.length ? `No numbers in: ${numeric.map((k) => '§' + k.slice(1)).join(', ')}` : '' });
   // The detection set: at least five rules R1, R2 ... in section 4.
   const rows = own(text('s4')).split('\n').filter((l) => /^\s*\|\s*R\d+\s*\|/i.test(l));

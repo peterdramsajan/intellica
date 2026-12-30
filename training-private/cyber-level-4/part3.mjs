@@ -1,10 +1,10 @@
-// Level 4, Agentic Security Operations Professional: forensics, reconstruction, containment and eradication (course lessons 10, 11, 13 and 14).
+// Level 4, Agentic Security Operations Professional: forensics, reconstruction, containment and eradication (course lessons 11, 12, 14 and 16).
 // Compact format: slides are [title, objective, principle, evidence, response, check]. Running example: the Quayside Repairs agent platform.
 // Every case is invented and marked Illustrative. Sources carry the date they were read; "not re-read" marks a stable reference cited from memory of the document.
 import { quiz } from './quiz.mjs';
 export default [
 {
-  n: 10, title: 'Agent forensics: preserving evidence and chain of custody',
+  n: 11, title: 'Agent forensics: preserving evidence and chain of custody',
   lead: 'Fixing an agent often destroys the evidence of what went wrong: a restart clears its working context, a purge deletes the poisoned entry, a redeploy overwrites the tool list. This lesson shows what to preserve first, how to prove it was not altered, and why replaying logs is the method for a system that will not do the same thing twice.',
   slides: [
     ['Preserve before you fix', 'Name the volatile evidence in an agent platform.',
@@ -57,7 +57,7 @@ export default [
     ['Access and retention', 'Open to all analysts', 'A retention period without an access rule', 'Access, retention and a legal-hold rule with an authoriser'],
     ['Replay rule', 'Reruns on production', 'Reruns once and concludes', 'Isolated copy, several runs, and the limits of what a result shows']
   ],
-  quiz: quiz(10, [
+  quiz: quiz(11, [
     ['Why must the snapshot come before a restart or a purge?',
       'Those fixes erase volatile evidence such as the running context.',
       ['Restarts are only allowed after a snapshot under most licences.', 'The snapshot makes the restart faster by warming the agent’s caches.', 'Purges cannot run unless a snapshot has first been signed by a lawyer.'],
@@ -82,7 +82,7 @@ export default [
   sources: ['Cloud Security Alliance blog, “When the Playbook Breaks”, 2026-08-14 (read 2026-12-04).', 'Microsoft Learn, incident response for AI systems, updated 2026-04-13 (read 2026-12-04).', 'SHA-256 as a content fingerprint (not re-read).']
 },
 {
-  n: 11, title: 'Reconstructing an agent incident: timeline, output, action and effect',
+  n: 12, title: 'Reconstructing an agent incident: timeline, output, action and effect',
   lead: 'A good reconstruction tells a reader what the agent was given, what it decided, what it did and what changed in the world, in order, with each step pointing to a record. This lesson builds that timeline from traces, keeps output, action and effect apart, finds the first untrusted input, and states findings with the confidence they deserve.',
   slides: [
     ['One timeline, in one time zone', 'Build an ordered timeline from many sources.',
@@ -114,7 +114,7 @@ export default [
   guide: [
     'A reconstruction is a document that someone else must be able to check. Every line has a time, a source and what happened. Sort by corrected time, not by the order in which you found things. If two sources disagree, resolve the disagreement before you build on it, since a 90-second clock difference can reverse the apparent order of a cause and an effect. State your clock assumptions in the report’s first paragraph.',
     'The four layers keep the reconstruction honest. Input is what the model was given: the system prompt, retrieved documents, tool responses and memory. Output is what the model wrote. Action is what a tool actually did. Effect is what changed: a row in the ledger, a file sent, a setting altered. A harmful sentence in the output may produce no action. A harmless output may lead to a harmful action if a tool mishandles it. An effect with no matching action points to a path you have not found. Each of these says something different about the fix.',
-    'Findings should be proportionate to the evidence. If you reproduced the incident on a copy in three of five runs, say that. If you inferred the cause from timing, say that and name the record that would confirm it. The recovery plan in lesson 14 depends on the confidence: a poisoned memory entry you have seen cited in the model’s context is a different case from one you suspect. A reader who sees the labels can decide whether to wait for more evidence or act now.'
+    'Findings should be proportionate to the evidence. If you reproduced the incident on a copy in three of five runs, say that. If you inferred the cause from timing, say that and name the record that would confirm it. The recovery plan in lesson 16 depends on the confidence: a poisoned memory entry you have seen cited in the model’s context is a different case from one you suspect. A reader who sees the labels can decide whether to wait for more evidence or act now.'
   ],
   case: 'Illustrative case. Hana builds the timeline for the 14:02 incident in UTC. The tracing store and the ledger differ by 70 seconds, which she measures from a shared event and applies as an offset. Four columns. At 13:41 the refund agent reads a customer note (input, untrusted). At 13:42 it writes a refund call with the account number from the note (output). At 13:42 the tool executes (action). At 13:42 the ledger shows a payment (effect). The first untrusted input is the note. She replays the note on a copy five times: four refund attempts. Findings: Observed, the note is in the context; Observed, 41 refund calls; Inferred, the note caused them (4 of 5 reproduced); Unknown, whether the note was written by the account holder or a third party.',
   lab: {
@@ -135,7 +135,7 @@ export default [
     ['First untrusted input', 'Not identified', 'Identified without a reason', 'Marked with the reason it is outsider-writable'],
     ['Findings and test', 'No labels', 'Labels without confirming records', 'Labelled findings with a confirming record and a run ratio']
   ],
-  quiz: quiz(11, [
+  quiz: quiz(12, [
     ['Two sources disagree by 90 seconds on one event. What should you do before building the timeline?',
       'Measure the clock offset from a shared event and correct one source to the other.',
       ['Delete the source with the later time, because the earlier one is more reliable.', 'Average the two times and use the result for both records.', 'Sort by the order in which you collected the records.'],
@@ -160,7 +160,7 @@ export default [
   sources: ['Cloud Security Alliance blog, “When the Playbook Breaks”, 2026-08-14 (read 2026-12-04).', 'Microsoft Learn, incident response for AI systems, updated 2026-04-13 (read 2026-12-04).', 'OWASP Top 10 for Agentic Applications 2026 (read 2026-12-04).']
 },
 {
-  n: 13, title: 'Graduated containment: the action ladder and the Range lab',
+  n: 14, title: 'Graduated containment: the action ladder and the Range lab',
   lead: 'Containment is a choice among actions that stop harm at different costs. This lesson ranks the actions an agent platform offers, from blocking one input to freezing a workflow, shows why you choose the narrowest effective one, separates containment from eradication and recovery, and puts you in an incident simulation where a seeded clock and your choices decide the outcome.',
   slides: [
     ['A ladder, not a kill switch', 'Rank containment actions by reach and cost.',
@@ -213,7 +213,7 @@ export default [
     ['Ladder', 'A kill switch only', 'Actions without costs or reversal', 'At least five rows with what each stops, blocks, costs and how it is reversed'],
     ['Plan and trade', 'No order', 'Order without times', 'An ordered plan with minutes and the trade you accepted']
   ],
-  quiz: quiz(13, [
+  quiz: quiz(14, [
     ['Why choose the narrowest effective containment action?',
       'It stops the harm and blocks as little legitimate work as it can.',
       ['It is always faster to run than a broader action.', 'It removes the cause of the incident as well as the symptoms.', 'It avoids the need to notify anyone about the incident.'],
@@ -238,7 +238,7 @@ export default [
   sources: ['Cloud Security Alliance blog, “When the Playbook Breaks”, 2026-08-14 (read 2026-12-04).', 'Microsoft Learn, incident response for AI systems, updated 2026-04-13 (read 2026-12-04).', 'The Range lab in this course (invented numbers; a model, not a prediction).']
 },
 {
-  n: 14, title: 'Eradication and recovery: poisoned memory, tools and credentials',
+  n: 16, title: 'Eradication and recovery: poisoned memory, tools and credentials',
   lead: 'Containment buys time. Eradication removes the cause, and recovery returns the service without bringing the cause back. This lesson removes the three causes the Range lab uses, a changed tool description, a poisoned memory entry and a stolen credential, restores memory from a known-good state, and validates a fix on a system that does not behave the same way twice.',
   slides: [
     ['Know what persists', 'List where an agent compromise can survive a restart.',
@@ -253,7 +253,7 @@ export default [
       'How do you confirm a registry restore worked?'],
     ['Restore memory from known-good', 'Bring memory back without bringing the poison back.',
       'Restore from a snapshot taken before the earliest tainted write, then check the restored entries, because restoring the latest state restores the poison.',
-      'A memory store keeps entries written over time. If the poisoned entry was written 9 days ago, a snapshot from 5 days ago contains it (Illustrative). Finding the earliest tainted write comes from the timeline in lesson 11.',
+      'A memory store keeps entries written over time. If the poisoned entry was written 9 days ago, a snapshot from 5 days ago contains it (Illustrative). Finding the earliest tainted write comes from the timeline in lesson 12.',
       'Pick the restore point from the earliest tainted write, restore, and replay a corpus of normal tasks to see that behaviour is as expected.',
       'The earliest tainted write was 9 days ago. Which snapshot do you restore from?'],
     ['Validate without a single test', 'Show a fix works on a non-deterministic system.',
@@ -291,7 +291,7 @@ export default [
     ['Validation', 'One test', 'Several tests without a required ratio', 'Counts, a clean ratio, a staged restore and a watch period in hours'],
     ['Follow-up', 'None', 'Actions without owners or dates', 'Corpus, detection and threat-model actions with owners and dates']
   ],
-  quiz: quiz(14, [
+  quiz: quiz(16, [
     ['After a restart the leak resumes the next day. Where is the cause most likely to be?',
       'In stored state such as memory, the registry or a credential.',
       ['In the agent’s working context, which survives every restart.', 'In the user’s browser, which holds the session between visits.', 'In the model’s weights, which change after each restart.'],
