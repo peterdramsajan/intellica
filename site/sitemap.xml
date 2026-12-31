@@ -79,6 +79,9 @@
   <url><loc>https://meeting-mind.com/training/arc42/course/part-12-11-risks-and-12-glossary/</loc></url>
   <url><loc>https://meeting-mind.com/training/arc42/course/part-13-ai-lab/</loc></url>
   <url><loc>https://meeting-mind.com/training/arc42/course/part-14-agents-as-readers/</loc></url>
+  <url><loc>https://meeting-mind.com/training/arc42/course/part-14b-agent-instruction-files-tested/</loc></url>
+  <url><loc>https://meeting-mind.com/training/arc42/course/part-14c-handover-documents/</loc></url>
+  <url><loc>https://meeting-mind.com/training/arc42/course/part-14d-briefs-and-decision-records/</loc></url>
   <url><loc>https://meeting-mind.com/training/arc42/course/part-15-close/</loc></url>
   <url><loc>https://meeting-mind.com/training/arc42/course/part-2-1-goals/</loc></url>
   <url><loc>https://meeting-mind.com/training/arc42/course/part-3-2-constraints/</loc></url>
@@ -131,7 +134,9 @@
   <url><loc>https://meeting-mind.com/training/architecture-academy/practice/1-26/</loc></url>
   <url><loc>https://meeting-mind.com/training/architecture-academy/practice/1-27/</loc></url>
   <url><loc>https://meeting-mind.com/training/architecture-academy/practice/1-28/</loc></url>
+  <url><loc>https://meeting-mind.com/training/architecture-academy/practice/1-29/</loc></url>
   <url><loc>https://meeting-mind.com/training/architecture-academy/practice/1-3/</loc></url>
+  <url><loc>https://meeting-mind.com/training/architecture-academy/practice/1-30/</loc></url>
   <url><loc>https://meeting-mind.com/training/architecture-academy/practice/1-4/</loc></url>
   <url><loc>https://meeting-mind.com/training/architecture-academy/practice/1-5/</loc></url>
   <url><loc>https://meeting-mind.com/training/architecture-academy/practice/1-6/</loc></url>
@@ -145,6 +150,9 @@
   <url><loc>https://meeting-mind.com/training/architecture-academy/practice/2-15/</loc></url>
   <url><loc>https://meeting-mind.com/training/architecture-academy/practice/2-16/</loc></url>
   <url><loc>https://meeting-mind.com/training/architecture-academy/practice/2-17/</loc></url>
+  <url><loc>https://meeting-mind.com/training/architecture-academy/practice/2-18/</loc></url>
+  <url><loc>https://meeting-mind.com/training/architecture-academy/practice/2-19/</loc></url>
+  <url><loc>https://meeting-mind.com/training/architecture-academy/practice/2-20/</loc></url>
   <url><loc>https://meeting-mind.com/training/architecture-academy/practice/2-3/</loc></url>
   <url><loc>https://meeting-mind.com/training/architecture-academy/practice/2-4/</loc></url>
   <url><loc>https://meeting-mind.com/training/architecture-academy/practice/2-5/</loc></url>
@@ -265,15 +273,20 @@
   <url><loc>https://meeting-mind.com/training/cyber-assurance/course/agent-specific-attack-path-construction/</loc></url>
   <url><loc>https://meeting-mind.com/training/cyber-assurance/course/agentic-red-teaming-and-security-evaluation/</loc></url>
   <url><loc>https://meeting-mind.com/training/cyber-assurance/course/api-penetration-testing-and-business-logic-abuse/</loc></url>
+  <url><loc>https://meeting-mind.com/training/cyber-assurance/course/automated-red-team-tooling-scanners-harnesses-and-what-they-cannot-prove/</loc></url>
   <url><loc>https://meeting-mind.com/training/cyber-assurance/course/break-your-own-defence-adaptive-evaluation/</loc></url>
   <url><loc>https://meeting-mind.com/training/cyber-assurance/course/cloud-and-container-penetration-testing/</loc></url>
   <url><loc>https://meeting-mind.com/training/cyber-assurance/course/contain-your-own-agents-and-evaluation-environments/</loc></url>
   <url><loc>https://meeting-mind.com/training/cyber-assurance/course/direct-and-indirect-prompt-injection-testing/</loc></url>
+  <url><loc>https://meeting-mind.com/training/cyber-assurance/course/disclosure-and-coordinated-reporting-for-vulnerabilities-in-agent-systems/</loc></url>
   <url><loc>https://meeting-mind.com/training/cyber-assurance/course/engagement-authorization-scope-and-rules-of-engagement/</loc></url>
   <url><loc>https://meeting-mind.com/training/cyber-assurance/course/findings-severity-reporting-and-retest/</loc></url>
   <url><loc>https://meeting-mind.com/training/cyber-assurance/course/</loc></url>
   <url><loc>https://meeting-mind.com/training/cyber-assurance/course/inter-agent-protocol-and-delegation-attacks/</loc></url>
+  <url><loc>https://meeting-mind.com/training/cyber-assurance/course/lab/disclose/</loc></url>
   <url><loc>https://meeting-mind.com/training/cyber-assurance/course/lab/</loc></url>
+  <url><loc>https://meeting-mind.com/training/cyber-assurance/course/lab/measure/</loc></url>
+  <url><loc>https://meeting-mind.com/training/cyber-assurance/course/lab/roe/</loc></url>
   <url><loc>https://meeting-mind.com/training/cyber-assurance/course/learn/</loc></url>
   <url><loc>https://meeting-mind.com/training/cyber-assurance/course/mcp-server-and-tool-metadata-adversarial-testing/</loc></url>
   <url><loc>https://meeting-mind.com/training/cyber-assurance/course/measure-poisoning-memory-tool-descriptions-and-servers/</loc></url>
@@ -340,6 +353,7 @@
   <url><loc>https://meeting-mind.com/training/cyber-governance/</loc></url>
   <url><loc>https://meeting-mind.com/training/cyber-operations/course/admin/</loc></url>
   <url><loc>https://meeting-mind.com/training/cyber-operations/course/agent-forensics-preserving-evidence-and-chain-of-custody/</loc></url>
+  <url><loc>https://meeting-mind.com/training/cyber-operations/course/automated-response-and-playbooks-with-guardrails/</loc></url>
   <url><loc>https://meeting-mind.com/training/cyber-operations/course/detection-engineering-for-agent-behaviour/</loc></url>
   <url><loc>https://meeting-mind.com/training/cyber-operations/course/detection-quality-replay-tuning-and-honest-coverage/</loc></url>
   <url><loc>https://meeting-mind.com/training/cyber-operations/course/eradication-and-recovery-poisoned-memory-tools-and-credentials/</loc></url>
@@ -347,8 +361,11 @@
   <url><loc>https://meeting-mind.com/training/cyber-operations/course/graduated-containment-the-action-ladder-and-the-range-lab/</loc></url>
   <url><loc>https://meeting-mind.com/training/cyber-operations/course/incident-response-containment-and-recovery/</loc></url>
   <url><loc>https://meeting-mind.com/training/cyber-operations/course/</loc></url>
+  <url><loc>https://meeting-mind.com/training/cyber-operations/course/lab/detect/</loc></url>
   <url><loc>https://meeting-mind.com/training/cyber-operations/course/lab/incident/</loc></url>
   <url><loc>https://meeting-mind.com/training/cyber-operations/course/lab/</loc></url>
+  <url><loc>https://meeting-mind.com/training/cyber-operations/course/lab/intel/</loc></url>
+  <url><loc>https://meeting-mind.com/training/cyber-operations/course/lab/respond/</loc></url>
   <url><loc>https://meeting-mind.com/training/cyber-operations/course/learn/</loc></url>
   <url><loc>https://meeting-mind.com/training/cyber-operations/course/monitoring-detection-and-digital-forensics/</loc></url>
   <url><loc>https://meeting-mind.com/training/cyber-operations/course/reconstructing-an-agent-incident-timeline-output-action-and-effect/</loc></url>
@@ -360,6 +377,7 @@
   <url><loc>https://meeting-mind.com/training/cyber-operations/course/the-operations-defence-dossier-review-and-changed-assumptions/</loc></url>
   <url><loc>https://meeting-mind.com/training/cyber-operations/course/the-post-incident-review-and-the-learning-loop/</loc></url>
   <url><loc>https://meeting-mind.com/training/cyber-operations/course/threat-hunting-with-agent-traces/</loc></url>
+  <url><loc>https://meeting-mind.com/training/cyber-operations/course/threat-intelligence-for-agent-systems-atlas-indicators-and-sharing/</loc></url>
   <url><loc>https://meeting-mind.com/training/cyber-operations/course/triage-and-alert-investigation-for-agent-incidents/</loc></url>
   <url><loc>https://meeting-mind.com/training/cyber-operations/course/welcome/</loc></url>
   <url><loc>https://meeting-mind.com/training/cyber-operations/</loc></url>
@@ -490,6 +508,8 @@
   <url><loc>https://meeting-mind.com/training/software-architecture-foundations/course/analysing-and-assessing-architecture/</loc></url>
   <url><loc>https://meeting-mind.com/training/software-architecture-foundations/course/capstone-plan-a-staged-build-from-a-signed-off-design/</loc></url>
   <url><loc>https://meeting-mind.com/training/software-architecture-foundations/course/code-review-and-quality-practices/</loc></url>
+  <url><loc>https://meeting-mind.com/training/software-architecture-foundations/course/computing-foundations-a-self-check/</loc></url>
+  <url><loc>https://meeting-mind.com/training/software-architecture-foundations/course/construction-basics-writing-and-reading-code-well/</loc></url>
   <url><loc>https://meeting-mind.com/training/software-architecture-foundations/course/cross-cutting-concepts/</loc></url>
   <url><loc>https://meeting-mind.com/training/software-architecture-foundations/course/delivery-pipelines-environments-and-safe-releases/</loc></url>
   <url><loc>https://meeting-mind.com/training/software-architecture-foundations/course/deployment-and-infrastructure/</loc></url>

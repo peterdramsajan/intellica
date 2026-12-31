@@ -14,7 +14,7 @@ export const LIVE = {
   '1.15': 'PRC|I,G|1', '1.16': 'REQ|I,V|0', '1.17': 'TST|V|1', '1.18': 'SEC|I,V|1', '1.19': 'CM|G|1', '1.20': 'MNT|G|1', '1.21': 'PRO,PRC|I,O,V|1',
   '1.22': 'QUA|V,G|1', '1.23': 'OPS,CM|I,G|1', '1.24': 'MGT,ECO|G,L|1', '1.25': 'OPS|O,V|1', '1.26': 'DES,MOD|I,V|1', '1.27': 'PRO,SEC|G|1', '1.28': 'PRC,ARC,MGT|I,V,G,O|1', '1.29': 'CON|V|1', '1.30': 'FND|L|1',
   '2.1': 'MOD|I|0', '2.2': 'MOD,PRO|I|0', '2.3': 'REQ,ARC|I|0', '2.4': 'REQ,ARC|I|0', '2.5': 'REQ,ARC|I|0', '2.6': 'ARC|I|0', '2.7': 'ARC|L|0', '2.8': 'ARC,MOD|I|0', '2.9': 'ARC,MOD|I|0',
-  '2.10': 'OPS,ARC,MOD|I|0', '2.11': 'DES,ARC|I|0', '2.12': 'ARC|I,V|0', '2.13': 'ARC|G|0', '2.14': 'QUA,REQ|I,V|0', '2.15': 'MGT,ARC|G|0', '2.16': 'ARC|O,V|1', '2.17': 'ARC|I,O|1', '2.18': 'ARC|L|0', '2.19': 'ARC|L|0',
+  '2.10': 'OPS,ARC,MOD|I|0', '2.11': 'DES,ARC|I|0', '2.12': 'ARC|I,V|0', '2.13': 'ARC|G|0', '2.14': 'QUA,REQ|I,V|0', '2.15': 'MGT,ARC|G|0', '2.16': 'ARC|O,V|1', '2.17': 'ARC|I,O|1', '2.18': 'MOD|I,V|1', '2.19': 'MOD,CM|I,O|1', '2.20': 'MOD,ARC|I,G|1', '2.21': 'ARC|L|0', '2.22': 'ARC|L|0',
   '3.1': 'QUA|I|0', '3.2': 'QUA,REQ|I,V|0', '3.3': 'QUA,ARC|V|0', '3.4': 'QUA,OPS|V|0', '3.5': 'QUA,SEC,ECO|V|0', '3.6': 'QUA,ARC|G|0', '3.7': 'ARC,REQ|I|0', '3.8': 'ARC,ECO|G|0', '3.9': 'ARC,PRO|G|0',
   '3.10': 'ARC,TST|V|0', '3.11': 'ARC|G|0', '3.12': 'DES,ARC|I|0', '3.13': 'DES|I|0', '3.14': 'DES,ARC|I|0', '3.15': 'ARC,TST,QUA|V|0', '3.16': 'ARC,MGT|V|0', '3.17': 'ARC,QUA|V|0', '3.18': 'MNT,MGT,QUA|G|0', '3.19': 'ARC|O,V|1', '3.20': 'ARC|I,O|1',
   '4.1': 'ARC|I|1', '4.2': 'ARC,DES|I|1', '4.3': 'ARC,PRO|G|1', '4.4': 'ARC|I|1', '4.5': 'ARC,TST|V|1', '4.6': 'ARC|O,V|1', '4.7': 'ARC,MOD|I,O|1', '4.8': 'ARC|O|1', '4.9': 'ARC,QUA,SEC|G,V|1', '4.10': 'TST,ARC|V|1',
@@ -29,9 +29,6 @@ export const LIVE = {
 // so the audit does not count them twice.
 const P = (level, module, title, tags, extendsLive) => ({ level, module, title, tags, ...(extendsLive ? { extendsLive } : {}) });
 export const PLANNED = [
-  P(2, 'Documentation that agents and teams act on', 'Handover documents that survive the end of a session', 'MOD,CM|I,O|1'),
-  P(2, 'Documentation that agents and teams act on', 'Briefs and decision records as living documents', 'MOD,ARC|I,G|1'),
-  P(2, 'AI and agents', 'Agent instruction files that earn their place: test them, do not assume', 'MOD|I,V|1', ['2.17']),
   P(3, 'Verification: knowing it works', 'Test strategy for agent-built code', 'TST|V|1'),
   P(3, 'Verification: knowing it works', 'Contract tests and frozen-behaviour (golden) tests', 'TST,CM|V|1'),
   P(3, 'Verification: knowing it works', 'Testing your tests: seeded defects and negative controls', 'TST|V|1'),

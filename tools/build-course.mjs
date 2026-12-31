@@ -665,10 +665,28 @@ ${subnav(w, 'course/')}
 /* ---------- the hands-on lab ---------- */
 
 // Reads lab.json and joins the lesson order onto each step. A step whose lesson does not exist is an error, not a silent skip.
-function loadLab(dir, lessons) {
+/* Online-only lessons (tools/arch-academy/arc42-extra.mjs): inserted before the appendix, so the live workshop deck stays as it is. */
+function addExtra(deck, quiz, extra) {
+  let at = deck.slides.findIndex((s) => /^Appendix/.test(s.part));
+  if (at < 0) at = deck.slides.length;
+  const add = [];
+  for (const x of extra) {
+    x.id = slug(x.part);
+    x.slides.forEach((s) => add.push({ part: x.part, t: s.t, o: !!s.o, e: s.e || 0, n: s.n || '', h: s.h }));
+    quiz[x.id] = x.quiz;
+  }
+  deck.slides.splice(at, 0, ...add);
+}
+
+function loadLab(dir, lessons, extra = null) {
   const f = path.join(dir, 'lab.json');
   if (!fs.existsSync(f)) return null;
   const raw = JSON.parse(fs.readFileSync(f, 'utf8'));
+  if (extra) {
+    raw.sections.splice(raw.sections.findIndex((x) => x.key === 'notes'), 0, ...extra.SECTIONS);
+    const after = raw.steps.findIndex((x) => x.id === 'part-14-agents-as-readers') + 1;
+    raw.steps.splice(after, 0, ...extra.EXTRA.map((x) => ({ id: x.id, ...x.step })));
+  }
   const keys = new Set(raw.sections.map((x) => x.key));
   const steps = raw.steps.map((st) => {
     const l = lessons.find((x) => x.id === st.id);
@@ -857,7 +875,10 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     ENG = '/training/arc42/course';
     COPY = { noun: 'arc42', own: 'your own arc42', doc: 'Your arc42', file: 'arc42.md', extra: 'The Doubles-to-Go arc42 and working app, with its tests', labFor: 'Write your own arc42 documentation' };
     EXAMPLES = exampleSections(dir);
-    buildOne({ w, c, deck: loadDeck(dir), quiz: arcQuiz, lab: (lessons) => loadLab(dir, lessons), key: master });
+    const extra = fs.existsSync('tools/arch-academy/arc42-extra.mjs') ? await import('./arch-academy/arc42-extra.mjs') : null;
+    const deck = loadDeck(dir), quiz = { ...arcQuiz };
+    if (extra) addExtra(deck, quiz, extra.EXTRA);
+    buildOne({ w, c, deck, quiz, lab: (lessons) => loadLab(dir, lessons, extra), key: master });
   }
   // the cybersecurity course: built from training-private/cybersecurity-source.json (see tools/import-cyber.mjs)
   const cy = await import('./cyber-course.mjs');

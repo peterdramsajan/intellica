@@ -785,6 +785,56 @@
    "id": "2.18",
    "level": 2,
    "module": "AI and agents",
+   "title": "Agent instruction files, tested",
+   "url": "/training/arc42/course/part-14b-agent-instruction-files-tested/",
+   "tagged": true,
+   "areas": [
+    "MOD"
+   ],
+   "comps": [
+    "I",
+    "V"
+   ],
+   "agent": true
+  },
+  {
+   "id": "2.19",
+   "level": 2,
+   "module": "Documents that agents and teams act on",
+   "title": "Handover documents",
+   "url": "/training/arc42/course/part-14c-handover-documents/",
+   "tagged": true,
+   "areas": [
+    "MOD",
+    "CM"
+   ],
+   "comps": [
+    "I",
+    "O"
+   ],
+   "agent": true
+  },
+  {
+   "id": "2.20",
+   "level": 2,
+   "module": "Documents that agents and teams act on",
+   "title": "Briefs and decision records",
+   "url": "/training/arc42/course/part-14d-briefs-and-decision-records/",
+   "tagged": true,
+   "areas": [
+    "MOD",
+    "ARC"
+   ],
+   "comps": [
+    "I",
+    "G"
+   ],
+   "agent": true
+  },
+  {
+   "id": "2.21",
+   "level": 2,
+   "module": "Finish",
    "title": "Close",
    "url": "/training/arc42/course/part-15-close/",
    "tagged": true,
@@ -797,9 +847,9 @@
    "agent": false
   },
   {
-   "id": "2.19",
+   "id": "2.22",
    "level": 2,
-   "module": "AI and agents",
+   "module": "Finish",
    "title": "Appendix: quiz and quick card",
    "url": "/training/arc42/course/appendix-quiz-and-quick-card/",
    "tagged": true,
@@ -2021,53 +2071,6 @@
  ],
  "planned": [
   {
-   "id": "P2.1",
-   "level": 2,
-   "module": "Documentation that agents and teams act on",
-   "title": "Handover documents that survive the end of a session",
-   "areas": [
-    "MOD",
-    "CM"
-   ],
-   "comps": [
-    "I",
-    "O"
-   ],
-   "agent": true
-  },
-  {
-   "id": "P2.2",
-   "level": 2,
-   "module": "Documentation that agents and teams act on",
-   "title": "Briefs and decision records as living documents",
-   "areas": [
-    "MOD",
-    "ARC"
-   ],
-   "comps": [
-    "I",
-    "G"
-   ],
-   "agent": true
-  },
-  {
-   "id": "P2.3",
-   "level": 2,
-   "module": "AI and agents",
-   "title": "Agent instruction files that earn their place: test them, do not assume",
-   "areas": [
-    "MOD"
-   ],
-   "comps": [
-    "I",
-    "V"
-   ],
-   "agent": true,
-   "extendsLive": [
-    "2.17"
-   ]
-  },
-  {
    "id": "P3.1",
    "level": 3,
    "module": "Verification: knowing it works",
@@ -2538,8 +2541,8 @@
    "planned": 1
   },
   "ARC": {
-   "live": 60,
-   "planned": 2
+   "live": 61,
+   "planned": 1
   },
   "DES": {
    "live": 11,
@@ -2562,8 +2565,8 @@
    "planned": 0
   },
   "CM": {
-   "live": 2,
-   "planned": 8
+   "live": 3,
+   "planned": 7
   },
   "MGT": {
    "live": 28,
@@ -2574,8 +2577,8 @@
    "planned": 8
   },
   "MOD": {
-   "live": 10,
-   "planned": 3
+   "live": 13,
+   "planned": 0
   },
   "QUA": {
    "live": 18,
@@ -2606,10 +2609,10 @@
    "agentAwareLive": 16
   },
   "2": {
-   "live": 19,
-   "planned": 3,
+   "live": 22,
+   "planned": 0,
    "total": 22,
-   "agentAwareLive": 2
+   "agentAwareLive": 5
   },
   "3": {
    "live": 20,

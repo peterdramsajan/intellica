@@ -1,0 +1,9 @@
+# Level 2 additions: instruction files, handovers, briefs and decision records (arch, 2026-12-30)
+Evidence labels: read / abstract / title / known / opinion.
+- "Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?" (arXiv 2602.11988, ICLR 2026 listing): title and abstract level only this round (search result listing); full text read in an earlier round at abstract level. Used for the claim already taught in Part 14 (generated context files tended to lower success and raise cost); the new lesson adds no number from it. Preprint, Python repositories: labelled as such in the deck.
+- Augment Code vendor study (2026): used only as already stated in Part 14; not re-read.
+- Michael Nygard, "Documenting Architecture Decisions" (2011): known; the five-part record (title, status, context, decision, consequences) is as widely described. Martin Fowler's bliki entry "Architecture Decision Record" and the adr.github.io MADR pages appeared in search results this round (title level): consistent with keeping records in the repository and superseding rather than editing.
+- Handover documents: no empirical study found or claimed. The five-part shape (state, next step, decisions, traps, proof) and the cold-start test are the course's own method, marked as such in the lesson text; opinion, grounded in the arc42 principle of writing for the next reader.
+- Testing a rule by removal with a negative control: the course's own method, taken from ordinary experiment design (same task, model and commit, repeat runs, success test written first). No result is claimed.
+- Not done: a fresh literature search beyond these titles; any outside reader or expert check of the three lessons.
+Gap closed: Level 2 had no lessons on handovers, living briefs and decision records, or testing instruction files. Curriculum map now 128 live, 29 planned.

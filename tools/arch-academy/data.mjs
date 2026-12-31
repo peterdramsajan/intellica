@@ -17,7 +17,7 @@ const ARC_TITLES = {
   recall: 'Recall: morning review', 'part-6-5-building-blocks': 'Section 5: Building blocks', 'part-7-6-runtime': 'Section 6: Runtime view',
   'part-8-7-deployment': 'Section 7: Deployment view', 'part-9-8-crosscutting-concepts': 'Section 8: Cross-cutting concepts', 'part-9b-see-it-run': 'See it run: the worked example',
   'part-10-9-decisions': 'Section 9: Architecture decisions', 'part-11-10-quality-requirements': 'Section 10: Quality requirements', 'part-12-11-risks-and-12-glossary': 'Sections 11 and 12: Risks and glossary',
-  'part-13-ai-lab': 'AI lab', 'part-14-agents-as-readers': 'Agents as readers of your documentation', 'part-15-close': 'Close', 'appendix-quiz-and-quick-card': 'Appendix: quiz and quick card',
+  'part-13-ai-lab': 'AI lab', 'part-14-agents-as-readers': 'Agents as readers of your documentation', 'part-14b-agent-instruction-files-tested': 'Agent instruction files, tested', 'part-14c-handover-documents': 'Handover documents', 'part-14d-briefs-and-decision-records': 'Briefs and decision records', 'part-15-close': 'Close', 'appendix-quiz-and-quick-card': 'Appendix: quiz and quick card',
 };
 
 let memo;

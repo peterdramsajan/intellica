@@ -795,6 +795,21 @@
             "lessons": [
               "part-13-ai-lab",
               "part-14-agents-as-readers",
+              "part-14b-agent-instruction-files-tested"
+            ]
+          },
+          {
+            "title": "Documents that agents and teams act on",
+            "note": "Write handovers a cold reader can continue from, and briefs and decision records that stay true as the work changes.",
+            "lessons": [
+              "part-14c-handover-documents",
+              "part-14d-briefs-and-decision-records"
+            ]
+          },
+          {
+            "title": "Finish",
+            "note": "Assemble the whole document, run the health check and take it with you.",
+            "lessons": [
               "part-15-close",
               "appendix-quiz-and-quick-card"
             ]

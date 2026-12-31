@@ -16,7 +16,7 @@ test('there is one task for each of the 30 Level 1 lessons, with two rounds, hin
   TASKS_L1.forEach((t, i) => { assert.equal(t.lesson, i + 1); assert.equal(t.id, `1-${i + 1}`); assert.equal(t.rounds.length, 2); assert.ok(t.hints.length >= 2 && t.account && t.title); });
 });
 test('Level 2 has one task for each arc42 section lesson, with the lesson number in the id', () => {
-  assert.equal(TASKS_L2.length, 13);
+  assert.equal(TASKS_L2.length, 16);
   TASKS_L2.forEach((t) => { assert.equal(t.level, 2); assert.equal(t.id, `2-${t.lesson}`); assert.equal(t.rounds.length, 2); assert.ok(t.hints.length >= 2 && t.account && t.title); });
   assert.equal(new Set(ALL.map((t) => t.id)).size, ALL.length);
 });

@@ -25,7 +25,7 @@ export const LEVELS = [
     audience: 'Engineers, architects and tech leads who must leave a system understandable to the next team, and teams that want documentation that stays alive.',
     prereq: 'Level 1 is recommended, not required. You need a system you know well enough to describe.',
     status: { key: 'available', label: 'Course built' },
-    evidence: ['Opening page and documentation goals', 'Goals, constraints, context and solution strategy (sections 1 to 4)', 'Building blocks, runtime, deployment, concepts, decisions, quality and risks (sections 5 to 12)', 'An agent-readable version of your documentation'],
+    evidence: ['Opening page and documentation goals', 'Goals, constraints, context and solution strategy (sections 1 to 4)', 'Building blocks, runtime, deployment, concepts, decisions, quality and risks (sections 5 to 12)', 'An agent-readable version of your documentation, with its instruction file audited line by line', 'A handover, a brief and a decision record that a cold reader can act on', 'The assembled document, checked and ready to keep'],
     capstone: 'A complete arc42 document for one system, with its decisions and risks recorded.',
     assessment: 'Recall questions in every lesson, timed exercises, and a lab with health checks. The certificate shows you finished the course.',
     mapping: [
