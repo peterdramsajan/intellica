@@ -2381,7 +2381,7 @@
         "id": "cybersecurity",
         "title": "Agentic Cyber Security: the complete 28-lesson course",
         "short": "Agentic Cyber Security",
-        "lead": "A professional 28-lesson course in application cyber security for agentic environments. Learn to secure agents that interpret untrusted content, use tools, retain memory, delegate tasks and execute code. This is the online course for Level 2 of Intellica’s Cyber Security Academy.",
+        "lead": "A professional 28-lesson course in application cyber security for agentic environments. Learn to secure agents that interpret untrusted content, use tools, retain memory, delegate tasks and execute code. It is a complete course in its own right, separate from the six levels; the academy page shows which of its lessons serve each level.",
         "why": "Agents read untrusted text and then act: they send, spend, change records and run code. That makes the model the wrong place to rely on for safety. This course is built on one rule: the model may propose an action, but independently enforced policy decides whether that action is allowed to affect the world.",
         "needs": "Working knowledge of software or IT systems. Written for engineers, security practitioners and technical leads.",
         "outcomes": [
@@ -2593,10 +2593,9 @@
           },
           "priceNote": "Lifetime access to this edition and every update to it. Includes all lessons, all labs and the model solutions."
         },
-        "academyPosition": "The complete 28-lesson course, covering the ground of Levels 2 to 6 in one place. Level 2 is now its own 14-lesson course, Application Cyber Security for Agentic Environments, which shares eight of these lessons.",
+        "academyPosition": "A complete course in its own right, not one of the six levels. Its 28 lessons cover the ground of Levels 2 to 6 in one place, and each level course shares some of them (Level 2 shares eight).",
         "academy": "cybersecurity",
-        "level": 2,
-        "supersededBy": "cyber-application"
+        "standalone": true
       },
       {
         "id": "data-analytics",
@@ -3231,7 +3230,7 @@
     {
       "id": "cyber",
       "title": "Cyber Security for the AI Age",
-      "lead": "Six levels for securing AI agents and the systems around them. Level 2 is the complete 28-lesson online course, and the academy page shows which lessons serve each level."
+      "lead": "Six levels for securing AI agents and the systems around them. The complete 28-lesson course stands beside them, and the academy page shows which of its lessons serve each level."
     },
     {
       "id": "aibiz",
@@ -3247,8 +3246,8 @@
   "coursesLead": "Every course is online, self-paced and yours to keep.",
   "featured": {
     "id": "cybersecurity",
-    "kicker": "Cyber Security Academy · Level 2 course",
-    "title": "Application Cyber Security for Agentic Environments",
+    "kicker": "Cyber Security Academy · Complete course",
+    "title": "Agentic Cyber Security: the complete 28-lesson course",
     "line": "The model may propose an action. Independently enforced policy decides whether it happens.",
     "points": [
       "28 lessons across seven modules, from agentic threat modelling and prompt injection to identity, containment, incident response and governance",
