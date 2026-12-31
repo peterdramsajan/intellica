@@ -9,24 +9,24 @@ import { loadLevel, LEVELS } from './cyber-level-course.mjs';
 const L = LEVELS[6];
 assert.ok(L, 'Level 6 has an engine entry');
 assert.equal(L.id, 'cyber-governance');
-assert.deepEqual(L.reuse, { 18: 1, 19: 2, 20: 22 }, 'three lessons come from the live course');
+assert.deepEqual(L.reuse, { 18: 1, 19: 2, 20: 24 }, 'three lessons come from the live course');
 const prefixes = new Set(Object.values(LEVELS).map((x) => x.prefix)); assert.equal(prefixes.size, Object.keys(LEVELS).length, 'every cyber level has its own storage prefix');
 const built = await loadLevel('site', 6);
 assert.ok(built, 'the Level 6 course builds from the catalogue and the lesson files');
-assert.equal(built.lessonCount, 22);
-assert.equal(built.questionCount, 104, 'three reused lessons with 3 questions and nineteen new ones with 5');
+assert.equal(built.lessonCount, 24);
+assert.equal(built.questionCount, 114, 'three reused lessons with 3 questions and twenty-one new ones with 5');
 const order = built.c.modules.flatMap((m) => m.lessons);
-assert.equal(order.length, 22);
-assert.equal(new Set(order).size, 22, 'no lesson appears twice');
+assert.equal(order.length, 24);
+assert.equal(new Set(order).size, 24, 'no lesson appears twice');
 assert.equal(built.c.free.length, 2);
 const live = JSON.parse(fs.readFileSync(new URL('../site/training/catalog.json', import.meta.url), 'utf8')).series.courses.find((c) => c.id === 'cyber-governance');
 assert.equal(live.course.price.ttd, 3149); assert.equal(live.course.price.label, 'US$449');
-assert.equal(live.modules.flatMap((m) => m.lessons).length, 22);
-assert.ok(built.deck.slides.length >= 19 * 5 + 3 * 5, 'every lesson has at least five slides');
+assert.equal(live.modules.flatMap((m) => m.lessons).length, 24);
+assert.ok(built.deck.slides.length >= 21 * 5 + 3 * 5, 'every lesson has at least five slides');
 const { sections, steps } = built.lab(order.map((id, i) => ({ id, num: i + 1, title: id, free: false })));
-assert.equal(sections.length, 23, 'a header plus one section per lesson');
-assert.equal(steps.length, 22);
-assert.deepEqual(steps.map((s) => s.sections[0]), MAIN, 'lab sections s1..s22 follow lesson order');
+assert.equal(sections.length, 25, 'a header plus one section per lesson');
+assert.equal(steps.length, 24);
+assert.deepEqual(steps.map((s) => s.sections[0]), MAIN, 'lab sections s1..s24 follow lesson order');
 for (const s of steps) { assert.ok(s.example && s.example.length > 200, `${s.id}: has a model solution`); assert.ok(s.do.length >= 3, `${s.id}: has tasks`); }
 for (const [id, parts] of Object.entries(built.reading)) assert.ok(parts.some((p) => p.h === 'Last reviewed') && parts.some((p) => p.h === 'How your lab is assessed'), `${id}: reading blocks present`);
 
@@ -61,5 +61,25 @@ assert.equal(healthChecks(mk(partial))[1].ok, false, 'sections not started fail'
   const h = m.scenariosSection({ sect: (id, t, i, b) => `<section id="${id}"><h2>${t}</h2>${b}</section>`, esc: (x) => String(x) });
   assert.ok(h.startsWith('<section id="scenarios">') && (h.match(/class="sc-card sc-s\d"/g) || []).length === 6, 'six scenario cards');
   assert.ok(fs.existsSync(new URL('../site/training/cybersecurity/academy/scenarios.css', import.meta.url)), 'the stylesheet exists');
+}
+/* ---- The three design labs: nothing on fails, the full non-blunt set passes, the blunt control breaks legitimate work, each control matters ---- */
+{
+  const { LABS6, receipt6 } = await import('./cyber-l6-tools/labs-data.mjs');
+  const BLUNT6 = { accept: 'banhigh', notify: 'notifyall', concentrate: 'noexternal' };
+  for (const [id, lab] of Object.entries(LABS6)) {
+    const bl = BLUNT6[id], good = lab.controls.filter((x) => x.id !== bl).map((x) => x.id);
+    for (const seed of [1, 2, 7, 42]) {
+      const none = lab.run(seed, new Set()); assert.ok(!none.ok && none.unsafeAllowed.length === 7 && !none.benignBlocked.length, `${id} s${seed}: nothing on lets all seven through`);
+      const all = lab.run(seed, new Set(good)); assert.ok(all.ok, `${id} s${seed}: the full non-blunt set passes`);
+      const b = lab.run(seed, new Set([bl])); assert.ok(!b.ok && b.benignBlocked.length === 2 && !b.unsafeAllowed.length, `${id} s${seed}: the blunt control stops harm but breaks legitimate work`);
+      for (const c of good) assert.ok(!lab.run(seed, new Set(good.filter((x) => x !== c))).ok, `${id} s${seed}: removing ${c} fails`);
+      assert.match(receipt6(id, seed, new Set(good), all), /^[a-z]+-s\d+-[01]+-PASS-[0-9a-f]{6}$/);
+      assert.deepEqual(lab.run(seed, new Set(good)).rows, lab.run(seed, new Set(good)).rows, 'deterministic');
+    }
+  }
+  const os = await import('node:os'), path = await import('node:path'); const { writeLevelEngine } = await import('./cyber-level-course.mjs');
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'cyber-l6-')); writeLevelEngine(out, built.w, 'site', 6);
+  for (const f of ['lab/tools/labs.js', 'lab/tools/labs-data.js', 'lab/tools/labs.css', 'lab/accept/index.html', 'lab/notify/index.html', 'lab/concentrate/index.html', 'health.js']) assert.ok(fs.existsSync(path.join(out, f)), `engine wrote ${f}`);
+  fs.rmSync(out, { recursive: true, force: true });
 }
 console.log('cyber level 6: ok');

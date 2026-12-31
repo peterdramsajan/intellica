@@ -10,6 +10,7 @@ import { writeTools2 } from './cyber-l2-tools/pages.mjs';
 import { writeTools3 } from './cyber-l3-tools/pages.mjs';
 import { writeTools4 } from './cyber-l4-tools/pages.mjs';
 import { writeTools5 } from './cyber-l5-tools/pages.mjs';
+import { writeTools6 } from './cyber-l6-tools/pages.mjs';
 
 const FRONTIER_FILE = path.resolve('training-private/frontier.mjs');
 const FRONTIER = fs.existsSync(FRONTIER_FILE) ? await import(FRONTIER_FILE) : null;
@@ -43,11 +44,11 @@ export const LEVELS = {
       labFor: 'Build your own engagement file', store: 'iwu-course-code', sysEx: 'e.g. Quayside Repairs agent platform', head: 'Engagement file header', example: 'Quayside Repairs agent platform',
       tools: [['course/lab/roe/', 'Engagement authorisation and rules of engagement'], ['course/lab/measure/', 'Honest measurement of attack success'], ['course/lab/disclose/', 'Disclosure of a vulnerability in someone else’s component']] },
     sectionsWord: 'sections', headingExample: '## 1. Engagement authorization, scope and rules of engagement', toolDir: 'tools/cyber-l5-tools', writeTools: writeTools5 },
-  6: { id: 'cyber-governance', dir: 'training-private/cyber-level-6', prefix: 'iwt-', health: 'tools/cyber-l6-health.js', sections: 22, reuse: { 18: 1, 19: 2, 20: 22 },
+  6: { id: 'cyber-governance', dir: 'training-private/cyber-level-6', prefix: 'iwt-', health: 'tools/cyber-l6-health.js', sections: 24, reuse: { 18: 1, 19: 2, 20: 24 },
     copy: { noun: 'governance file', own: 'your own governance file', doc: 'Your governance file', file: 'governance-file.md', extra: 'A model solution for every lab, and a rubric to mark your own work',
       labFor: 'Build your own governance file', store: 'iwt-course-code', sysEx: 'e.g. Asterion Group agent portfolio', head: 'Governance file header', example: 'Asterion Group agent portfolio',
-      tools: [] },
-    sectionsWord: 'sections', headingExample: '## 1. Governance, Regulation and Enterprise Risk', toolDir: 'tools/cyber-l6-tools', writeTools: () => {} },
+      tools: [['course/lab/accept/', 'Risk acceptance and autonomy tiers'], ['course/lab/notify/', 'Regulatory notification decisions'], ['course/lab/concentrate/', 'Third-party concentration and exit']] },
+    sectionsWord: 'sections', headingExample: '## 1. Governance, Regulation and Enterprise Risk', toolDir: 'tools/cyber-l6-tools', writeTools: writeTools6 },
 };
 export const ID = LEVELS[1].id;
 export const COPY = LEVELS[1].copy;

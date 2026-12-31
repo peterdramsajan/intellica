@@ -1,10 +1,10 @@
-// Level 6, Principal Agentic Security and Governance Professional: suppliers, supply chain, change, board reporting and people (course lessons 13 to 17).
+// Level 6, Principal Agentic Security and Governance Professional: suppliers, supply chain, change, board reporting and people (course lessons 14, 15, 17, 18 and 19).
 // Compact format: slides are [title, objective, principle, evidence, response, check]. Running example: Asterion Group (Doubles-to-Go and ClinicBook). Every case is invented and marked Illustrative.
 // Sources carry the date they were read; "not re-read" marks a stable reference cited from memory of the document. This is training, not legal advice.
 import { quiz } from './quiz.mjs';
 export default [
 {
-  n: 13, title: 'Procurement, contracts and model-provider assurance',
+  n: 14, title: 'Procurement, contracts and model-provider assurance',
   lead: 'A model provider is a supplier whose product can change under you. This lesson reads a supplier pack and a contract the way a security and risk lead should, decides whether to release or renew, and writes the exit triggers before anyone needs them.',
   slides: [
     ['The supplier pack', 'Know what to ask for and how to read it.',
@@ -57,7 +57,7 @@ export default [
     ['Decision', 'Approve or reject', 'Approval without conditions', 'Term, conditions, compensating controls and sign-off for each gap'],
     ['Exit', 'We can leave if needed', 'Triggers without a plan', 'Four triggers, portable assets and a tested plan with working days']
   ],
-  quiz: quiz(13, [
+  quiz: quiz(14, [
     ['A supplier’s security report covers its corporate network only. What does it show about the model API?',
       'Nothing directly, so the gap needs another form of evidence or a compensating control.',
       ['That the API is secure, since the supplier is a security-conscious company.', 'That the API is insecure, since it was left out of the report.', 'That the API meets the same standard because it is run by the same staff.'],
@@ -82,7 +82,7 @@ export default [
   sources: ['ISO/IEC 27036 series, Information security for supplier relationships (not re-read).', 'NIST SP 800-161 Rev. 1, Cybersecurity Supply Chain Risk Management Practices for Systems and Organizations, 2022 (not re-read).', 'Intellica cyber academy upgrade specification v3, section 11.4, lab L6-R3 (13 December 2026, as supplied; not re-read). Not legal advice.']
 },
 {
-  n: 14, title: 'AI and software supply-chain governance',
+  n: 15, title: 'AI and software supply-chain governance',
   lead: 'Agents run on packages, skills, tool servers, models, datasets and build tools that other people wrote. This lesson sets up an intake gate and an approved registry, requires provenance for each part and writes the rule for what happens when one is found to be compromised.',
   slides: [
     ['Everything is a dependency', 'List what an agent platform imports.',
@@ -135,7 +135,7 @@ export default [
     ['Permissions', 'Taken as requested', 'Permissions listed only', 'Three rows reduced to what is needed'],
     ['Compromise rule', 'Respond when it happens', 'Steps without owners', 'Six steps with owners and times, applied to an example']
   ],
-  quiz: quiz(14, [
+  quiz: quiz(15, [
     ['Why can a skill or plugin be riskier than a library?',
       'It carries instructions that a model may follow, as well as code.',
       ['It is always larger than a library and so harder to scan.', 'It is written only by anonymous developers on public forums.', 'It cannot be removed once an agent has loaded it.'],
@@ -160,7 +160,7 @@ export default [
   sources: ['OWASP Top 10 for Agentic Applications 2026, ASI04 (name read 2026-12-08 on a mapping page).', 'NIST SP 800-218, Secure Software Development Framework (SSDF), 2022 (not re-read).', 'SLSA, Supply-chain Levels for Software Artifacts; CycloneDX and SPDX bill of materials specifications (not re-read).', 'Intellica cyber academy upgrade specification v3, section 4.2 (13 December 2026, as supplied; not re-read).']
 },
 {
-  n: 15, title: 'Model change, drift, decommissioning and exit governance',
+  n: 17, title: 'Model change, drift, decommissioning and exit governance',
   lead: 'An agent does not stay the same after launch. This lesson sets change classes with different approvals, watches for drift, writes a rollback you have tested and defines a safe way to retire an agent and its data.',
   slides: [
     ['What counts as a change', 'Classify changes by what they can alter.',
@@ -213,7 +213,7 @@ export default [
     ['Drift', 'Watch the dashboard', 'Measures without triggers', 'Five measures with baselines, triggers and actions'],
     ['End of life', 'Switch it off', 'Checklist without signers', 'Rollback timed and a decommission list with signers']
   ],
-  quiz: quiz(15, [
+  quiz: quiz(17, [
     ['A team edits an agent’s prompt wording only. How should it be treated?',
       'As a change in its own class, with review and a test run before release.',
       ['As a documentation edit that needs no approval or test.', 'As a code release that needs the full board’s approval.', 'As a supplier matter only, since the supplier hosts the prompt on its own platform.'],
@@ -238,7 +238,7 @@ export default [
   sources: ['NIST AI Risk Management Framework 1.0, Measure and Manage functions (not re-read).', 'ISO/IEC 42001:2023, operation and AI system life cycle controls (not re-read).', 'Intellica cyber academy upgrade specification v3, section 11.2, lesson L6.21 (13 December 2026, as supplied; not re-read).']
 },
 {
-  n: 16, title: 'Board reporting, metrics and investment governance',
+  n: 18, title: 'Board reporting, metrics and investment governance',
   lead: 'A board needs to decide, not to be informed. This lesson builds a one-page report on exposure, control effectiveness, incident readiness and recovery, with each figure sourced and caveated, and connects it to the spending decisions that follow.',
   slides: [
     ['Four questions', 'Organise the report around what the board decides.',
@@ -291,7 +291,7 @@ export default [
     ['Investment', 'Requests for budget', 'Costs without effect', 'Three proposals with cost, risk change, owner and date'],
     ['Honesty', 'A clean picture', 'Caveats in a footnote', 'Three unknowns with what would close each']
   ],
-  quiz: quiz(16, [
+  quiz: quiz(18, [
     ['What is the best test for a board metric?',
       'Someone can trace its source, scope, date range and assumptions.',
       ['It fits in one cell of a spreadsheet and has a colour.', 'It is an average of many different measures into one score.', 'It has been used by other companies in published reports.'],
@@ -316,7 +316,7 @@ export default [
   sources: ['NIST Cybersecurity Framework 2.0, Govern function, oversight and reporting (not re-read).', 'Intellica cyber academy upgrade specification v3, section 11.2 lesson L6.15 and section 11.5 on board reporting views (13 December 2026, as supplied; not re-read). All figures in this lesson are Illustrative.']
 },
 {
-  n: 17, title: 'Workforce, competence and accountability design',
+  n: 19, title: 'Workforce, competence and accountability design',
   lead: '“A human is in the loop” only helps if the person has the time, the information and the authority to say no. This lesson designs roles, skills and approval workloads so that oversight is real, and records who is accountable when a decision goes wrong.',
   slides: [
     ['Real oversight', 'Test whether a human check works.',
@@ -369,7 +369,7 @@ export default [
     ['Redesign', 'Hire more people', 'Limit with no information change', 'Limit, screen design, refusal path and sampling'],
     ['Accountability', 'The team', 'Owner only', 'Owner, approver, stopper and notified roles with dates']
   ],
-  quiz: quiz(17, [
+  quiz: quiz(19, [
     ['What makes a human approval step real oversight?',
       'The person has time to look, information to judge and authority to refuse.',
       ['A person’s name appears on the approval log with a timestamp.', 'The approval is requested through a modern and easy-to-use screen.', 'The person has been told that approval is an important duty.'],

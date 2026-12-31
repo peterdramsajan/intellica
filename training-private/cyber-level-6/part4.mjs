@@ -1,10 +1,10 @@
-// Level 6, Principal Agentic Security and Governance Professional: assurance, crisis leadership, resilience and capstone preparation (course lessons 18 to 21).
+// Level 6, Principal Agentic Security and Governance Professional: assurance, crisis leadership, resilience and capstone preparation (course lessons 20 to 23).
 // Compact format: slides are [title, objective, principle, evidence, response, check]. Running example: Asterion Group (Doubles-to-Go and ClinicBook). Every case is invented and marked Illustrative.
 // Sources carry the date they were read; "not re-read" marks a stable reference cited from memory of the document. This is training, not legal advice.
 import { quiz } from './quiz.mjs';
 export default [
 {
-  n: 18, title: 'Audit, independent assurance and certification scheme design',
+  n: 20, title: 'Audit, independent assurance and certification scheme design',
   lead: 'Saying a control exists is not the same as showing that it works. This lesson designs tests that tell a written control from one that is in place and from one that operates, samples evidence fairly and words an assurance claim so that it says no more than the tests show.',
   slides: [
     ['Three questions about a control', 'Separate design, implementation and operation.',
@@ -57,7 +57,7 @@ export default [
     ['Results', 'All controls pass', 'Results without failure reasons', 'Counts, failure rates and reasons for each test'],
     ['Claims', 'Controls are effective', 'Scope but no limits', 'Three statements with scope, period, sample and limits, and independence noted']
   ],
-  quiz: quiz(18, [
+  quiz: quiz(20, [
     ['A written policy says access is reviewed every quarter. What does this show about the control?',
       'Only that it is designed; implementation and operation need their own evidence.',
       ['That the control operated throughout the whole quarter exactly as it was written down.', 'That the control has been independently tested and passed.', 'That the control is the strongest available option.'],
@@ -82,7 +82,7 @@ export default [
   sources: ['ISO 19011:2018, Guidelines for auditing management systems (not re-read).', 'IAASB, ISAE 3000 (Revised), Assurance Engagements Other than Audits or Reviews of Historical Financial Information (not re-read).', 'Intellica cyber academy upgrade specification v3, section 11.4, lab L6-R4 (13 December 2026, as supplied; not re-read). All results in this lesson are Illustrative.']
 },
 {
-  n: 19, title: 'Crisis leadership and enterprise incident governance',
+  n: 21, title: 'Crisis leadership and enterprise incident governance',
   lead: 'In a serious incident the technical problem is only part of the job. This lesson sets the roles, the rhythm and the decision log for a crisis, shows how to decide with uncertain facts, and lists the notification clocks that start while the investigation is still going on.',
   slides: [
     ['Roles before the crisis', 'Name who does what.',
@@ -135,7 +135,7 @@ export default [
     ['Clocks', 'We will check', 'Duties listed without clocks', 'Each duty with judge, start and due hour in the scenario'],
     ['Communication', 'Say as little as possible', 'Statement without approver', 'Approved holding statement with three exclusions']
   ],
-  quiz: quiz(19, [
+  quiz: quiz(21, [
     ['Why fix crisis roles before an incident?',
       'During an incident people are busy and unsure, and written roles remove delay and argument.',
       ['It reduces the number of people the company needs to employ.', 'It allows the technical team to avoid reporting to management.', 'Regulators issue fines if a role chart does not exist.'],
@@ -160,7 +160,7 @@ export default [
   sources: ['NIST SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management, 2025 (not re-read).', 'Regulation (EU) 2016/679 Article 33; Directive (EU) 2022/2555 (NIS2) Article 23; US SEC cybersecurity disclosure rules of 2023 (all not re-read; not legal advice, confirm with counsel).', 'Intellica cyber academy upgrade specification v3, section 11.4, lab L6-R5 (13 December 2026, as supplied; not re-read). All figures in this lesson are Illustrative.']
 },
 {
-  n: 20, title: 'Strategic resilience, scenario planning and stress testing',
+  n: 22, title: 'Strategic resilience, scenario planning and stress testing',
   lead: 'Resilience is what is left when a dependency fails. This lesson maps what the organisation relies on, finds the single points of failure, stress-tests recovery against stated targets and validates that restoring from a known-good state works in the order the business needs.',
   slides: [
     ['Map the dependencies', 'Find what everything else relies on.',
@@ -213,7 +213,7 @@ export default [
     ['Scenarios', 'Generic outage', 'Scenarios without downtime', 'Five scenarios with failure, broken targets, hours and fixes'],
     ['Restore', 'Backups run daily', 'Restore without time', 'Known-good point, checks, order, time against target and degraded mode']
   ],
-  quiz: quiz(20, [
+  quiz: quiz(22, [
     ['Why map dependencies before stress testing?',
       'A failure in one shared component can break several processes, and the map shows which.',
       ['The map is required before any backup system can be purchased.', 'It shows which supplier has the lowest price for each component.', 'It lets the team list every employee’s tasks for the year.'],
@@ -238,7 +238,7 @@ export default [
   sources: ['NIST SP 800-34 Rev. 1, Contingency Planning Guide for Federal Information Systems (not re-read).', 'ISO 22301:2019, Business continuity management systems (not re-read).', 'Intellica cyber academy upgrade specification v3, section 4.2 and section 11.4, lab L6-R7 (13 December 2026, as supplied; not re-read). All figures in this lesson are Illustrative.']
 },
 {
-  n: 21, title: 'Master capstone preparation: evidence synthesis and the oral defence',
+  n: 23, title: 'Master capstone preparation: evidence synthesis and the oral defence',
   lead: 'The capstone asks you to defend a programme, not recite it. This lesson turns your governance file into a claim-and-evidence map, finds the weakest claims before an examiner does and prepares a timed oral defence from your own material.',
   slides: [
     ['Claims and evidence', 'Turn the file into claims you can defend.',
@@ -283,7 +283,7 @@ export default [
       'Plan a 30-minute defence with timings, the three strongest evidence items, the three largest residual risks and the sentence you will use when you do not know.'
     ],
     evidence: 'A claims table with ten rows and scores, a list of weak important claims with actions, ten questions with answers, and a timed defence plan.',
-    model: '**Claims (sample).** 1) Every agent in the inventory has an owner; inventory export of 1 December; test: owner field not empty, 14 of 14; confidence high; section 5. 2) Risk appetite limits are in force; signed 10 November; confidence high; section 6. 3) Control crosswalk is version-pinned and tested; crosswalk of 13 December; 4 covered of 10 sampled rows; confidence medium; section 7. 4) Supplier changes are tested before release; 3 of 3 changes since October; confidence medium; section 15. 5) Approvals are real oversight; 36 of 40 sampled approvals had a recorded reason; confidence medium; section 17. 6) Recovery meets targets; ordering restored in 3 hours 20 minutes against 4; booking not yet retested; confidence medium; section 20. Others follow the same form for privacy, supply chain, board reporting and crisis.\n\n**Scores.** Claim 5: importance 5, strength 3. Claim 6 booking: importance 5, strength 2; action: retest booking restore by 31 January and until then narrow the claim to ordering. Claim 3: importance 4, strength 2; action: test the remaining 6 rows and list the untested ones as gaps.\n\n**Questions (sample).** Why 4 hours for ordering? (It comes from the appetite statement; the restore test shows 3 hours 20 minutes; I would revisit if the test exceeded 4 in two consecutive runs.) What would change your mind about approvals? (A sample with more than 10 percent of approvals lacking a reason in two months.) What did you not test? (The provider’s API; accepted by the head of Doubles-to-Go until the renewal.) Seven more follow the same form.\n\n**Defence plan.** 2 minutes: the decision requested; 5 minutes: three strongest items (inventory, restore test, approval sample); 3 minutes: three residual risks (API assurance gap, approval fatigue, booking restore untested); 20 minutes: questions. If at 14 minutes, cut the crosswalk detail. Sentence: “I did not test that; this is how I would, and I have listed it as a gap.”'
+    model: '**Claims (sample).** 1) Every agent in the inventory has an owner; inventory export of 1 December; test: owner field not empty, 14 of 14; confidence high; section 5. 2) Risk appetite limits are in force; signed 10 November; confidence high; section 6. 3) Control crosswalk is version-pinned and tested; crosswalk of 13 December; 4 covered of 10 sampled rows; confidence medium; section 7. 4) Supplier changes are tested before release; 3 of 3 changes since October; confidence medium; section 17. 5) Approvals are real oversight; 36 of 40 sampled approvals had a recorded reason; confidence medium; section 19. 6) Recovery meets targets; ordering restored in 3 hours 20 minutes against 4; booking not yet retested; confidence medium; section 22. Others follow the same form for privacy, supply chain, board reporting and crisis.\n\n**Scores.** Claim 5: importance 5, strength 3. Claim 6 booking: importance 5, strength 2; action: retest booking restore by 31 January and until then narrow the claim to ordering. Claim 3: importance 4, strength 2; action: test the remaining 6 rows and list the untested ones as gaps.\n\n**Questions (sample).** Why 4 hours for ordering? (It comes from the appetite statement; the restore test shows 3 hours 20 minutes; I would revisit if the test exceeded 4 in two consecutive runs.) What would change your mind about approvals? (A sample with more than 10 percent of approvals lacking a reason in two months.) What did you not test? (The provider’s API; accepted by the head of Doubles-to-Go until the renewal.) Seven more follow the same form.\n\n**Defence plan.** 2 minutes: the decision requested; 5 minutes: three strongest items (inventory, restore test, approval sample); 3 minutes: three residual risks (API assurance gap, approval fatigue, booking restore untested); 20 minutes: questions. If at 14 minutes, cut the crosswalk detail. Sentence: “I did not test that; this is how I would, and I have listed it as a gap.”'
   },
   rubric: [
     ['Claims', 'Statements of intent', 'Claims without evidence dates', 'Ten claims with location, date, test and confidence'],
@@ -291,7 +291,7 @@ export default [
     ['Questions', 'Generic questions', 'Questions without answers', 'Ten questions on your own file with three-sentence answers'],
     ['Defence plan', 'Slides for everything', 'Plan without timings', 'Timed plan, three strengths, three residual risks and a ready sentence']
   ],
-  quiz: quiz(21, [
+  quiz: quiz(23, [
     ['What is a claim-and-evidence map for?',
       'To show what each statement about the programme rests on, and how strong that support is.',
       ['To list all the people who contributed to the programme.', 'To summarise the course content for the examiner.', 'To replace the need for an oral defence altogether.'],

@@ -8,7 +8,7 @@ const stmt = (sql, args = []) => ({ bind: (...a) => stmt(sql, a), first: async (
 const DB = { prepare: (sql) => stmt(sql), batch: async (l) => { for (const s of l) s._run(); return []; } };
 const env = { DB, BOARD_PROOF: 'p1' };
 const call = async (method, path, body) => { const res = await handle({ request: new Request('https://x.test' + path, { method, headers: { 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined }), env }); return { status: res.status, body: await res.json() }; };
-const rec = { lessons: 19, sections: 12, checks: 6, mastered: 30 };
+const rec = { lessons: 22, sections: 12, checks: 6, mastered: 36 };
 const claim = (name, listed) => call('POST', '/api/cert/issue', { course: 'arc42', name, proof: 'p1', record: rec, ...(listed === undefined ? {} : { listed }) });
 let n = 0; const ok = (m) => console.log('ok   ' + m + (n++ ? '' : ''));
 
