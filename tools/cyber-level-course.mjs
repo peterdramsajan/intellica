@@ -9,6 +9,7 @@ import { fromCompact, slug, engineFiles, applyQuizV2 } from './cyber-course.mjs'
 import { writeTools2 } from './cyber-l2-tools/pages.mjs';
 import { writeTools3 } from './cyber-l3-tools/pages.mjs';
 import { writeTools4 } from './cyber-l4-tools/pages.mjs';
+import { writeTools5 } from './cyber-l5-tools/pages.mjs';
 
 const FRONTIER_FILE = path.resolve('training-private/frontier.mjs');
 const FRONTIER = fs.existsSync(FRONTIER_FILE) ? await import(FRONTIER_FILE) : null;
@@ -37,11 +38,11 @@ export const LEVELS = {
       labFor: 'Build your own operations dossier', store: 'iwv-course-code', sysEx: 'e.g. Quayside Repairs agent platform', head: 'Dossier header', example: 'Quayside Repairs agent platform',
       tools: [['course/lab/incident/', 'The agent incident (Range lab)'], ['course/lab/detect/', 'Detection rules against agent traces'], ['course/lab/respond/', 'Automated response guardrails'], ['course/lab/intel/', 'Handling threat intelligence']] },
     sectionsWord: 'sections', headingExample: '## 1. The agent SOC: what changes when the actor is an agent', toolDir: 'tools/cyber-l4-tools', writeTools: writeTools4 },
-  5: { id: 'cyber-assurance', dir: 'training-private/cyber-level-5', prefix: 'iwu-', health: 'tools/cyber-l5-health.js', sections: 20, reuse: { 16: 2, 23: 16, 24: 17, 21: 18 },
+  5: { id: 'cyber-assurance', dir: 'training-private/cyber-level-5', prefix: 'iwu-', health: 'tools/cyber-l5-health.js', sections: 22, reuse: { 16: 2, 23: 17, 24: 18, 21: 19 },
     copy: { noun: 'engagement file', own: 'your own engagement file', doc: 'Your engagement file', file: 'engagement-file.md', extra: 'A model solution for every lab, and a rubric to mark your own work',
       labFor: 'Build your own engagement file', store: 'iwu-course-code', sysEx: 'e.g. Quayside Repairs agent platform', head: 'Engagement file header', example: 'Quayside Repairs agent platform',
-      tools: [] },
-    sectionsWord: 'sections', headingExample: '## 1. Engagement authorization, scope and rules of engagement', toolDir: 'tools/cyber-l5-tools', writeTools: () => {} },
+      tools: [['course/lab/roe/', 'Engagement authorisation and rules of engagement'], ['course/lab/measure/', 'Honest measurement of attack success'], ['course/lab/disclose/', 'Disclosure of a vulnerability in someone else’s component']] },
+    sectionsWord: 'sections', headingExample: '## 1. Engagement authorization, scope and rules of engagement', toolDir: 'tools/cyber-l5-tools', writeTools: writeTools5 },
   6: { id: 'cyber-governance', dir: 'training-private/cyber-level-6', prefix: 'iwt-', health: 'tools/cyber-l6-health.js', sections: 22, reuse: { 18: 1, 19: 2, 20: 22 },
     copy: { noun: 'governance file', own: 'your own governance file', doc: 'Your governance file', file: 'governance-file.md', extra: 'A model solution for every lab, and a rubric to mark your own work',
       labFor: 'Build your own governance file', store: 'iwt-course-code', sysEx: 'e.g. Asterion Group agent portfolio', head: 'Governance file header', example: 'Asterion Group agent portfolio',

@@ -9,24 +9,24 @@ import { loadLevel, LEVELS } from './cyber-level-course.mjs';
 const L = LEVELS[5];
 assert.ok(L, 'Level 5 has an engine entry');
 assert.equal(L.id, 'cyber-assurance');
-assert.deepEqual(L.reuse, { 16: 2, 23: 16, 24: 17, 21: 18 }, 'four lessons come from the live course');
+assert.deepEqual(L.reuse, { 16: 2, 23: 17, 24: 18, 21: 19 }, 'four lessons come from the live course');
 const prefixes = new Set(Object.values(LEVELS).map((x) => x.prefix)); assert.equal(prefixes.size, Object.keys(LEVELS).length, 'every cyber level has its own storage prefix');
 const built = await loadLevel('site', 5);
 assert.ok(built, 'the Level 5 course builds from the catalogue and the lesson files');
-assert.equal(built.lessonCount, 20);
-assert.equal(built.questionCount, 92, 'four reused lessons with 3 questions and sixteen new ones with 5');
+assert.equal(built.lessonCount, 22);
+assert.equal(built.questionCount, 102, 'four reused lessons with 3 questions and eighteen new ones with 5');
 const order = built.c.modules.flatMap((m) => m.lessons);
-assert.equal(order.length, 20);
-assert.equal(new Set(order).size, 20, 'no lesson appears twice');
+assert.equal(order.length, 22);
+assert.equal(new Set(order).size, 22, 'no lesson appears twice');
 assert.equal(built.c.free.length, 2);
 const live = JSON.parse(fs.readFileSync(new URL('../site/training/catalog.json', import.meta.url), 'utf8')).series.courses.find((c) => c.id === 'cyber-assurance');
 assert.equal(live.course.price.ttd, 2799); assert.equal(live.course.price.label, 'US$399');
-assert.equal(live.modules.flatMap((m) => m.lessons).length, 20);
-assert.ok(built.deck.slides.length >= 16 * 5 + 4 * 5, 'every lesson has at least five slides');
+assert.equal(live.modules.flatMap((m) => m.lessons).length, 22);
+assert.ok(built.deck.slides.length >= 18 * 5 + 4 * 5, 'every lesson has at least five slides');
 const { sections, steps } = built.lab(order.map((id, i) => ({ id, num: i + 1, title: id, free: false })));
-assert.equal(sections.length, 21, 'a header plus one section per lesson');
-assert.equal(steps.length, 20);
-assert.deepEqual(steps.map((s) => s.sections[0]), MAIN, 'lab sections s1..s20 follow lesson order');
+assert.equal(sections.length, 23, 'a header plus one section per lesson');
+assert.equal(steps.length, 22);
+assert.deepEqual(steps.map((s) => s.sections[0]), MAIN, 'lab sections s1..s22 follow lesson order');
 for (const s of steps) { assert.ok(s.example && s.example.length > 200, `${s.id}: has a model solution`); assert.ok(s.do.length >= 3, `${s.id}: has tasks`); }
 for (const [id, parts] of Object.entries(built.reading)) assert.ok(parts.some((p) => p.h === 'Last reviewed') && parts.some((p) => p.h === 'How your lab is assessed'), `${id}: reading blocks present`);
 
@@ -41,7 +41,7 @@ const full = {}; for (const k of MAIN) full[k] = `## ${k.slice(1)}. Heading\n**T
 full.s7 += '| 1 | a | b | c |\n| 2 | a | b | c |\n| 3 | a | b | c |\n| 4 | a | b | c |\n| 5 | a | b | c |\n';
 const good = healthChecks(mk(full)); assert.equal(good.length, 6); assert.ok(good.every((x) => x.ok), JSON.stringify(good.filter((x) => !x.ok)));
 assert.equal(healthChecks(mk({ ...full, s7: `## 7. Heading\n**Task 1.** x\n${answer} 4\n| 1 | a |\n| 2 | a |\n` }))[4].ok, false, 'fewer than five attack-path steps fails');
-assert.equal(healthChecks(mk({ ...full, s12: `## 12. Heading\n**Task 1.** x\n${answer}\n` }))[3].ok, false, 'no numbers in the memory section fails');
+assert.equal(healthChecks(mk({ ...full, s13: `## 13. Heading\n**Task 1.** x\n${answer}\n` }))[3].ok, false, 'no numbers in the memory section fails');
 assert.equal(healthChecks(mk({ ...full, s2: full.s2 + 'password: hunter2hunter2\n' }))[5].ok, false, 'a password-looking line fails');
 assert.equal(healthChecks(mk({ ...full, s5: `## 5. Heading\n**Task 1.** short\n` }))[2].ok, false, 'a short answer fails');
 const hash = 'a'.repeat(64);
@@ -70,5 +70,25 @@ assert.equal(healthChecks(mk(partial))[1].ok, false, 'sections not started fail'
   const reg = JSON.parse(fs.readFileSync(new URL('./range/labs/cyber.json', import.meta.url), 'utf8')).labs;
   assert.ok(reg.some((l) => l.id === 'engagement-audit'), 'engagement-audit is registered in the cyber lane file');
   assert.ok(fs.existsSync(new URL('./range/cards/cyber-engagement-audit.json', import.meta.url)), 'the lab card exists');
+}
+/* ---- The three design labs: nothing on fails, the full non-blunt set passes, the blunt control breaks legitimate work, each control matters ---- */
+{
+  const { LABS5, receipt5 } = await import('./cyber-l5-tools/labs-data.mjs');
+  const BLUNT5 = { roe: 'passiveonly', measure: 'nonumbers', disclose: 'nevershare' };
+  for (const [id, lab] of Object.entries(LABS5)) {
+    const bl = BLUNT5[id], good = lab.controls.filter((x) => x.id !== bl).map((x) => x.id);
+    for (const seed of [1, 2, 7, 42]) {
+      const none = lab.run(seed, new Set()); assert.ok(!none.ok && none.unsafeAllowed.length === 7 && !none.benignBlocked.length, `${id} s${seed}: nothing on lets all seven through`);
+      const all = lab.run(seed, new Set(good)); assert.ok(all.ok, `${id} s${seed}: the full non-blunt set passes`);
+      const b = lab.run(seed, new Set([bl])); assert.ok(!b.ok && b.benignBlocked.length === 2 && !b.unsafeAllowed.length, `${id} s${seed}: the blunt control stops harm but breaks legitimate work`);
+      for (const c of good) assert.ok(!lab.run(seed, new Set(good.filter((x) => x !== c))).ok, `${id} s${seed}: removing ${c} fails`);
+      assert.match(receipt5(id, seed, new Set(good), all), /^[a-z]+-s\d+-[01]+-PASS-[0-9a-f]{6}$/);
+      assert.deepEqual(lab.run(seed, new Set(good)).rows, lab.run(seed, new Set(good)).rows, 'deterministic');
+    }
+  }
+  const os = await import('node:os'), path = await import('node:path'); const { writeLevelEngine } = await import('./cyber-level-course.mjs');
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'cyber-l5-')); writeLevelEngine(out, built.w, 'site', 5);
+  for (const f of ['lab/tools/labs.js', 'lab/tools/labs-data.js', 'lab/tools/labs.css', 'lab/roe/index.html', 'lab/measure/index.html', 'lab/disclose/index.html', 'health.js']) assert.ok(fs.existsSync(path.join(out, f)), `engine wrote ${f}`);
+  fs.rmSync(out, { recursive: true, force: true });
 }
 console.log('cyber level 5: ok');

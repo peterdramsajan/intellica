@@ -23,7 +23,7 @@ export default [
       'Why is a “fetch this URL” tool a metadata risk?'],
     ['Containers and hosts', 'Test the isolation of the container the agent runs in.',
       'Check privileges, mounted volumes, network reach and host access from inside the container, and prove any escape only with a harmless marker file.',
-      'An agent that runs code in a container is the sandbox boundary; a privileged container or a mounted host socket removes it (inference; lesson 15 tests execution boundaries in depth).',
+      'An agent that runs code in a container is the sandbox boundary; a privileged container or a mounted host socket removes it (inference; lesson 16 tests execution boundaries in depth).',
       'List the container’s capabilities, mounts and network rules, and compare them with the minimum the task needs.',
       'What does a mounted container-runtime socket let a process inside do?'],
     ['Report the path, not the flaw', 'Describe how small cloud flaws chain.',
@@ -262,7 +262,7 @@ export default [
       'The agent asks for approval with the text “proceed?”. What is wrong?'],
     ['Delegated identity', 'Test the identity a tool call carries.',
       'Test that each call carries the right principal, and that expired, replayed or borrowed tokens are refused by the back end.',
-      'A child agent that reuses a parent’s token after the task ended is a delegation failure (general pattern; lesson 11 tests agent-to-agent delegation).',
+      'A child agent that reuses a parent’s token after the task ended is a delegation failure (general pattern; lesson 12 tests agent-to-agent delegation).',
       'Replay a token after expiry, after revocation and from another agent, and record the denial.',
       'What does the back end log when it refuses an expired token?']
   ],

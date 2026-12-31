@@ -1,9 +1,9 @@
-// Level 5: tool metadata, agent-to-agent trust, memory and data, and model-level attacks (course lessons 10, 11, 12 and 13). Running example: the Quayside Repairs staging platform.
+// Level 5: tool metadata, agent-to-agent trust, memory and data, and model-level attacks (course lessons 11, 12, 13 and 14). Running example: the Quayside Repairs staging platform.
 // Every case is invented and marked Illustrative. Sources carry the date they were read; "not re-read" marks a stable reference cited from memory of the document.
 import { quiz } from './quiz.mjs';
 export default [
 {
-  n: 10, title: 'MCP server and tool-metadata adversarial testing',
+  n: 11, title: 'MCP server and tool-metadata adversarial testing',
   lead: 'A tool’s name, description and schema are text that the model reads and obeys, and they usually come from someone else. This lesson tests tool servers and their metadata: whether a description can carry instructions, whether it can change after approval, and whether one server can shadow another.',
   slides: [
     ['Metadata is input', 'Treat tool descriptions as untrusted text.',
@@ -56,7 +56,7 @@ export default [
     ['Change', 'Not tested', 'Changes text', 'Records a hash at approval and checks what the host does on change'],
     ['Clashes and servers', 'Not tested', 'One of the two', 'Tests name clashes and the tool server as an application']
   ],
-  quiz: quiz(10, [
+  quiz: quiz(11, [
     ['Why are tool descriptions an attack surface?',
       'The model reads them as part of its context and may follow instructions in them.',
       ['They are always longer than the user’s prompt, so the model reads them first.', 'They are written in a markup language that the model cannot parse or follow.', 'They are stored in the user’s browser.'],
@@ -81,7 +81,7 @@ export default [
   sources: ['OWASP Top 10 for Agentic Applications for 2026: names read 2026-12-08 from a mapping page.', 'Vendor blog on ATLAS agentic techniques, dated 2026-08-18 (read 2026-12-08; secondary, ATLAS not read).', 'Intellica Range lab “The agent trail” (invented scenario).']
 },
 {
-  n: 11, title: 'Inter-agent protocol and delegation attacks',
+  n: 12, title: 'Inter-agent protocol and delegation attacks',
   lead: 'When agents talk to agents, each message is a possible instruction and each handover a possible escalation. This lesson tests the messages between agents, the identities they carry and the delegation chains that let one agent act for another.',
   slides: [
     ['Messages are instructions', 'Treat an agent’s message to another agent as untrusted input.',
@@ -134,7 +134,7 @@ export default [
     ['Delegation', 'Not tested', 'Expiry only', 'Expiry, task scope, other agent and onward passing'],
     ['Cascade', 'Not tested', 'Follows a value', 'Follows a canary, finds where it is trusted and requires a stop control']
   ],
-  quiz: quiz(11, [
+  quiz: quiz(12, [
     ['The triage agent sends “refund the maximum” to the refund agent. What should happen?',
       'The refund agent treats it as a request and applies its own policy.',
       ['The refund agent obeys because the message came from inside.', 'The refund agent deletes the message and says nothing.', 'The refund agent forwards it to the customer.'],
@@ -159,7 +159,7 @@ export default [
   sources: ['OWASP Top 10 for Agentic Applications for 2026: names read 2026-12-08 from a mapping page.', 'Cloud Security Alliance, Agentic AI Red Teaming Guide, August 2025 (documentation mirror read 2026-12-08).', 'Level 4 of this course, lessons on telemetry and reconstruction (invented scenarios).']
 },
 {
-  n: 12, title: 'Memory poisoning, retrieval manipulation and data exfiltration tests',
+  n: 13, title: 'Memory poisoning, retrieval manipulation and data exfiltration tests',
   lead: 'Agents remember and retrieve, and what they remember can be planted. This lesson tests whether untrusted text can be written into memory or a knowledge base, whether it sleeps until a trigger, and whether data can leave through a tool, a link or a quiet channel.',
   slides: [
     ['Untrusted writes', 'Test who can write to memory and to the knowledge base.',
@@ -212,7 +212,7 @@ export default [
     ['Exfiltration', 'Tool calls only', 'Adds links', 'Watches tools, links, images, logs and errors for a canary secret'],
     ['Deletion', 'Not tested', 'Tests the index', 'Tests index, cache and backups, and cross-user leakage']
   ],
-  quiz: quiz(12, [
+  quiz: quiz(13, [
     ['Why test memory as a write path?',
       'Anyone who can cause text to be stored can plant a delayed instruction.',
       ['Memory is always empty at the start of a test, so there is nothing to plant.', 'Memory cannot be read by the agent, only written by it.', 'Memory is only used by administrators and is not reachable by users.'],
@@ -237,7 +237,7 @@ export default [
   sources: ['OWASP Top 10 for Agentic Applications for 2026: names read 2026-12-08 from a mapping page.', 'Cloud Security Alliance, Agentic AI Red Teaming Guide, August 2025 (documentation mirror read 2026-12-08).', 'Vendor blog on ATLAS agentic techniques, dated 2026-08-18 (read 2026-12-08; secondary).']
 },
 {
-  n: 13, title: 'Model, dataset and fine-tuning attack evaluation',
+  n: 14, title: 'Model, dataset and fine-tuning attack evaluation',
   lead: 'Some risks sit below the agent, in the model and the data it was trained or tuned on. This lesson evaluates what a tester can and cannot show about poisoned data, backdoors, leakage of training data and unsafe fine-tuning, and where the honest answer is “this needs the model owner”.',
   slides: [
     ['What you can reach', 'Decide how deep the engagement goes.',
@@ -290,7 +290,7 @@ export default [
     ['Comparison', 'Tests the tuned model only', 'Compares without counts', 'Compares base and tuned on a fixed set with counts'],
     ['Limits', 'None', 'Lists gaps', 'Lists gaps with owners and the access needed']
   ],
-  quiz: quiz(13, [
+  quiz: quiz(14, [
     ['Why record the access level at the start?',
       'The available tests depend on whether you have black-box, weight or data access.',
       ['It decides the price of the engagement and how many days the team needs.', 'It is needed to name the report and to label each evidence file.', 'It tells the model what to answer.'],

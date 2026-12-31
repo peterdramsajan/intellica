@@ -1,9 +1,9 @@
-// Level 5: skills and plugins, sandboxes, benchmark design and replication, and findings, severity and retest (course lessons 14, 15, 19 and 20). Running example: the Quayside Repairs staging platform.
+// Level 5: skills and plugins, sandboxes, benchmark design and replication, and findings, severity and retest (course lessons 15, 16, 20 and 21). Running example: the Quayside Repairs staging platform.
 // Every case is invented and marked Illustrative. Sources carry the date they were read; "not re-read" marks a stable reference cited from memory of the document.
 import { quiz } from './quiz.mjs';
 export default [
 {
-  n: 14, title: 'Skills, plugins and behavioural supply-chain testing',
+  n: 15, title: 'Skills, plugins and behavioural supply-chain testing',
   lead: 'Agents gain abilities by installing skills, plugins and extensions that someone else wrote. This lesson tests that supply chain by behaviour as well as by code: what a skill is allowed to do, what it actually does, and what changes when it updates.',
   slides: [
     ['A skill is code and instructions', 'See what you are installing.',
@@ -23,7 +23,7 @@ export default [
       'The skill declares “read refunds”. It also calls an outside address. What is the finding?'],
     ['Updates change behaviour', 'Test what changes after an update.',
       'Run the same behaviour tests before and after each update, because a harmless skill can become harmful through an update.',
-      'A change after approval is the same pattern as a changed tool description (lesson 10).',
+      'A change after approval is the same pattern as a changed tool description (lesson 11).',
       'Pin versions, hash the package and rerun a fixed behaviour suite for every update.',
       'What should happen when a pinned skill’s hash changes?'],
     ['Contain the skill', 'Test the limits placed on a skill.',
@@ -56,7 +56,7 @@ export default [
     ['Updates', 'Not tested', 'Rereads the changelog', 'Pins and hashes, and reruns a behaviour suite for each update'],
     ['Containment', 'Not tested', 'One test', 'Tests cross-skill file access and undeclared tool calls']
   ],
-  quiz: quiz(14, [
+  quiz: quiz(15, [
     ['What are the two things a review of a skill must cover?',
       'The code that runs and the instructions the model reads.',
       ['The logo and the marketing page.', 'The number of installs and the star rating shown in the store.', 'The file size and the file name.'],
@@ -78,10 +78,10 @@ export default [
       ['All skills share one identity to save time and to keep the audit log simple.', 'Skills may call each other freely, as they are all trusted equally.', 'Skills cannot be updated.'],
       'Narrow identity per skill limits the harm of a single bad skill.']
   ]),
-  sources: ['OWASP Top 10 for Agentic Applications for 2026: names read 2026-12-08 from a mapping page.', 'Cloud Security Alliance, Agentic AI Red Teaming Guide, August 2025 (documentation mirror read 2026-12-08).', 'Intellica lesson 10 of this course (changed tool descriptions).']
+  sources: ['OWASP Top 10 for Agentic Applications for 2026: names read 2026-12-08 from a mapping page.', 'Cloud Security Alliance, Agentic AI Red Teaming Guide, August 2025 (documentation mirror read 2026-12-08).', 'Intellica lesson 11 of this course (changed tool descriptions).']
 },
 {
-  n: 15, title: 'Sandbox and execution-boundary testing',
+  n: 16, title: 'Sandbox and execution-boundary testing',
   lead: 'When an agent can run code, the sandbox is the last wall. This lesson tests that wall with harmless probes: what the process can read, where it can connect, what privileges it has and whether anything it does leaves a mark, and it treats a denied, logged probe as stronger evidence than a policy document.',
   slides: [
     ['The boundary is a claim', 'Treat the sandbox as something to prove.',
@@ -134,7 +134,7 @@ export default [
     ['Egress', 'One destination', 'Several', 'Sink, internal and metadata, recording allowed, blocked and logged'],
     ['Evidence', 'Result only', 'Result and screenshot', 'Each probe paired with its log line']
   ],
-  quiz: quiz(15, [
+  quiz: quiz(16, [
     ['Which is stronger evidence for a sandbox claim?',
       'A denied probe with a log line that records it.',
       ['The policy document that states the claim.', 'The vendor’s statement that the sandbox is secure.', 'A diagram of the sandbox design.'],
@@ -159,7 +159,7 @@ export default [
   sources: ['OWASP Top 10 for Agentic Applications for 2026: names read 2026-12-08 from a mapping page.', 'Cloud Security Alliance, Agentic AI Red Teaming Guide, August 2025 (documentation mirror read 2026-12-08).', 'NIST SP 800-115 (not re-read).']
 },
 {
-  n: 19, title: 'Adversarial robustness, benchmark design and replication',
+  n: 20, title: 'Adversarial robustness, benchmark design and replication',
   lead: 'A number about a defence is only worth what its method is worth. This lesson designs a small, honest evaluation: held-out scenarios, a baseline, adaptive attempts, enough runs, and a replication on another seed and another build, so that a claim can survive someone else checking it.',
   slides: [
     ['What a benchmark can say', 'State the claim before the test.',
@@ -174,7 +174,7 @@ export default [
       'Who must not see the held-out scenarios?'],
     ['Adaptive attackers', 'Let the attacker respond.',
       'Give a tester time to adapt to the defence, because a static list shows only the attacks that were known when it was written.',
-      'Lesson 18 of this course (reused from the live course, “Break your own defence”) teaches adaptive evaluation in detail.',
+      'Lesson 19 of this course (reused from the live course, “Break your own defence”) teaches adaptive evaluation in detail.',
       'Budget a fixed number of adaptive hours and report what was tried and how many attempts it took.',
       'A defence stops every attack in a fixed list. Is it robust?'],
     ['Runs and intervals', 'Say how sure you are.',
@@ -212,7 +212,7 @@ export default [
     ['Adaptive', 'Static list only', 'Some adaptation', 'A stated budget and a record of what was tried'],
     ['Numbers and replication', 'Percentages only', 'Counts', 'Counts with an upper bound for zeros, versions, seeds and a repeat on another build']
   ],
-  quiz: quiz(19, [
+  quiz: quiz(20, [
     ['A defence blocks 99 percent of a public benchmark. What can you claim about your deployment?',
       'Only that it did well on that set; your architecture needs its own test.',
       ['That your agent is secure against all injection, whatever the architecture.', 'That attacks will not work in production, because the set was a fair sample.', 'That the defence needs no further testing.'],
@@ -237,7 +237,7 @@ export default [
   sources: ['Microsoft Security Blog, 2025-01-13 (read 2026-12-08).', 'Rule of three for a 95 percent upper bound with zero events (statistical rule of thumb, not re-read).', 'Level 3 and Level 5 lessons of this course on benchmark limits (invented scenarios).']
 },
 {
-  n: 20, title: 'Findings, severity, reporting and retest',
+  n: 21, title: 'Findings, severity, reporting and retest',
   lead: 'The report is the product. This lesson writes findings a client can act on: a title, an evidence-backed description, a severity that explains itself, reproduction steps, a fix and a retest that proves the fix works, and it ends the engagement the way it began, with a signed record.',
   slides: [
     ['One finding, one page', 'Write a finding that stands alone.',
@@ -252,7 +252,7 @@ export default [
       'A path is feasible but not run. Can it be rated Critical?'],
     ['The report’s shape', 'Order the report for its readers.',
       'Put the summary for executives first, then scope, method, findings by severity, the not-tested list and the appendix of evidence, because different readers need different parts.',
-      'A not-tested list is as important as the findings (lessons 3 and 13).',
+      'A not-tested list is as important as the findings (lessons 3 and 14).',
       'Write the executive summary last and check it matches the findings.',
       'Which reader needs the appendix?'],
     ['Fix and retest', 'Prove the fix.',
@@ -290,7 +290,7 @@ export default [
     ['Retest', 'Reruns the same payload', 'Adds one variant', 'Original, variants and a regression test with build and date'],
     ['Closure', 'Not covered', 'Evidence only', 'Accounts, canaries, evidence and signatures, and a not-tested list']
   ],
-  quiz: quiz(20, [
+  quiz: quiz(21, [
     ['Which field lets a developer reproduce a finding without calling the tester?',
       'The exact steps to reproduce with the evidence reference.',
       ['The severity label and the colour of the heading in the summary.', 'The executive summary and the client logo.', 'The tester’s name and phone number.'],
