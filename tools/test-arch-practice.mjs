@@ -20,8 +20,8 @@ test('Level 2 has one task for each arc42 section lesson, with the lesson number
   TASKS_L2.forEach((t) => { assert.equal(t.level, 2); assert.equal(t.id, `2-${t.lesson}`); assert.equal(t.rounds.length, 2); assert.ok(t.hints.length >= 2 && t.account && t.title); });
   assert.equal(new Set(ALL.map((t) => t.id)).size, ALL.length);
 });
-test('Level 3 has one task for each of the 20 lessons', () => {
-  assert.equal(TASKS_L3.length, 20);
+test('Level 3 has one task for each of the 26 lessons', () => {
+  assert.equal(TASKS_L3.length, 26);
   TASKS_L3.forEach((t, i) => { assert.equal(t.level, 3); assert.equal(t.lesson, i + 1); assert.equal(t.id, `3-${i + 1}`); assert.equal(t.rounds.length, 2); assert.ok(t.hints.length >= 2 && t.account && t.title); });
   assert.equal(new Set(ALL.map((t) => t.id)).size, ALL.length);
 });

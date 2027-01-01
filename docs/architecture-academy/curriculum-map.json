@@ -1183,6 +1183,101 @@
    "agent": true
   },
   {
+   "id": "3.21",
+   "level": 3,
+   "module": "Verification: knowing it works",
+   "title": "Test Strategy for Agent-Built Code",
+   "url": "/training/quality-decisions/course/test-strategy-for-agent-built-code/",
+   "tagged": true,
+   "areas": [
+    "TST"
+   ],
+   "comps": [
+    "V"
+   ],
+   "agent": true
+  },
+  {
+   "id": "3.22",
+   "level": 3,
+   "module": "Verification: knowing it works",
+   "title": "Contract Tests and Frozen-Behaviour Tests",
+   "url": "/training/quality-decisions/course/contract-tests-and-frozen-behaviour-tests/",
+   "tagged": true,
+   "areas": [
+    "TST",
+    "CM"
+   ],
+   "comps": [
+    "V"
+   ],
+   "agent": true
+  },
+  {
+   "id": "3.23",
+   "level": 3,
+   "module": "Verification: knowing it works",
+   "title": "Testing Your Tests",
+   "url": "/training/quality-decisions/course/testing-your-tests/",
+   "tagged": true,
+   "areas": [
+    "TST"
+   ],
+   "comps": [
+    "V"
+   ],
+   "agent": true
+  },
+  {
+   "id": "3.24",
+   "level": 3,
+   "module": "Verification: knowing it works",
+   "title": "Reviewing Generated Code",
+   "url": "/training/quality-decisions/course/reviewing-generated-code/",
+   "tagged": true,
+   "areas": [
+    "CON",
+    "TST"
+   ],
+   "comps": [
+    "V"
+   ],
+   "agent": true
+  },
+  {
+   "id": "3.25",
+   "level": 3,
+   "module": "Verification: knowing it works",
+   "title": "Comprehension Debt: Measuring It and Paying It Down",
+   "url": "/training/quality-decisions/course/comprehension-debt-measuring-it-and-paying-it-down/",
+   "tagged": true,
+   "areas": [
+    "CON"
+   ],
+   "comps": [
+    "V",
+    "G"
+   ],
+   "agent": true
+  },
+  {
+   "id": "3.26",
+   "level": 3,
+   "module": "Secure design basics",
+   "title": "Threat Modelling, Least Privilege and Trust Boundaries",
+   "url": "/training/quality-decisions/course/threat-modelling-least-privilege-and-trust-boundaries/",
+   "tagged": true,
+   "areas": [
+    "SEC",
+    "DES"
+   ],
+   "comps": [
+    "I",
+    "V"
+   ],
+   "agent": true
+  },
+  {
    "id": "4.1",
    "level": 4,
    "module": "Agents as components",
@@ -2071,92 +2166,6 @@
  ],
  "planned": [
   {
-   "id": "P3.1",
-   "level": 3,
-   "module": "Verification: knowing it works",
-   "title": "Test strategy for agent-built code",
-   "areas": [
-    "TST"
-   ],
-   "comps": [
-    "V"
-   ],
-   "agent": true
-  },
-  {
-   "id": "P3.2",
-   "level": 3,
-   "module": "Verification: knowing it works",
-   "title": "Contract tests and frozen-behaviour (golden) tests",
-   "areas": [
-    "TST",
-    "CM"
-   ],
-   "comps": [
-    "V"
-   ],
-   "agent": true
-  },
-  {
-   "id": "P3.3",
-   "level": 3,
-   "module": "Verification: knowing it works",
-   "title": "Testing your tests: seeded defects and negative controls",
-   "areas": [
-    "TST"
-   ],
-   "comps": [
-    "V"
-   ],
-   "agent": true
-  },
-  {
-   "id": "P3.4",
-   "level": 3,
-   "module": "Verification: knowing it works",
-   "title": "Reviewing generated code",
-   "areas": [
-    "CON",
-    "TST"
-   ],
-   "comps": [
-    "V"
-   ],
-   "agent": true
-  },
-  {
-   "id": "P3.5",
-   "level": 3,
-   "module": "Verification: knowing it works",
-   "title": "Comprehension debt: measuring it and paying it down",
-   "areas": [
-    "CON"
-   ],
-   "comps": [
-    "V",
-    "G"
-   ],
-   "agent": true
-  },
-  {
-   "id": "P3.6",
-   "level": 3,
-   "module": "Secure design basics",
-   "title": "Threat modelling, least privilege and trust boundaries",
-   "areas": [
-    "SEC",
-    "DES"
-   ],
-   "comps": [
-    "I",
-    "V"
-   ],
-   "agent": true,
-   "extendsLive": [
-    "3.5"
-   ]
-  },
-  {
    "id": "P4.1",
    "level": 4,
    "module": "Building with agents",
@@ -2545,16 +2554,16 @@
    "planned": 1
   },
   "DES": {
-   "live": 11,
-   "planned": 1
+   "live": 12,
+   "planned": 0
   },
   "CON": {
-   "live": 1,
-   "planned": 7
+   "live": 3,
+   "planned": 5
   },
   "TST": {
-   "live": 7,
-   "planned": 5
+   "live": 11,
+   "planned": 1
   },
   "OPS": {
    "live": 11,
@@ -2565,8 +2574,8 @@
    "planned": 0
   },
   "CM": {
-   "live": 3,
-   "planned": 7
+   "live": 4,
+   "planned": 6
   },
   "MGT": {
    "live": 28,
@@ -2585,8 +2594,8 @@
    "planned": 1
   },
   "SEC": {
-   "live": 10,
-   "planned": 3
+   "live": 11,
+   "planned": 2
   },
   "PRO": {
    "live": 20,
@@ -2615,10 +2624,10 @@
    "agentAwareLive": 5
   },
   "3": {
-   "live": 20,
-   "planned": 6,
+   "live": 26,
+   "planned": 0,
    "total": 26,
-   "agentAwareLive": 2
+   "agentAwareLive": 8
   },
   "4": {
    "live": 16,

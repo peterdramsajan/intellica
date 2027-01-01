@@ -16,7 +16,7 @@ export const LIVE = {
   '2.1': 'MOD|I|0', '2.2': 'MOD,PRO|I|0', '2.3': 'REQ,ARC|I|0', '2.4': 'REQ,ARC|I|0', '2.5': 'REQ,ARC|I|0', '2.6': 'ARC|I|0', '2.7': 'ARC|L|0', '2.8': 'ARC,MOD|I|0', '2.9': 'ARC,MOD|I|0',
   '2.10': 'OPS,ARC,MOD|I|0', '2.11': 'DES,ARC|I|0', '2.12': 'ARC|I,V|0', '2.13': 'ARC|G|0', '2.14': 'QUA,REQ|I,V|0', '2.15': 'MGT,ARC|G|0', '2.16': 'ARC|O,V|1', '2.17': 'ARC|I,O|1', '2.18': 'MOD|I,V|1', '2.19': 'MOD,CM|I,O|1', '2.20': 'MOD,ARC|I,G|1', '2.21': 'ARC|L|0', '2.22': 'ARC|L|0',
   '3.1': 'QUA|I|0', '3.2': 'QUA,REQ|I,V|0', '3.3': 'QUA,ARC|V|0', '3.4': 'QUA,OPS|V|0', '3.5': 'QUA,SEC,ECO|V|0', '3.6': 'QUA,ARC|G|0', '3.7': 'ARC,REQ|I|0', '3.8': 'ARC,ECO|G|0', '3.9': 'ARC,PRO|G|0',
-  '3.10': 'ARC,TST|V|0', '3.11': 'ARC|G|0', '3.12': 'DES,ARC|I|0', '3.13': 'DES|I|0', '3.14': 'DES,ARC|I|0', '3.15': 'ARC,TST,QUA|V|0', '3.16': 'ARC,MGT|V|0', '3.17': 'ARC,QUA|V|0', '3.18': 'MNT,MGT,QUA|G|0', '3.19': 'ARC|O,V|1', '3.20': 'ARC|I,O|1',
+  '3.10': 'ARC,TST|V|0', '3.11': 'ARC|G|0', '3.12': 'DES,ARC|I|0', '3.13': 'DES|I|0', '3.14': 'DES,ARC|I|0', '3.15': 'ARC,TST,QUA|V|0', '3.16': 'ARC,MGT|V|0', '3.17': 'ARC,QUA|V|0', '3.18': 'MNT,MGT,QUA|G|0', '3.19': 'ARC|O,V|1', '3.20': 'ARC|I,O|1', '3.21': 'TST|V|1', '3.22': 'TST,CM|V|1', '3.23': 'TST|V|1', '3.24': 'CON,TST|V|1', '3.25': 'CON|V,G|1', '3.26': 'SEC,DES|I,V|1',
   '4.1': 'ARC|I|1', '4.2': 'ARC,DES|I|1', '4.3': 'ARC,PRO|G|1', '4.4': 'ARC|I|1', '4.5': 'ARC,TST|V|1', '4.6': 'ARC|O,V|1', '4.7': 'ARC,MOD|I,O|1', '4.8': 'ARC|O|1', '4.9': 'ARC,QUA,SEC|G,V|1', '4.10': 'TST,ARC|V|1',
   '4.11': 'MNT,ARC|V|1', '4.12': 'ARC|O|1', '4.13': 'OPS,ECO|V|1', '4.14': 'TST,OPS|V|1', '4.15': 'SEC,PRO|G|1', '4.16': 'PRO|G,L|1',
   '5.1': 'ARC,MGT|G|0', '5.2': 'MGT,PRC|G|0', '5.3': 'TST,ARC|V|0', '5.4': 'QUA,MGT|V|0', '5.5': 'MNT|I|0', '5.6': 'MNT,MGT|G|0', '5.7': 'ECO,MGT|G|1', '5.8': 'ECO,ARC|G|0', '5.9': 'MGT,SEC|G|0', '5.10': 'SEC,PRO|G|0',
@@ -29,12 +29,6 @@ export const LIVE = {
 // so the audit does not count them twice.
 const P = (level, module, title, tags, extendsLive) => ({ level, module, title, tags, ...(extendsLive ? { extendsLive } : {}) });
 export const PLANNED = [
-  P(3, 'Verification: knowing it works', 'Test strategy for agent-built code', 'TST|V|1'),
-  P(3, 'Verification: knowing it works', 'Contract tests and frozen-behaviour (golden) tests', 'TST,CM|V|1'),
-  P(3, 'Verification: knowing it works', 'Testing your tests: seeded defects and negative controls', 'TST|V|1'),
-  P(3, 'Verification: knowing it works', 'Reviewing generated code', 'CON,TST|V|1'),
-  P(3, 'Verification: knowing it works', 'Comprehension debt: measuring it and paying it down', 'CON|V,G|1'),
-  P(3, 'Secure design basics', 'Threat modelling, least privilege and trust boundaries', 'SEC,DES|I,V|1', ['3.5']),
   P(4, 'Building with agents', 'The delegation loop: plan, run, review, correct, update the instructions', 'PRC,CON|O,V|1'),
   P(4, 'Building with agents', 'Writing a brief an agent can execute: scope, files it may change, done-when, stop conditions', 'REQ,CON|I,O|1'),
   P(4, 'Building with agents', 'Bounded delegation: ownership, declared files, protected files', 'CM,SEC|O,G|1'),

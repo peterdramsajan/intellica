@@ -1,4 +1,4 @@
-// Level 3 do-it-now tasks: one short auto-checked task for each of the 20 lessons of Quality, Decisions and Evaluation, in the running case ClinicBook.
+// Level 3 do-it-now tasks: one short auto-checked task for each of the 26 lessons of Quality, Decisions and Evaluation, in the running case ClinicBook.
 // Same engine and shape as Level 1 and 2. The 25-minute lab in each lesson stays; these tasks come first.
 const Y = (t, why) => ({ t, yes: true, why }), N = (t, why) => ({ t, yes: false, why });
 const M = (t, a, why) => ({ t, a, why });
@@ -176,4 +176,94 @@ export const TASKS_L3 = [
       N('Keep the code clean.', 'Cannot be checked.'), N('Be careful with payments.', 'Cannot be checked.'), N('Follow good practice.', 'Cannot be checked.')], [2, 3], [2, 3]),
     lint('Rewrite as a rule an agent can follow.', 'Change: write the rule so a build can check it.', [R('rule', 'States what is required or forbidden (must, must not, never, do not)', '\\b(must|must not|never|do not|may not)\\b'), R('where', 'Says where it applies (in, from, within, for)', '\\b(in|from|within|for|between)\\b'), R('check', 'Says how it is checked (test, check, lint, fails the build)', '\\b(test|check|lint|fails? the build|build)\\b')], [
       { bad: 'Payments code should be handled carefully.', keep: ['payment'], model: 'Code in the booking module must not call the payment provider, only the payments gateway may; the dependency check fails the build.' }], 14)]),
+  T('3-21', 21, 'Choose tests by risk', 'In two sentences: which behaviour would you protect first, and with which test?',
+    ['Put many cheap tests where logic is dense, a few at each boundary and very few end-to-end.', 'A check written before the code defines done; one written after only describes it.', 'Write down what is not covered, with an owner.'], [
+    match('Match each ClinicBook risk to the cheapest test that would catch it.', null, ['Unit test with boundary values', 'Contract test', 'One end-to-end test', 'Load test'], [
+      M('A discount of exactly 100% makes the total negative', 'Unit test with boundary values', 'Dense rule, cheap to test in small pieces.'),
+      M('Booking drops a field that the reminder service reads', 'Contract test', 'A seam between two blocks.'),
+      M('A patient cannot book, pay and receive a confirmation in one journey', 'One end-to-end test', 'The money path, covered once.'),
+      M('Confirmation takes longer than 2 seconds at the lunchtime peak', 'Load test', 'Only a load shows it.'),
+      M('Tax rounds differently for a 3-item basket', 'Unit test with boundary values', 'A calculation.'),
+      M('The payments adapter changes its response format', 'Contract test', 'A provider boundary.'),
+    ], 4),
+    spot('Tick each practice that makes a test strategy for agent-built code stronger.', 'Change: the team will delegate a pricing change.', [
+      Y('A person writes three examples, including a boundary, before the agent starts.', 'Defines done in advance.'), Y('A short list records what is not covered and who owns each gap.', 'A green build is then read honestly.'),
+      Y('Every test traces to a scenario or a risk.', 'A test with no reason is a cost.'), Y('Changes to tests are reviewed as carefully as changes to code.', 'Otherwise a test can be edited until it passes.'),
+      N('The agent writes both the code and every test in one session.', 'The tests can repeat the code mistake.'), N('Aim for the highest coverage number on every module.', 'Coverage shows lines that ran, not what was asserted.'),
+      N('Cover every risk with end-to-end tests.', 'Slow, broad and often broken.'), N('A green build proves the system is right.', 'It proves only that the checks passed.'),
+    ], [3, 4], [3, 4])]),
+  T('3-22', 22, 'Guard a boundary and a result', 'In two sentences: which boundary and which output would you guard, and with which kind of test?',
+    ['A contract test checks that a provider still gives what its consumer relies on.', 'A frozen-behaviour test records what the code does today, right or wrong, so any change is visible.', 'When a frozen test fails, read the difference before updating the stored result.'], [
+    match('Choose the test kind for each ClinicBook case.', null, ['Contract test', 'Frozen-behaviour test'], [
+      M('The reminder service relies on three fields from a booking', 'Contract test', 'A seam between blocks.'),
+      M('The invoice total for 200 saved baskets must not change in a refactor', 'Frozen-behaviour test', 'An exact result to keep.'),
+      M('Calendar exports one row per appointment in a fixed column order', 'Frozen-behaviour test', 'An output to keep exactly.'),
+      M('The payments provider promises an idempotent charge', 'Contract test', 'A promise at a boundary.'),
+    ], 4),
+    order('Put the steps in order when a frozen-behaviour test fails after an agent changes the code.', 'Change: three stored totals differ by one cent.', [
+      'Read each difference between the stored and the new result',
+      'Decide for each: a real fault or a wanted change',
+      'Fix the code for the faults',
+      'Update the stored result for the wanted change, in its own commit',
+      'Write the reason in the commit and ask a second person to approve it',
+    ], 'Read first, decide, fix faults, then update only the wanted changes with a reason and a second reader.')]),
+  T('3-23', 23, 'Test your tests', 'In two sentences: which defect would you plant first, and what would a pass or a failure tell you?',
+    ['A passing suite proves nothing unless it would fail when the code is wrong.', 'Plant a defect on purpose: if nothing fails, you have found a gap.', 'A negative control is a check you expect to fail; if it passes, the checking is broken.'], [
+    spot('Tick each statement that is true about testing your tests.', null, [
+      Y('If a planted defect leaves the suite green, a test is missing.', 'Write the test, then restore the code.'), Y('Mutation tools make many small changes and report the ones no test noticed.', 'Survivors point to gaps.'),
+      Y('A negative control that suddenly passes means the check has stopped working.', 'An expected failure did not happen.'), Y('Run mutation tests on the modules where a missed fault costs most.', 'They are slow.'),
+      N('High coverage proves the tests would catch a fault.', 'Lines can run with nothing asserted.'), N('A test that always passes is the most reliable kind.', 'It cannot tell you anything.'),
+      N('Run a full mutation test on every commit.', 'Too slow; schedule it.'), N('Planted defects should be left in the code to keep the tests honest.', 'Restore the code after the test.'),
+    ], [3, 4], [3, 4]),
+    order('Put the steps of planting a defect in order.', 'Change: the team protects the money rule "a total is never negative".', [
+      'Choose a rule that matters and find the code that implements it',
+      'Break the rule on purpose in a copy of the code',
+      'Run the suite and note whether it fails',
+      'If it stayed green, write the missing test',
+      'Restore the code and record the result',
+    ], 'Pick the rule, break it in a copy, run, add a test if missed, then restore and record.')]),
+  T('3-24', 24, 'Review a generated change', 'In two sentences: what is the intent of the change, and which fault would you look for first?',
+    ['Read the intent and the checks before the diff.', 'Generated code tends to be plausible but wrong at the edges and larger than needed.', 'Approval means you can explain the change; if you cannot, shrink it.'], [
+    spot('Tick each finding that should send a generated ClinicBook change back.', 'Change: an agent returns 600 lines for "add reminder texts".', [
+      Y('It adds a new SMS library when an approved provider adapter exists.', 'A new dependency against a decision.'), Y('It copies the phone-number cleanup into a second place.', 'Duplicated logic.'),
+      Y('It adds a settings screen nobody asked for.', 'Scope growth.'), Y('A provider error is caught and ignored.', 'A failure is hidden.'),
+      N('The code uses the same naming style as the rest of the project.', 'That is good, not a fault.'), N('The tests all pass.', 'Passing does not show it is right.'),
+      N('The change is in a language the team already uses.', 'Expected.'), N('The commit message is short.', 'Not a fault by itself.'),
+    ], [3, 4], [3, 4]),
+    order('Put the steps of reviewing a generated change in order.', 'Change: a change arrives from an agent with all tests green.', [
+      'Write the intent of the change in two sentences',
+      'Check it against the examples and tests a person wrote',
+      'Read the diff for the known faults and for the rules in your record',
+      'Decide: approve, change or reject, and say why',
+      'Record who delegated it and who approved it',
+    ], 'Intent first, checks second, then the diff against your rules, then decide and record who is accountable.')]),
+  T('3-25', 25, 'Measure comprehension debt', 'In two sentences: which module has no one who can explain it, and what is your first action?',
+    ['Comprehension debt is the gap between the code that exists and what the team can explain.', 'Ask someone who did not write the change to explain it, and score 0, 1 or 2.', 'Walkthroughs, owners and a merge rule pay the debt down.'], [
+    spot('Tick each action that reduces comprehension debt.', null, [
+      Y('A walkthrough of a generated module, after which one person owns it.', 'Shares understanding.'), Y('A merge rule: a second person who can explain the change must approve it.', 'Stops new debt.'),
+      Y('Deleting a duplicate module that nothing uses.', 'Less code to understand.'), Y('Repeating the explain-back test monthly and watching the trend.', 'Shows if it is working.'),
+      N('Asking the author to explain their own change.', 'It shows what the team can explain, not what the author can.'), N('Adding a longer list of coding rules.', 'Does not add understanding.'),
+      N('Letting the agent write more of the code, faster.', 'Adds code faster than people can learn it.'), N('Counting lines of code per person.', 'A different measure.'),
+    ], [3, 4], [3, 4]),
+    match('Score each explain-back answer for a ClinicBook change.', null, ['0: cannot explain', '1: partly', '2: clearly'], [
+      M('"It sends texts, I think. I did not read the retry part."', '1: partly', 'Some of it is known.'),
+      M('"No idea, I have never opened that file."', '0: cannot explain', 'Nothing is known.'),
+      M('"It sends one text 10 minutes before pickup, retries up to 5 times, and must not text cash orders."', '2: clearly', 'Purpose, shape and limits.'),
+      M('"It does reminders, that is all I can say."', '1: partly', 'Purpose only.'),
+    ], 4)]),
+  T('3-26', 26, 'Threat-model one flow', 'In two sentences: which trust boundary matters most in the flow, and what access would you remove?',
+    ['A trust boundary is where data passes between parts that are trusted differently.', 'Least privilege: each person, service and agent gets only the access the task needs.', 'Record each serious threat as a decision with an owner and a check.'], [
+    match('Match each ClinicBook access decision to the principle it follows.', null, ['Least privilege', 'Check input at the boundary', 'Log what was done'], [
+      M('The reminder service gets read-only access to one view', 'Least privilege', 'Smallest access for the job.'),
+      M('A coding agent gets write access to the menu folder only, with no production credentials', 'Least privilege', 'Smallest access for the task.'),
+      M('Orders rejects a request whose price differs from the server price', 'Check input at the boundary', 'Untrusted input is checked at the crossing.'),
+      M('Every command an agent runs is written to an audit log', 'Log what was done', 'Harm is findable.'),
+    ], 4),
+    order('Put the steps of a short threat model in order.', 'Change: the team reviews the ordering flow.', [
+      'Draw the flow and mark the trust boundaries',
+      'Ask what can go wrong at each crossing',
+      'Choose a response for each serious threat',
+      'Write the owner and a check that fails if the response is removed',
+      'Ask whether you did enough, and set a date to review again',
+    ], 'Diagram and boundaries, threats, responses, owner and check, then review whether it was enough.')]),
 ];

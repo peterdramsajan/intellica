@@ -41,9 +41,9 @@ export const LEVELS = [
     audience: 'Architects, senior engineers and tech leads who choose between designs and must defend the choice.',
     prereq: 'Level 2, Mastering arc42, or equivalent experience writing architecture documentation.',
     status: { key: 'available', label: 'Course built' },
-    evidence: ['Quality tree, scenarios and budgets with numbers', 'Options compared against scenarios, with trade-offs', 'Decision records a new team member can act on', 'A review of a design against its own scenarios', 'Decision notes that an AI agent can read'],
+    evidence: ['Quality tree, scenarios and budgets with numbers', 'Options compared against scenarios, with trade-offs', 'Decision records a new team member can act on', 'A review of a design against its own scenarios', 'Decision notes that an AI agent can read', 'A test strategy, guarded boundaries and a checked review of generated code', 'A threat model with trust boundaries and least-privilege access for people and agents'],
     capstone: 'One quality and decisions record built on top of your arc42 document.',
-    assessment: 'Quiz questions in every lesson and a lab with health checks across 20 sections. The certificate shows you finished the course.',
+    assessment: 'Quiz questions in every lesson and a lab with health checks across 26 sections. The certificate shows you finished the course.',
     mapping: [
       ['Written design assignment practice', 'The exam practice section has three original assignments, a rubric and thirty defence questions. They use the views, quality scenarios and decision records taught here. They are independent practice, not exam material.'],
       ['ISO/IEC 25010:2023 quality model', 'Used as the vocabulary for quality characteristics. Paid standard: we teach the ideas and do not reproduce the text.'],

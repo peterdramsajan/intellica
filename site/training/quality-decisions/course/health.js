@@ -1,6 +1,6 @@
 // The quality and decisions record's health check, as a pure function (copied into the course by tools/level-course.mjs).
 // It checks structure and effort, never "correctness": a design needs a human reviewer, and the rubric is there for that.
-export const MAIN = Array.from({ length: 20 }, (_, i) => 's' + (i + 1));
+export const MAIN = Array.from({ length: 26 }, (_, i) => 's' + (i + 1));
 const words = (t) => (t.match(/\S+/g) || []).length;
 
 export function healthChecks({ text, started, arc42 }) {

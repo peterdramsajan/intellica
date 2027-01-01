@@ -172,6 +172,12 @@
   <url><loc>https://meeting-mind.com/training/architecture-academy/practice/3-19/</loc></url>
   <url><loc>https://meeting-mind.com/training/architecture-academy/practice/3-2/</loc></url>
   <url><loc>https://meeting-mind.com/training/architecture-academy/practice/3-20/</loc></url>
+  <url><loc>https://meeting-mind.com/training/architecture-academy/practice/3-21/</loc></url>
+  <url><loc>https://meeting-mind.com/training/architecture-academy/practice/3-22/</loc></url>
+  <url><loc>https://meeting-mind.com/training/architecture-academy/practice/3-23/</loc></url>
+  <url><loc>https://meeting-mind.com/training/architecture-academy/practice/3-24/</loc></url>
+  <url><loc>https://meeting-mind.com/training/architecture-academy/practice/3-25/</loc></url>
+  <url><loc>https://meeting-mind.com/training/architecture-academy/practice/3-26/</loc></url>
   <url><loc>https://meeting-mind.com/training/architecture-academy/practice/3-3/</loc></url>
   <url><loc>https://meeting-mind.com/training/architecture-academy/practice/3-4/</loc></url>
   <url><loc>https://meeting-mind.com/training/architecture-academy/practice/3-5/</loc></url>
@@ -335,15 +341,20 @@
   <url><loc>https://meeting-mind.com/training/cyber-governance/course/</loc></url>
   <url><loc>https://meeting-mind.com/training/cyber-governance/course/iso-iec-27001-and-integrating-ai-controls-into-security-management/</loc></url>
   <url><loc>https://meeting-mind.com/training/cyber-governance/course/iso-iec-42001-and-the-ai-management-system/</loc></url>
+  <url><loc>https://meeting-mind.com/training/cyber-governance/course/lab/accept/</loc></url>
+  <url><loc>https://meeting-mind.com/training/cyber-governance/course/lab/concentrate/</loc></url>
   <url><loc>https://meeting-mind.com/training/cyber-governance/course/lab/</loc></url>
+  <url><loc>https://meeting-mind.com/training/cyber-governance/course/lab/notify/</loc></url>
   <url><loc>https://meeting-mind.com/training/cyber-governance/course/learn/</loc></url>
   <url><loc>https://meeting-mind.com/training/cyber-governance/course/master-capstone-preparation-evidence-synthesis-and-the-oral-defence/</loc></url>
   <url><loc>https://meeting-mind.com/training/cyber-governance/course/model-change-drift-decommissioning-and-exit-governance/</loc></url>
   <url><loc>https://meeting-mind.com/training/cyber-governance/course/nist-ai-rmf-and-csf-2-0-integration/</loc></url>
+  <url><loc>https://meeting-mind.com/training/cyber-governance/course/operational-resilience-law-and-concentration-risk-critical-third-parties-and-exit/</loc></url>
   <url><loc>https://meeting-mind.com/training/cyber-governance/course/privacy-data-governance-and-cross-border-processing/</loc></url>
   <url><loc>https://meeting-mind.com/training/cyber-governance/course/procurement-contracts-and-model-provider-assurance/</loc></url>
   <url><loc>https://meeting-mind.com/training/cyber-governance/course/quantitative-cyber-risk-and-decision-analysis/</loc></url>
   <url><loc>https://meeting-mind.com/training/cyber-governance/course/regulatory-mapping-and-jurisdictional-change-control/</loc></url>
+  <url><loc>https://meeting-mind.com/training/cyber-governance/course/risk-transfer-insurance-and-contractual-allocation-for-agent-incidents/</loc></url>
   <url><loc>https://meeting-mind.com/training/cyber-governance/course/sector-safety-and-operational-technology-boundaries/</loc></url>
   <url><loc>https://meeting-mind.com/training/cyber-governance/course/securing-agentic-ai-in-critical-industries/</loc></url>
   <url><loc>https://meeting-mind.com/training/cyber-governance/course/strategic-resilience-scenario-planning-and-stress-testing/</loc></url>
@@ -478,6 +489,8 @@
   <url><loc>https://meeting-mind.com/training/quality-decisions/course/admin/</loc></url>
   <url><loc>https://meeting-mind.com/training/quality-decisions/course/architecture-decision-records-in-practice/</loc></url>
   <url><loc>https://meeting-mind.com/training/quality-decisions/course/availability-and-error-budgets/</loc></url>
+  <url><loc>https://meeting-mind.com/training/quality-decisions/course/comprehension-debt-measuring-it-and-paying-it-down/</loc></url>
+  <url><loc>https://meeting-mind.com/training/quality-decisions/course/contract-tests-and-frozen-behaviour-tests/</loc></url>
   <url><loc>https://meeting-mind.com/training/quality-decisions/course/cost-and-security-as-measurable-qualities/</loc></url>
   <url><loc>https://meeting-mind.com/training/quality-decisions/course/data-ownership-and-consistency/</loc></url>
   <url><loc>https://meeting-mind.com/training/quality-decisions/course/decision-drivers-and-constraints/</loc></url>
@@ -494,10 +507,14 @@
   <url><loc>https://meeting-mind.com/training/quality-decisions/course/options-criteria-and-trade-off-analysis/</loc></url>
   <url><loc>https://meeting-mind.com/training/quality-decisions/course/quality-models-and-the-quality-tree/</loc></url>
   <url><loc>https://meeting-mind.com/training/quality-decisions/course/reversible-and-irreversible-decisions/</loc></url>
+  <url><loc>https://meeting-mind.com/training/quality-decisions/course/reviewing-generated-code/</loc></url>
   <url><loc>https://meeting-mind.com/training/quality-decisions/course/risk-storming/</loc></url>
   <url><loc>https://meeting-mind.com/training/quality-decisions/course/risks-and-technical-debt/</loc></url>
   <url><loc>https://meeting-mind.com/training/quality-decisions/course/scenario-based-design-review/</loc></url>
   <url><loc>https://meeting-mind.com/training/quality-decisions/course/spikes-and-cheap-evidence/</loc></url>
+  <url><loc>https://meeting-mind.com/training/quality-decisions/course/test-strategy-for-agent-built-code/</loc></url>
+  <url><loc>https://meeting-mind.com/training/quality-decisions/course/testing-your-tests/</loc></url>
+  <url><loc>https://meeting-mind.com/training/quality-decisions/course/threat-modelling-least-privilege-and-trust-boundaries/</loc></url>
   <url><loc>https://meeting-mind.com/training/quality-decisions/course/using-llms-to-draft-options-and-records/</loc></url>
   <url><loc>https://meeting-mind.com/training/quality-decisions/course/welcome/</loc></url>
   <url><loc>https://meeting-mind.com/training/quality-decisions/course/when-qualities-conflict/</loc></url>

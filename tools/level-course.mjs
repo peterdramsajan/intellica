@@ -77,13 +77,13 @@ function buildLab(src, lessons, idOf) {
 }
 
 const levelText = (src) => src
-  .replaceAll('Your arc42 so far: ${started} of 12 sections started.', 'Your record so far: ${started} of 20 sections started.')
+  .replaceAll('Your arc42 so far: ${started} of 12 sections started.', 'Your record so far: ${started} of 26 sections started.')
   .replaceAll('Your arc42 is yours to keep', 'Your record is yours to keep').replaceAll("'Open your arc42'", "'Open your record'")
   .replaceAll('architecture documentation (arc42)', 'quality and decisions record').replaceAll('-arc42.md', '-decisions-record.md').replaceAll("|| 'arc42'", "|| 'decisions-record'")
   .replaceAll('No arc42 sections found. The file needs headings like "## 1. Introduction and Goals".', 'No sections found. The file needs headings like "## 1. Quality Models and the Quality Tree".')
   .replaceAll('See the finished version (Doubles-to-Go worked example)', 'See a model solution').replaceAll('write the next arc42 section in the lab', 'write the next section of your record in the lab')
-  .replaceAll('sectionsTotal: 12', 'sectionsTotal: 20').replaceAll('rec.sections, 12, rec.sections >= 12', 'rec.sections, 20, rec.sections >= 20')
-  .replaceAll('n <= 12', 'n <= 20').replaceAll('arc42.md', 'decisions-record.md')
+  .replaceAll('sectionsTotal: 12', 'sectionsTotal: 26').replaceAll('rec.sections, 12, rec.sections >= 12', 'rec.sections, 26, rec.sections >= 26')
+  .replaceAll('n <= 12', 'n <= 26').replaceAll('arc42.md', 'decisions-record.md')
   .replaceAll("/:?\\s*architecture documentation.*$/i", "/:?\\s*quality and decisions record.*$/i").replaceAll('.*arc42.*$', '.*decisions record.*$');
 
 /* Two practice tools, free to open: a scenario checker and a budget calculator. */
