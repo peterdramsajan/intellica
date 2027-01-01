@@ -19,6 +19,7 @@ export const LIVE = {
   '3.10': 'ARC,TST|V|0', '3.11': 'ARC|G|0', '3.12': 'DES,ARC|I|0', '3.13': 'DES|I|0', '3.14': 'DES,ARC|I|0', '3.15': 'ARC,TST,QUA|V|0', '3.16': 'ARC,MGT|V|0', '3.17': 'ARC,QUA|V|0', '3.18': 'MNT,MGT,QUA|G|0', '3.19': 'ARC|O,V|1', '3.20': 'ARC|I,O|1', '3.21': 'TST|V|1', '3.22': 'TST,CM|V|1', '3.23': 'TST|V|1', '3.24': 'CON,TST|V|1', '3.25': 'CON|V,G|1', '3.26': 'SEC,DES|I,V|1',
   '4.1': 'ARC|I|1', '4.2': 'ARC,DES|I|1', '4.3': 'ARC,PRO|G|1', '4.4': 'ARC|I|1', '4.5': 'ARC,TST|V|1', '4.6': 'ARC|O,V|1', '4.7': 'ARC,MOD|I,O|1', '4.8': 'ARC|O|1', '4.9': 'ARC,QUA,SEC|G,V|1', '4.10': 'TST,ARC|V|1',
   '4.11': 'MNT,ARC|V|1', '4.12': 'ARC|O|1', '4.13': 'OPS,ECO|V|1', '4.14': 'TST,OPS|V|1', '4.15': 'SEC,PRO|G|1', '4.16': 'PRO|G,L|1',
+  '4.17': 'PRC,CON|O,V|1', '4.18': 'REQ,CON|I,O|1', '4.19': 'CM,SEC|O,G|1', '4.20': 'CON,QUA|V,G|1', '4.21': 'CM,CON|O,V|1', '4.22': 'MGT,CM|O|1', '4.23': 'PRO|G|1', '4.24': 'OPS,CON|V|1',
   '5.1': 'ARC,MGT|G|0', '5.2': 'MGT,PRC|G|0', '5.3': 'TST,ARC|V|0', '5.4': 'QUA,MGT|V|0', '5.5': 'MNT|I|0', '5.6': 'MNT,MGT|G|0', '5.7': 'ECO,MGT|G|1', '5.8': 'ECO,ARC|G|0', '5.9': 'MGT,SEC|G|0', '5.10': 'SEC,PRO|G|0',
   '5.11': 'PRO,SEC|G|0', '5.12': 'OPS|L|0', '5.13': 'QUA,ECO|V|0', '5.14': 'OPS,PRO|G|0', '5.15': 'PRO|G|0', '5.16': 'ARC,PRO|O,G|1',
   '6.1': 'ECO,MGT|I|0', '6.2': 'MGT,ECO|I|0', '6.3': 'ECO|G|0', '6.4': 'MGT|I|0', '6.5': 'MGT,PRO|G|0', '6.6': 'MGT|O,G|1', '6.7': 'MGT,PRO|G|0', '6.8': 'PRO|G|0', '6.9': 'MGT,ECO|G|0', '6.10': 'ECO|G|0',
@@ -29,14 +30,6 @@ export const LIVE = {
 // so the audit does not count them twice.
 const P = (level, module, title, tags, extendsLive) => ({ level, module, title, tags, ...(extendsLive ? { extendsLive } : {}) });
 export const PLANNED = [
-  P(4, 'Building with agents', 'The delegation loop: plan, run, review, correct, update the instructions', 'PRC,CON|O,V|1'),
-  P(4, 'Building with agents', 'Writing a brief an agent can execute: scope, files it may change, done-when, stop conditions', 'REQ,CON|I,O|1'),
-  P(4, 'Building with agents', 'Bounded delegation: ownership, declared files, protected files', 'CM,SEC|O,G|1'),
-  P(4, 'Building with agents', 'Review as evidence: the merge-readiness record', 'CON,QUA|V,G|1'),
-  P(4, 'Building with agents', 'Change control for agent work: small, reversible, safe to run twice', 'CM,CON|O,V|1'),
-  P(4, 'Building with agents', 'Coordinating several agents or teams: interfaces, requests, collisions', 'MGT,CM|O|1'),
-  P(4, 'Building with agents', 'What stays human: decisions, approvals, claims', 'PRO|G|1'),
-  P(4, 'Running agent systems you can trust', 'When the agent is wrong: failure modes and repair', 'OPS,CON|V|1', ['4.13']),
   P(5, 'Delivery and operations', 'Staged delivery: small live parts of a signed-off design', 'OPS,PRC|O,G|0'),
   P(5, 'Delivery and operations', 'Pipelines and the deploy gate', 'OPS,CM|V|0'),
   P(5, 'Delivery and operations', 'Observability and on-call', 'OPS|V|0'),

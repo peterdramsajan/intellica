@@ -11,7 +11,10 @@
   <url><loc>https://meeting-mind.com/training/agentic-architecture/course/admin/</loc></url>
   <url><loc>https://meeting-mind.com/training/agentic-architecture/course/architecture-knowledge-agents-can-read-decision-records-rules-and-specifications/</loc></url>
   <url><loc>https://meeting-mind.com/training/agentic-architecture/course/architecture-tests-and-drift-checks-in-the-pipeline/</loc></url>
+  <url><loc>https://meeting-mind.com/training/agentic-architecture/course/bounded-delegation-ownership-declared-files-protected-files/</loc></url>
+  <url><loc>https://meeting-mind.com/training/agentic-architecture/course/change-control-for-agent-work-small-reversible-safe-to-run-twice/</loc></url>
   <url><loc>https://meeting-mind.com/training/agentic-architecture/course/context-and-memory-as-architecture/</loc></url>
+  <url><loc>https://meeting-mind.com/training/agentic-architecture/course/coordinating-several-agents-or-teams-interfaces-requests-collisions/</loc></url>
   <url><loc>https://meeting-mind.com/training/agentic-architecture/course/decisions-as-testable-hypotheses/</loc></url>
   <url><loc>https://meeting-mind.com/training/agentic-architecture/course/delivering-knowledge-at-the-right-moment-retrieval-skills-and-tool-servers/</loc></url>
   <url><loc>https://meeting-mind.com/training/agentic-architecture/course/design-exploration-with-ai-options-drivers-and-review-points/</loc></url>
@@ -27,9 +30,14 @@
   <url><loc>https://meeting-mind.com/training/agentic-architecture/course/learn/</loc></url>
   <url><loc>https://meeting-mind.com/training/agentic-architecture/course/levels-of-autonomy-and-the-human-in-the-loop/</loc></url>
   <url><loc>https://meeting-mind.com/training/agentic-architecture/course/orchestration-patterns-and-when-multi-agent-designs-help/</loc></url>
+  <url><loc>https://meeting-mind.com/training/agentic-architecture/course/review-as-evidence-the-merge-readiness-record/</loc></url>
   <url><loc>https://meeting-mind.com/training/agentic-architecture/course/the-agentic-loop-and-tools-as-contracts/</loc></url>
+  <url><loc>https://meeting-mind.com/training/agentic-architecture/course/the-delegation-loop-plan-run-review-correct-update/</loc></url>
   <url><loc>https://meeting-mind.com/training/agentic-architecture/course/welcome/</loc></url>
+  <url><loc>https://meeting-mind.com/training/agentic-architecture/course/what-stays-human-decisions-approvals-claims/</loc></url>
+  <url><loc>https://meeting-mind.com/training/agentic-architecture/course/when-the-agent-is-wrong-failure-modes-and-repair/</loc></url>
   <url><loc>https://meeting-mind.com/training/agentic-architecture/course/workflows-assistants-and-agents-choosing-the-shape/</loc></url>
+  <url><loc>https://meeting-mind.com/training/agentic-architecture/course/writing-a-brief-an-agent-can-execute/</loc></url>
   <url><loc>https://meeting-mind.com/training/agentic-architecture/</loc></url>
   <url><loc>https://meeting-mind.com/training/ai-agents-business/</loc></url>
   <url><loc>https://meeting-mind.com/training/ai-business-academy/</loc></url>
@@ -315,10 +323,14 @@
   <url><loc>https://meeting-mind.com/training/cyber-foundations/course/hosts-linux-and-windows-security-fundamentals/</loc></url>
   <url><loc>https://meeting-mind.com/training/cyber-foundations/course/identity-and-access-who-is-acting-and-what-may-they-do/</loc></url>
   <url><loc>https://meeting-mind.com/training/cyber-foundations/course/</loc></url>
+  <url><loc>https://meeting-mind.com/training/cyber-foundations/course/lab/baseline/</loc></url>
+  <url><loc>https://meeting-mind.com/training/cyber-foundations/course/lab/boundary/</loc></url>
+  <url><loc>https://meeting-mind.com/training/cyber-foundations/course/lab/exposure/</loc></url>
   <url><loc>https://meeting-mind.com/training/cyber-foundations/course/lab/hash/</loc></url>
   <url><loc>https://meeting-mind.com/training/cyber-foundations/course/lab/</loc></url>
   <url><loc>https://meeting-mind.com/training/cyber-foundations/course/lab/matrix/</loc></url>
   <url><loc>https://meeting-mind.com/training/cyber-foundations/course/lab/packets/</loc></url>
+  <url><loc>https://meeting-mind.com/training/cyber-foundations/course/lab/verify/</loc></url>
   <url><loc>https://meeting-mind.com/training/cyber-foundations/course/learn/</loc></url>
   <url><loc>https://meeting-mind.com/training/cyber-foundations/course/logs-evidence-and-the-security-dossier/</loc></url>
   <url><loc>https://meeting-mind.com/training/cyber-foundations/course/networks-tcp-ip-dns-http-and-tls-in-practice/</loc></url>

@@ -1533,6 +1533,138 @@
    "agent": true
   },
   {
+   "id": "4.17",
+   "level": 4,
+   "module": "Building with agents",
+   "title": "The Delegation Loop: Plan, Run, Review, Correct, Update",
+   "url": "/training/agentic-architecture/course/the-delegation-loop-plan-run-review-correct-update/",
+   "tagged": true,
+   "areas": [
+    "PRC",
+    "CON"
+   ],
+   "comps": [
+    "O",
+    "V"
+   ],
+   "agent": true
+  },
+  {
+   "id": "4.18",
+   "level": 4,
+   "module": "Building with agents",
+   "title": "Writing a Brief an Agent Can Execute",
+   "url": "/training/agentic-architecture/course/writing-a-brief-an-agent-can-execute/",
+   "tagged": true,
+   "areas": [
+    "REQ",
+    "CON"
+   ],
+   "comps": [
+    "I",
+    "O"
+   ],
+   "agent": true
+  },
+  {
+   "id": "4.19",
+   "level": 4,
+   "module": "Building with agents",
+   "title": "Bounded Delegation: Ownership, Declared Files, Protected Files",
+   "url": "/training/agentic-architecture/course/bounded-delegation-ownership-declared-files-protected-files/",
+   "tagged": true,
+   "areas": [
+    "CM",
+    "SEC"
+   ],
+   "comps": [
+    "O",
+    "G"
+   ],
+   "agent": true
+  },
+  {
+   "id": "4.20",
+   "level": 4,
+   "module": "Building with agents",
+   "title": "Review as Evidence: The Merge-Readiness Record",
+   "url": "/training/agentic-architecture/course/review-as-evidence-the-merge-readiness-record/",
+   "tagged": true,
+   "areas": [
+    "CON",
+    "QUA"
+   ],
+   "comps": [
+    "V",
+    "G"
+   ],
+   "agent": true
+  },
+  {
+   "id": "4.21",
+   "level": 4,
+   "module": "Building with agents",
+   "title": "Change Control for Agent Work: Small, Reversible, Safe to Run Twice",
+   "url": "/training/agentic-architecture/course/change-control-for-agent-work-small-reversible-safe-to-run-twice/",
+   "tagged": true,
+   "areas": [
+    "CM",
+    "CON"
+   ],
+   "comps": [
+    "O",
+    "V"
+   ],
+   "agent": true
+  },
+  {
+   "id": "4.22",
+   "level": 4,
+   "module": "Building with agents",
+   "title": "Coordinating Several Agents or Teams: Interfaces, Requests, Collisions",
+   "url": "/training/agentic-architecture/course/coordinating-several-agents-or-teams-interfaces-requests-collisions/",
+   "tagged": true,
+   "areas": [
+    "MGT",
+    "CM"
+   ],
+   "comps": [
+    "O"
+   ],
+   "agent": true
+  },
+  {
+   "id": "4.23",
+   "level": 4,
+   "module": "Building with agents",
+   "title": "What Stays Human: Decisions, Approvals, Claims",
+   "url": "/training/agentic-architecture/course/what-stays-human-decisions-approvals-claims/",
+   "tagged": true,
+   "areas": [
+    "PRO"
+   ],
+   "comps": [
+    "G"
+   ],
+   "agent": true
+  },
+  {
+   "id": "4.24",
+   "level": 4,
+   "module": "When it goes wrong",
+   "title": "When the Agent Is Wrong: Failure Modes and Repair",
+   "url": "/training/agentic-architecture/course/when-the-agent-is-wrong-failure-modes-and-repair/",
+   "tagged": true,
+   "areas": [
+    "OPS",
+    "CON"
+   ],
+   "comps": [
+    "V"
+   ],
+   "agent": true
+  },
+  {
    "id": "5.1",
    "level": 5,
    "module": "Governance that teams accept",
@@ -2166,125 +2298,6 @@
  ],
  "planned": [
   {
-   "id": "P4.1",
-   "level": 4,
-   "module": "Building with agents",
-   "title": "The delegation loop: plan, run, review, correct, update the instructions",
-   "areas": [
-    "PRC",
-    "CON"
-   ],
-   "comps": [
-    "O",
-    "V"
-   ],
-   "agent": true
-  },
-  {
-   "id": "P4.2",
-   "level": 4,
-   "module": "Building with agents",
-   "title": "Writing a brief an agent can execute: scope, files it may change, done-when, stop conditions",
-   "areas": [
-    "REQ",
-    "CON"
-   ],
-   "comps": [
-    "I",
-    "O"
-   ],
-   "agent": true
-  },
-  {
-   "id": "P4.3",
-   "level": 4,
-   "module": "Building with agents",
-   "title": "Bounded delegation: ownership, declared files, protected files",
-   "areas": [
-    "CM",
-    "SEC"
-   ],
-   "comps": [
-    "O",
-    "G"
-   ],
-   "agent": true
-  },
-  {
-   "id": "P4.4",
-   "level": 4,
-   "module": "Building with agents",
-   "title": "Review as evidence: the merge-readiness record",
-   "areas": [
-    "CON",
-    "QUA"
-   ],
-   "comps": [
-    "V",
-    "G"
-   ],
-   "agent": true
-  },
-  {
-   "id": "P4.5",
-   "level": 4,
-   "module": "Building with agents",
-   "title": "Change control for agent work: small, reversible, safe to run twice",
-   "areas": [
-    "CM",
-    "CON"
-   ],
-   "comps": [
-    "O",
-    "V"
-   ],
-   "agent": true
-  },
-  {
-   "id": "P4.6",
-   "level": 4,
-   "module": "Building with agents",
-   "title": "Coordinating several agents or teams: interfaces, requests, collisions",
-   "areas": [
-    "MGT",
-    "CM"
-   ],
-   "comps": [
-    "O"
-   ],
-   "agent": true
-  },
-  {
-   "id": "P4.7",
-   "level": 4,
-   "module": "Building with agents",
-   "title": "What stays human: decisions, approvals, claims",
-   "areas": [
-    "PRO"
-   ],
-   "comps": [
-    "G"
-   ],
-   "agent": true
-  },
-  {
-   "id": "P4.8",
-   "level": 4,
-   "module": "Running agent systems you can trust",
-   "title": "When the agent is wrong: failure modes and repair",
-   "areas": [
-    "OPS",
-    "CON"
-   ],
-   "comps": [
-    "V"
-   ],
-   "agent": true,
-   "extendsLive": [
-    "4.13"
-   ]
-  },
-  {
    "id": "P5.1",
    "level": 5,
    "module": "Delivery and operations",
@@ -2546,8 +2559,8 @@
  ],
  "coverage": {
   "REQ": {
-   "live": 9,
-   "planned": 1
+   "live": 10,
+   "planned": 0
   },
   "ARC": {
    "live": 61,
@@ -2558,48 +2571,48 @@
    "planned": 0
   },
   "CON": {
-   "live": 3,
-   "planned": 5
+   "live": 8,
+   "planned": 0
   },
   "TST": {
    "live": 11,
    "planned": 1
   },
   "OPS": {
-   "live": 11,
-   "planned": 7
+   "live": 12,
+   "planned": 6
   },
   "MNT": {
    "live": 6,
    "planned": 0
   },
   "CM": {
-   "live": 4,
-   "planned": 6
+   "live": 7,
+   "planned": 3
   },
   "MGT": {
-   "live": 28,
-   "planned": 4
+   "live": 29,
+   "planned": 3
   },
   "PRC": {
-   "live": 4,
-   "planned": 8
+   "live": 5,
+   "planned": 7
   },
   "MOD": {
    "live": 13,
    "planned": 0
   },
   "QUA": {
-   "live": 18,
-   "planned": 1
+   "live": 19,
+   "planned": 0
   },
   "SEC": {
-   "live": 11,
-   "planned": 2
+   "live": 12,
+   "planned": 1
   },
   "PRO": {
-   "live": 20,
-   "planned": 4
+   "live": 21,
+   "planned": 3
   },
   "ECO": {
    "live": 13,
@@ -2630,10 +2643,10 @@
    "agentAwareLive": 8
   },
   "4": {
-   "live": 16,
-   "planned": 8,
+   "live": 24,
+   "planned": 0,
    "total": 24,
-   "agentAwareLive": 16
+   "agentAwareLive": 24
   },
   "5": {
    "live": 16,

@@ -76,13 +76,13 @@ function buildLab(src, lessons, idOf) {
 }
 
 const levelText = (src) => src
-  .replaceAll('Your arc42 so far: ${started} of 12 sections started.', 'Your design so far: ${started} of 16 sections started.')
+  .replaceAll('Your arc42 so far: ${started} of 12 sections started.', 'Your design so far: ${started} of 24 sections started.')
   .replaceAll('Your arc42 is yours to keep', 'Your design is yours to keep').replaceAll("'Open your arc42'", "'Open your design'")
   .replaceAll('architecture documentation (arc42)', 'agent system design').replaceAll('-arc42.md', '-agent-design.md').replaceAll("|| 'arc42'", "|| 'agent-design'")
   .replaceAll('No arc42 sections found. The file needs headings like "## 1. Introduction and Goals".', 'No sections found. The file needs headings like "## 1. Workflows, assistants and agents: choosing the shape".')
   .replaceAll('See the finished version (Doubles-to-Go worked example)', 'See a model solution').replaceAll('write the next arc42 section in the lab', 'write the next section of your design in the lab')
-  .replaceAll('sectionsTotal: 12', 'sectionsTotal: 16').replaceAll('rec.sections, 12, rec.sections >= 12', 'rec.sections, 16, rec.sections >= 16')
-  .replaceAll('n <= 12', 'n <= 16').replaceAll('arc42.md', 'agent-design.md')
+  .replaceAll('sectionsTotal: 12', 'sectionsTotal: 24').replaceAll('rec.sections, 12, rec.sections >= 12', 'rec.sections, 24, rec.sections >= 24')
+  .replaceAll('n <= 12', 'n <= 24').replaceAll('arc42.md', 'agent-design.md')
   .replaceAll("/:?\\s*architecture documentation.*$/i", "/:?\\s*agent system design.*$/i").replaceAll('.*arc42.*$', '.*agent system design.*$');
 
 /* Two practice tools, free to open: a rules checker and a tool contract checker. */

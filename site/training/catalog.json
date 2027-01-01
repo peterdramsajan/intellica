@@ -561,6 +561,26 @@
               "Governance, law and safe integrations",
               "Keeping judgment: ownership, skill and the architect’s changing role"
             ]
+          },
+          {
+            "title": "Building with agents",
+            "note": "Run the delegation loop, write briefs an agent can execute, bound the work, record review as evidence, control change, coordinate several workers and keep the human decisions human.",
+            "lessons": [
+              "The Delegation Loop: Plan, Run, Review, Correct, Update",
+              "Writing a Brief an Agent Can Execute",
+              "Bounded Delegation: Ownership, Declared Files, Protected Files",
+              "Review as Evidence: The Merge-Readiness Record",
+              "Change Control for Agent Work: Small, Reversible, Safe to Run Twice",
+              "Coordinating Several Agents or Teams: Interfaces, Requests, Collisions",
+              "What Stays Human: Decisions, Approvals, Claims"
+            ]
+          },
+          {
+            "title": "When it goes wrong",
+            "note": "Name the failure modes, detect them early, contain and revert, and repair the cause.",
+            "lessons": [
+              "When the Agent Is Wrong: Failure Modes and Repair"
+            ]
           }
         ],
         "lab": {
@@ -582,7 +602,15 @@
             "Design failures, retries and cost budgets",
             "Write the evaluation and tracing plan",
             "Write the governance and safe-integration record",
-            "Assign ownership and adoption, then write the architecture note an agent could read"
+            "Assign ownership and adoption, then write the architecture note an agent could read",
+            "Run one delegation loop and update the instructions",
+            "Write and test a brief",
+            "Set the bounds for one task",
+            "Write a merge-readiness record",
+            "Make a change small, reversible and safe to rerun",
+            "Design the coordination rules for two workers",
+            "Decide what stays human and design the approval",
+            "Plan for the agent being wrong"
           ],
           "checks": [
             "Every tool has a contract, a class and an enforced limit",
@@ -601,7 +629,7 @@
         "course": {
           "enabled": true,
           "headline": "Design agent systems you can trust, and rules a coding agent cannot quietly break.",
-          "lead": "Sixteen lessons on choosing between workflows and agents, writing tools as contracts, setting autonomy and approval, giving coding agents architecture knowledge they can read, and turning rules into checks. Each lesson has four slides you control, a field guide, a worked case, three recall questions and a lab. Across the sixteen labs you build one agent system design, with the rules and checks that keep an agent inside it.",
+          "lead": "Twenty-four lessons on choosing between workflows and agents, writing tools as contracts, setting autonomy and approval, giving coding agents architecture knowledge they can read, turning rules into checks, and building with agents: briefs, bounds, review evidence, change control, coordination and repair. Each lesson has four slides you control, a field guide, a worked case, three recall questions and a lab. Across the twenty-four labs you build one agent system design, with the rules and checks that keep an agent inside it.",
           "honesty": "This is self-study: slides, a field guide, a worked case and a lab for every lesson, marked against a rubric you apply yourself. Its topics are informed by the public iSAQB AGENTA curriculum, and the course is independently designed. Credit towards the CPSA-A scheme is awarded through providers accredited by iSAQB. Legal topics are orientation, not legal advice. Facts were read on the dates shown in each lesson; research cited is early and mostly preprints.",
           "free": [
             1,
@@ -614,7 +642,7 @@
             },
             {
               "title": "One growing design",
-              "text": "After every lesson a lab asks you to produce real work for your own agent system: shape decision, tool contracts, approvals, memory, rules, checks, evaluation, governance. The sixteen answers join into one design you download at the end."
+              "text": "After every lesson a lab asks you to produce real work for your own agent system: shape decision, tool contracts, approvals, memory, rules, checks, evaluation, governance. The twenty-four answers join into one design you download at the end."
             },
             {
               "title": "Rules with checks",

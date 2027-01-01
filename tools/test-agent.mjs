@@ -23,12 +23,12 @@ const bad = { ...done, s7: done.s7.replace(/ VERIFIED_BY: tests\/policy\/c\.py/,
 assert.equal(run(bad, () => true).filter((c) => !c.ok).length, 1, 'a rule with no check must fail the rules check');
 const nonum = { ...done, s13: done.s13.replace(/\d+/g, (m, o) => (o < 20 ? m : 'x')) };
 assert.equal(run(nonum, () => true).filter((c) => !c.ok).length, 1);
-// course source: 16 lessons, every lesson complete and matching the catalogue
+// course source: 24 lessons, every lesson complete and matching the catalogue
 const cat = JSON.parse(fs.readFileSync('site/training/catalog.json', 'utf8'));
 const ent = cat.ladder.levels.find((x) => x.id === 'agentic-architecture');
 const lessons = [];
-for (const f of ['part1', 'part2', 'part3', 'part4']) lessons.push(...(await import(`../training-private/agentic-architecture/${f}.mjs`)).default);
-assert.equal(lessons.length, 16);
+for (const f of ['part1', 'part2', 'part3', 'part4', 'part5']) lessons.push(...(await import(`../training-private/agentic-architecture/${f}.mjs`)).default);
+assert.equal(lessons.length, 24);
 lessons.forEach((l, i) => {
   assert.equal(l.n, i + 1);
   assert.equal(l.slides.length, 4, l.title); assert.equal(l.quiz.length, 3, l.title); assert.equal(l.rubric.length, 4, l.title); assert.equal(l.lab.tasks.length, 4, l.title);
