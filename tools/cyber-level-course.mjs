@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { page, esc as xesc } from './training-shell.mjs';
 import { fromCompact, slug, engineFiles, applyQuizV2 } from './cyber-course.mjs';
+import { writeLabs1 } from './cyber-l1-tools/pages.mjs';
 import { writeTools2 } from './cyber-l2-tools/pages.mjs';
 import { writeTools3 } from './cyber-l3-tools/pages.mjs';
 import { writeTools4 } from './cyber-l4-tools/pages.mjs';
@@ -21,9 +22,9 @@ const NEW_REVIEWED = '2026-12-01';
 export const LEVELS = {
   1: { id: 'cyber-foundations', dir: 'training-private/cyber-level-1', prefix: 'iwx-', health: 'tools/cyber-l1-health.js', sections: 15, reuse: { 1: 1, 2: 2, 3: 9, 4: 10 },
     copy: { noun: 'security dossier', own: 'your own security dossier', doc: 'Your security dossier', file: 'security-dossier.md', extra: 'A model solution for every lab, and a rubric to mark your own work',
-      labLinks: { 4: [['packets', 'Packet trace detective']], 6: [['matrix', 'Permission matrix tester']], 14: [['hash', 'Evidence hasher']] }, labFor: 'Build your own security dossier', store: 'iwx-course-code', sysEx: 'e.g. Quayside Cafe refund assistant', head: 'Dossier header', example: 'Quayside Cafe refund assistant',
-      tools: [['course/lab/packets/', 'Packet trace detective'], ['course/lab/matrix/', 'Permission matrix tester'], ['course/lab/hash/', 'Evidence hasher']] },
-    sectionsWord: 'sections', headingExample: '## 1. Security Foundations for the Agentic Era', toolDir: 'tools/cyber-l1-tools' },
+      labLinks: { 3: [['baseline', 'Host baseline and patching']], 4: [['packets', 'Packet trace detective']], 5: [['exposure', 'Exposure and fix priority']], 6: [['matrix', 'Permission matrix tester']], 8: [['exposure', 'Exposure and fix priority']], 11: [['verify', 'Verifying requests and sign-ins']], 12: [['verify', 'Verifying requests and sign-ins']], 13: [['boundary', 'The agent boundary']], 14: [['hash', 'Evidence hasher']] }, labFor: 'Build your own security dossier', store: 'iwx-course-code', sysEx: 'e.g. Quayside Cafe refund assistant', head: 'Dossier header', example: 'Quayside Cafe refund assistant',
+      tools: [['course/lab/packets/', 'Packet trace detective'], ['course/lab/matrix/', 'Permission matrix tester'], ['course/lab/hash/', 'Evidence hasher'], ['course/lab/baseline/', 'Host baseline and patching'], ['course/lab/exposure/', 'Exposure and fix priority'], ['course/lab/verify/', 'Verifying requests and sign-ins'], ['course/lab/boundary/', 'The agent boundary']] },
+    sectionsWord: 'sections', headingExample: '## 1. Security Foundations for the Agentic Era', toolDir: 'tools/cyber-l1-tools', extraTools: writeLabs1 },
   2: { id: 'cyber-application', dir: 'training-private/cyber-level-2', prefix: 'iwy-', health: 'tools/cyber-l2-health.js', sections: 14, reuse: { 5: 1, 6: 2, 7: 5, 26: 6, 27: 7, 8: 8, 11: 9, 10: 13 },
     copy: { noun: 'security dossier', own: 'your own security dossier', doc: 'Your security dossier', file: 'security-dossier.md', extra: 'A model solution for every lab, and a rubric to mark your own work',
       labLinks: { 1: [['inject', 'Injection replay']], 2: [['mcp', 'MCP trust inspector']], 3: [['apitest', 'API authorisation test bench'], ['gate', 'Release gate']], 4: [['apitest', 'API authorisation test bench']], 6: [['mcp', 'MCP trust inspector']], 7: [['supply', 'Supply-chain verifier']], 8: [['rag', 'RAG and memory poisoning bench']], 9: [['supply', 'Supply-chain verifier']], 12: [['redact', 'Log redaction workbench']], 13: [['sandbox', 'Sandbox policy simulator']] }, labFor: 'Build your own security dossier', store: 'iwy-course-code', sysEx: 'e.g. Quayside Repairs refund assistant', head: 'Dossier header', example: 'Quayside Repairs refund assistant',
@@ -205,5 +206,6 @@ function writeTools(L, out, w) {
 export function writeLevelEngine(out, w, SITE, n = 1) {
   const L = LEVELS[n];
   (L.writeTools || writeTools)(L, out, w);
+  if (L.extraTools) L.extraTools(L, out, w);
   engineFiles(out, w, SITE, { prefix: L.prefix, health: L.health, text: levelText(L) });
 }

@@ -21,7 +21,7 @@ for (const [n, L] of Object.entries(LEVELS)) {
   for (const s of slugs.keys()) assert.ok(used.has(s), `level ${n}: tool ${s} is linked from at least one lesson`);
   const built = `dist/training/${L.id}/course`;
   // A dist built before this code changed (an older sync or deploy) has no links yet; the page check only runs on a build made with the current code.
-  const fresh = fs.existsSync(built) && fs.statSync(path.join(built, 'index.html')).mtimeMs > fs.statSync('tools/build-course.mjs').mtimeMs;
+  const fresh = fs.existsSync(built) && fs.statSync(path.join(built, 'index.html')).mtimeMs > Math.max(fs.statSync('tools/build-course.mjs').mtimeMs, fs.statSync('tools/cyber-level-course.mjs').mtimeMs);
   if (fresh) {
     const dirs = fs.readdirSync(built).filter((d) => fs.existsSync(path.join(built, d, 'index.html')) && d !== 'lab' && d !== 'learn');
     const pages = dirs.map((d) => fs.readFileSync(path.join(built, d, 'index.html'), 'utf8')).filter((h) => /Lesson \d+ of/.test(h));
@@ -38,4 +38,4 @@ for (const [n, L] of Object.entries(LEVELS)) {
     assert.equal(seen, Object.values(map).reduce((a, l) => a + l.length, 0));
   }
 }
-console.log(`cyber lab links ok: ${links} links across 6 levels${checkedPages ? ', lesson pages checked' : ', lesson pages not checked (dist older than the build code)'}`);
+console.log(`cyber lab links ok: ${links} links across 6 levels${checkedPages ? ', lesson pages checked' : ', lesson pages not checked (dist older than the build code or the engine)'}`);
