@@ -715,10 +715,23 @@ function exampleSections(dir) {
   return out;
 }
 
+/* Practice tools that belong to a lesson (COPY.labLinks: lesson number -> [[slug, label]]); shown on the lesson page, whether or not the lesson has a lab step. */
+function labLinks(w, l) {
+  const t = (COPY.labLinks && COPY.labLinks[l.num]) || [];
+  if (!t.length) return '';
+  return `<aside class="lab-cta lab-tools" aria-labelledby="lab-tools-t">
+      <p class="kicker-m">Practise this lesson</p>
+      <h2 id="lab-tools-t">${t.length > 1 ? 'Practice tools for this lesson' : 'A practice tool for this lesson'}</h2>
+      <p class="muted">They run in your browser on made-up data, so you can try the ideas from this lesson before or after the quiz.</p>
+      <ul class="tool-links">${t.map(([s, n]) => `<li><a href="${w.path}course/lab/${s}/">${esc(n)}</a></li>`).join('')}</ul>
+    </aside>`;
+}
+
 function labCta(w, l) {
   const st = LAB && LAB.steps.find((x) => x.id === l.id);
-  if (!st) return '';
-  return `<aside class="lab-cta" data-lab-cta data-step="${st.id}" hidden aria-labelledby="lab-cta-t">
+  const tools = labLinks(w, l);
+  if (!st) return tools;
+  return tools + `<aside class="lab-cta" data-lab-cta data-step="${st.id}" hidden aria-labelledby="lab-cta-t">
       <p class="kicker-m">Hands-on lab · ${st.minutes} min</p>
       <h2 id="lab-cta-t">${esc(st.title)}</h2>
       <p class="muted" data-lab-meta>Apply this lesson to ${COPY.own}. It opens where you left off, and saves on this device as you type.</p>
