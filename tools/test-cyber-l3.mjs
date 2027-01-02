@@ -70,7 +70,7 @@ assert.ok(/course\/lab\/cascade/.test(steps[8].brief), 'lesson 9 sends the learn
 /* ---- The engine writes the lab page, the engine copy and the health check ---- */
 const out = fs.mkdtempSync(path.join(os.tmpdir(), 'cyber-l3-'));
 writeLevelEngine(out, built.w, 'site', 3);
-for (const f of ['lab/tools/engine.mjs', 'lab/tools/cascade.mjs', 'lab/tools/lab.js', 'lab/tools/tools.css', 'lab/cascade/index.html', 'lab/tools/labs.js', 'lab/tools/labs-data.js', 'lab/tools/labs.css', 'lab/authority/index.html', 'lab/policy/index.html', 'lab/bus/index.html', 'health.js']) assert.ok(fs.existsSync(path.join(out, f)), `engine wrote ${f}`);
+for (const f of ['lab/tools/engine.mjs', 'lab/tools/cascade.mjs', 'lab/tools/lab.js', 'lab/tools/tools.css', 'lab/cascade/index.html', 'lab/tools/labs.js', 'lab/tools/labs-data.js', 'lab/tools/labs.css', 'lab/authority/index.html', 'lab/approval/index.html', 'lab/cloud/index.html', 'lab/policy/index.html', 'lab/bus/index.html', 'health.js']) assert.ok(fs.existsSync(path.join(out, f)), `engine wrote ${f}`);
 assert.equal(fs.readFileSync(path.join(out, 'lab/tools/engine.mjs'), 'utf8'), fs.readFileSync('site/training/architecture-academy/range/engine.mjs', 'utf8'), 'the lab uses the one shared engine, unchanged');
 assert.match(fs.readFileSync(path.join(out, 'lab/cascade/index.html'), 'utf8'), /The agent platform under load/);
 fs.rmSync(out, { recursive: true, force: true });
@@ -87,9 +87,9 @@ const noNums = healthChecks(mk({ ...full, s9: `## 9. Heading\n**Task 1.** x\n${a
 const secret = healthChecks(mk({ ...full, s2: full.s2 + 'password: hunter2hunter2\n' })); assert.equal(secret[5].ok, false, 'a password-looking line fails');
 void empty;
 
-/* ---- The three design labs: nothing on fails, the full non-blunt set passes, the blunt control fails on legitimate work, each control matters ---- */
+/* ---- The five design labs: nothing on fails, the full non-blunt set passes, the blunt control fails on legitimate work, each control matters ---- */
 const { LABS3, receipt3 } = await import('./cyber-l3-tools/labs-data.mjs');
-const BLUNT3 = { authority: 'nodelegate', policy: 'denyall', bus: 'lockdown' };
+const BLUNT3 = { authority: 'nodelegate', policy: 'denyall', bus: 'lockdown', approval: 'approveall', cloud: 'isolateall' };
 for (const [id, lab] of Object.entries(LABS3)) {
   const bl = BLUNT3[id], good = lab.controls.filter((x) => x.id !== bl).map((x) => x.id);
   for (const seed of [1, 2, 7, 42]) {

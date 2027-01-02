@@ -1623,7 +1623,7 @@
         "short": "Security Architecture",
         "academy": "cybersecurity",
         "level": 3,
-        "lead": "Design agent platforms that stay safe when models are manipulated, tools fail, credentials leak or suppliers change. Nineteen lessons, a Range lab you run against a seeded traffic spike, three design labs for delegated authority, policy enforcement and the agent message bus, and one architecture dossier you defend at the end.",
+        "lead": "Design agent platforms that stay safe when models are manipulated, tools fail, credentials leak or suppliers change. Nineteen lessons, a Range lab you run against a seeded traffic spike, five design labs for delegated authority, policy enforcement, the agent message bus, human approval with emergency stop, and cloud inference hardening, and one architecture dossier you defend at the end.",
         "why": "Controls added one at a time leave gaps between them. An architect decomposes the platform into planes, limits what each agent may do, controls how agents talk to each other, designs for failure and cost, and can argue the whole design to a sceptical reviewer. This level teaches that work and makes you do it.",
         "needs": "Levels 1 and 2 (or equivalent): the security basics, and the application-security controls for APIs, tools, identity, memory and the model lifecycle.",
         "outcomes": [
@@ -1711,7 +1711,7 @@
         ],
         "lab": {
           "title": "Write the architecture dossier for one platform, and defend it",
-          "text": "Across the course you build one architecture dossier for an agent platform you know: one lab section per lesson, nineteen in all. One lab is a Range lab that runs a simulated platform against a seeded traffic spike, and three design labs replay made-up cases against the controls you choose. Each lab is practice on a synthetic case with a model solution and a rubric. You do not attack real systems in the course.",
+          "text": "Across the course you build one architecture dossier for an agent platform you know: one lab section per lesson, nineteen in all. One lab is a Range lab that runs a simulated platform against a seeded traffic spike, and five design labs replay made-up cases against the controls you choose. Each lab is practice on a synthetic case with a model solution and a rubric. You do not attack real systems in the course.",
           "steps": [
             "Lesson 1: Decompose the platform and write the traceability table",
             "Lesson 2: Create a secure reference architecture and ADR",
@@ -1749,7 +1749,7 @@
         "course": {
           "enabled": true,
           "headline": "Design the platform, limit its agents and defend the design.",
-          "lead": "Nineteen concise lessons across six modules, each with a worked case, a field guide, check questions and a guided lab. The nineteen lab steps build one architecture dossier. A Range lab lets you design an agent platform and run it against a seeded traffic spike and a slow tool in your browser. Three design labs let you choose the controls for delegated authority, a policy decision and enforcement point, and an agent message bus, and replay nine made-up cases against them.",
+          "lead": "Nineteen concise lessons across six modules, each with a worked case, a field guide, check questions and a guided lab. The nineteen lab steps build one architecture dossier. A Range lab lets you design an agent platform and run it against a seeded traffic spike and a slow tool in your browser. Five design labs let you choose the controls for delegated authority, a policy decision and enforcement point, an agent message bus, human approval with emergency stop, and cloud inference hardening, and replay nine made-up cases against them.",
           "honesty": "This is self-study: every lesson has a field guide, worked case, knowledge check and guided lab, with a model solution and rubric for self-review. The completion certificate records progress reported by your browser; it is not proctored and your lab work is not independently marked. Credit towards an external certification is awarded only by its owner. Cases marked Illustrative are invented. The Range lab uses invented numbers, models a system in simplified form and tests nothing real.",
           "free": [
             1,
